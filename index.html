@@ -100,7 +100,7 @@
     </header>
 
     <!-- Hero Banner -->
-    <section class="py-6 sm:py-9 border-b border-sky-200/15 text-center px-4">
+    <section class="py-5 sm:py-8 border-b border-sky-200/15 text-center px-4">
         <div class="max-w-4xl mx-auto">
             <span class="inline-block bg-sky-200/15 border border-sky-200/30 text-sky-100 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-2 shadow-[0_0_20px_rgba(186,230,253,0.15)]">
                 <i class="fa-solid fa-moon mr-1 text-sky-200"></i> แสงสีซีดแห่งฟากฟ้าและละอองดาวเรืองแสง
@@ -109,41 +109,41 @@
                 ยินดีต้อนรับสู่ <span class="text-sky-200">PNW Shop</span>
             </h1>
             <p class="text-sky-100/80 text-xs sm:text-sm">ร้านจำหน่ายไอดีเกม RoV, LINE Rangers และ One Piece Bounty Rush ระบบอัตโนมัติ 24 ชม.</p>
-            <div id="adminStatusBadge" class="mt-2.5 inline-block"></div>
+            <div id="adminStatusBadge" class="mt-2 inline-block"></div>
         </div>
     </section>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-5 sm:py-7 flex-grow w-full">
-        <!-- กล่องสรุปยอดสินค้าและยอดขาย (ปรับให้กระชับขึ้น) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5 mb-4 sm:mb-6">
-            <div class="glass-panel px-3.5 py-2.5 sm:p-4 rounded-2xl border border-sky-200/20 shadow-lg flex items-center justify-between">
-                <div>
-                    <p class="text-[10px] sm:text-[11px] text-sky-200/75 font-medium">สินค้าพร้อมส่งคงเหลือ</p>
-                    <p id="statAvailableProducts" class="text-base sm:text-2xl font-extrabold text-sky-100 mt-0.5">0 ชิ้น</p>
+    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-grow w-full">
+        <!-- กล่องเดียวแบ่ง 3 ส่วนสำหรับสรุปสต็อก ยอดขาย และยอดสุ่ม -->
+        <div class="glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-4 sm:mb-6 grid grid-cols-3 divide-x divide-sky-200/15">
+            <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
+                <div class="min-w-0">
+                    <p class="text-[10px] sm:text-xs text-sky-200/75 font-medium truncate">พร้อมส่งคงเหลือ</p>
+                    <p id="statAvailableProducts" class="text-xs sm:text-xl font-extrabold text-sky-100 mt-0.5 truncate">0 ชิ้น</p>
                 </div>
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-200/15 border border-sky-200/25 flex items-center justify-center text-sky-200 text-xs sm:text-base">
-                    <i class="fa-solid fa-boxes-stacked"></i>
-                </div>
-            </div>
-
-            <div class="glass-panel px-3.5 py-2.5 sm:p-4 rounded-2xl border border-emerald-300/25 shadow-lg flex items-center justify-between">
-                <div>
-                    <p class="text-[10px] sm:text-[11px] text-emerald-200/80 font-medium">ไอดี / สินค้าที่ขายไปแล้ว</p>
-                    <p id="statTotalSold" class="text-base sm:text-2xl font-extrabold text-emerald-300 mt-0.5">0 ชิ้น</p>
-                </div>
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-400/15 border border-emerald-300/25 flex items-center justify-center text-emerald-300 text-xs sm:text-base">
-                    <i class="fa-solid fa-circle-check"></i>
+                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-sky-200/15 border border-sky-200/25 items-center justify-center text-sky-200 shrink-0">
+                    <i class="fa-solid fa-boxes-stacked text-sm"></i>
                 </div>
             </div>
 
-            <div class="glass-panel px-3.5 py-2.5 sm:p-4 rounded-2xl border border-amber-200/25 shadow-lg flex items-center justify-between">
-                <div>
-                    <p class="text-[10px] sm:text-[11px] text-amber-200/80 font-medium">ยอดสุ่มตู้กาชาทั้งหมด</p>
-                    <p id="statTotalGacha" class="text-base sm:text-2xl font-extrabold text-amber-300 mt-0.5">0 ครั้ง</p>
+            <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
+                <div class="min-w-0">
+                    <p class="text-[10px] sm:text-xs text-emerald-200/80 font-medium truncate">ขายไปแล้ว</p>
+                    <p id="statTotalSold" class="text-xs sm:text-xl font-extrabold text-emerald-300 mt-0.5 truncate">0 ชิ้น</p>
                 </div>
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-300/15 border border-amber-200/25 flex items-center justify-center text-amber-300 text-xs sm:text-base">
-                    <i class="fa-solid fa-dice"></i>
+                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-emerald-400/15 border border-emerald-300/25 items-center justify-center text-emerald-300 shrink-0">
+                    <i class="fa-solid fa-circle-check text-sm"></i>
+                </div>
+            </div>
+
+            <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
+                <div class="min-w-0">
+                    <p class="text-[10px] sm:text-xs text-amber-200/80 font-medium truncate">ยอดสุ่มกาชา</p>
+                    <p id="statTotalGacha" class="text-xs sm:text-xl font-extrabold text-amber-300 mt-0.5 truncate">0 ครั้ง</p>
+                </div>
+                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-amber-300/15 border border-amber-200/25 items-center justify-center text-amber-300 shrink-0">
+                    <i class="fa-solid fa-dice text-sm"></i>
                 </div>
             </div>
         </div>
