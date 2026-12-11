@@ -100,55 +100,55 @@
     </header>
 
     <!-- Hero Banner -->
-    <section class="py-9 border-b border-sky-200/15 text-center px-4">
+    <section class="py-6 sm:py-9 border-b border-sky-200/15 text-center px-4">
         <div class="max-w-4xl mx-auto">
-            <span class="inline-block bg-sky-200/15 border border-sky-200/30 text-sky-100 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-2.5 shadow-[0_0_20px_rgba(186,230,253,0.15)]">
+            <span class="inline-block bg-sky-200/15 border border-sky-200/30 text-sky-100 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-2 shadow-[0_0_20px_rgba(186,230,253,0.15)]">
                 <i class="fa-solid fa-moon mr-1 text-sky-200"></i> แสงสีซีดแห่งฟากฟ้าและละอองดาวเรืองแสง
             </span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-50 drop-shadow-[0_2px_14px_rgba(186,230,253,0.3)] mb-2">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-50 drop-shadow-[0_2px_14px_rgba(186,230,253,0.3)] mb-1.5">
                 ยินดีต้อนรับสู่ <span class="text-sky-200">PNW Shop</span>
             </h1>
             <p class="text-sky-100/80 text-xs sm:text-sm">ร้านจำหน่ายไอดีเกม RoV, LINE Rangers และ One Piece Bounty Rush ระบบอัตโนมัติ 24 ชม.</p>
-            <div id="adminStatusBadge" class="mt-3 inline-block"></div>
+            <div id="adminStatusBadge" class="mt-2.5 inline-block"></div>
         </div>
     </section>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 py-7 flex-grow w-full">
-        <!-- กล่องสรุปยอดสินค้าและยอดขาย -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
-            <div class="glass-panel p-4 rounded-2xl border border-sky-200/20 shadow-lg flex items-center justify-between">
+    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-5 sm:py-7 flex-grow w-full">
+        <!-- กล่องสรุปยอดสินค้าและยอดขาย (ปรับให้กระชับขึ้น) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5 mb-4 sm:mb-6">
+            <div class="glass-panel px-3.5 py-2.5 sm:p-4 rounded-2xl border border-sky-200/20 shadow-lg flex items-center justify-between">
                 <div>
-                    <p class="text-[11px] text-sky-200/75 font-medium">สินค้าพร้อมส่งคงเหลือ</p>
-                    <p id="statAvailableProducts" class="text-xl sm:text-2xl font-extrabold text-sky-100 mt-0.5">0 ชิ้น</p>
+                    <p class="text-[10px] sm:text-[11px] text-sky-200/75 font-medium">สินค้าพร้อมส่งคงเหลือ</p>
+                    <p id="statAvailableProducts" class="text-base sm:text-2xl font-extrabold text-sky-100 mt-0.5">0 ชิ้น</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-sky-200/15 border border-sky-200/25 flex items-center justify-center text-sky-200">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-200/15 border border-sky-200/25 flex items-center justify-center text-sky-200 text-xs sm:text-base">
                     <i class="fa-solid fa-boxes-stacked"></i>
                 </div>
             </div>
 
-            <div class="glass-panel p-4 rounded-2xl border border-emerald-300/25 shadow-lg flex items-center justify-between">
+            <div class="glass-panel px-3.5 py-2.5 sm:p-4 rounded-2xl border border-emerald-300/25 shadow-lg flex items-center justify-between">
                 <div>
-                    <p class="text-[11px] text-emerald-200/80 font-medium">ไอดี / สินค้าที่ขายไปแล้ว</p>
-                    <p id="statTotalSold" class="text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">0 ชิ้น</p>
+                    <p class="text-[10px] sm:text-[11px] text-emerald-200/80 font-medium">ไอดี / สินค้าที่ขายไปแล้ว</p>
+                    <p id="statTotalSold" class="text-base sm:text-2xl font-extrabold text-emerald-300 mt-0.5">0 ชิ้น</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-emerald-400/15 border border-emerald-300/25 flex items-center justify-center text-emerald-300">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-400/15 border border-emerald-300/25 flex items-center justify-center text-emerald-300 text-xs sm:text-base">
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
             </div>
 
-            <div class="glass-panel p-4 rounded-2xl border border-amber-200/25 shadow-lg flex items-center justify-between">
+            <div class="glass-panel px-3.5 py-2.5 sm:p-4 rounded-2xl border border-amber-200/25 shadow-lg flex items-center justify-between">
                 <div>
-                    <p class="text-[11px] text-amber-200/80 font-medium">ยอดสุ่มตู้กาชาทั้งหมด</p>
-                    <p id="statTotalGacha" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">0 ครั้ง</p>
+                    <p class="text-[10px] sm:text-[11px] text-amber-200/80 font-medium">ยอดสุ่มตู้กาชาทั้งหมด</p>
+                    <p id="statTotalGacha" class="text-base sm:text-2xl font-extrabold text-amber-300 mt-0.5">0 ครั้ง</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-amber-300/15 border border-amber-200/25 flex items-center justify-center text-amber-300">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-300/15 border border-amber-200/25 flex items-center justify-center text-amber-300 text-xs sm:text-base">
                     <i class="fa-solid fa-dice"></i>
                 </div>
             </div>
         </div>
 
-        <div class="glass-panel p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-6">
+        <div class="glass-panel p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6">
             <div class="flex space-x-2 overflow-x-auto">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-sky-200 text-slate-950 shrink-0 shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">RoV</button>
@@ -158,27 +158,27 @@
         </div>
 
         <!-- โซนระบบสุ่ม (Gacha) -->
-        <div class="mb-10">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-dice text-amber-300 mr-2"></i> ตู้สุ่มลุ้นไอดี / รางวัล</h2>
+        <div class="mb-8 sm:mb-10">
+            <div class="flex items-center justify-between mb-3 sm:mb-4">
+                <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-dice text-amber-300 mr-2"></i> ตู้สุ่มลุ้นไอดี / รางวัล</h2>
                 <span id="gachaPoolCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-amber-200 border border-amber-200/25">0 ตู้</span>
             </div>
-            <div id="gachaList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div id="gachaList" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 <p class="text-sky-100/75 col-span-full text-center py-6 text-xs">กำลังโหลดตู้สุ่ม...</p>
             </div>
         </div>
 
         <!-- โซนสินค้าพร้อมส่ง -->
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-store text-sky-200 mr-2"></i> สินค้าพร้อมส่ง</h2>
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-store text-sky-200 mr-2"></i> สินค้าพร้อมส่ง</h2>
             <span id="productCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-sky-100 border border-sky-200/25">0 รายการ</span>
         </div>
 
-        <div id="productList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div id="productList" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             <p class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดข้อมูลสินค้า...</p>
         </div>
 
-        <div class="mt-12 glass-panel border border-sky-200/25 rounded-3xl p-5 shadow-xl">
+        <div class="mt-10 sm:mt-12 glass-panel border border-sky-200/25 rounded-3xl p-4 sm:p-5 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-sky-200/15 pb-3">
                 <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> ประวัติของฉัน</h3>
                 <div class="flex space-x-2 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 self-start">
@@ -828,18 +828,18 @@
                 const remaining = Array.isArray(g.rewards) ? g.rewards.length : 0;
                 const soldCount = getSoldCount(g.title);
                 return `
-                <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
-                    <div class="h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
+                <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
+                    <div class="h-32 sm:h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
                         <img src="${g.image || '1796651751528.jpg'}" class="w-full h-full object-contain" onerror="this.src='1796651751528.jpg'">
-                        <span class="absolute top-2.5 left-2.5 bg-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] uppercase font-extrabold shadow">${g.game || 'GACHA'}</span>
-                        <span class="absolute top-2.5 right-2.5 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2.5 py-0.5 rounded-full text-[10px] font-bold">เหลือ ${remaining} รางวัล</span>
+                        <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold shadow">${g.game || 'GACHA'}</span>
+                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold">เหลือ ${remaining}</span>
                     </div>
-                    <div class="p-4 flex flex-col flex-grow">
-                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${g.title}</h3>
-                        <p class="text-[11px] text-amber-200/90 mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> สุ่มไปแล้ว ${soldCount} ครั้ง</p>
-                        <div class="mt-auto flex items-center justify-between pt-2.5 border-t border-sky-200/15">
-                            <span class="text-base font-extrabold text-amber-300">${g.price} ฿ / ครั้ง</span>
-                            <button onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-bold px-4 py-1.5 rounded-xl text-xs transition shadow">
+                    <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${g.title}</h3>
+                        <p class="text-[10px] sm:text-[11px] text-amber-200/90 mb-2 sm:mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> สุ่มไปแล้ว ${soldCount} ครั้ง</p>
+                        <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
+                            <span class="text-xs sm:text-base font-extrabold text-amber-300">${g.price} ฿ / ครั้ง</span>
+                            <button onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">
                                 ${remaining > 0 ? 'สุ่มเลย!' : 'ของหมด'}
                             </button>
                         </div>
@@ -1005,22 +1005,22 @@
                 const totalPhotos = 1 + extraCount;
                 const soldCount = getSoldCount(p.title);
                 const moreBtnHtml = extraCount > 0
-                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-2 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1.5 rounded-xl text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูปภาพเพิ่มเติม (${totalPhotos} รูป)</button>`
+                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูป (${totalPhotos})</button>`
                     : '';
 
                 return `
-                <div class="glass-panel border border-sky-200/25 hover:border-sky-200/50 rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
-                    <div class="h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
+                <div class="glass-panel border border-sky-200/25 hover:border-sky-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
+                    <div class="h-32 sm:h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
                         <img src="${p.image}" class="w-full h-full object-contain" onerror="this.src='https://picsum.photos/seed/fallback/500/300'">
-                        <span class="absolute top-2.5 left-2.5 bg-sky-200 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] uppercase font-extrabold shadow">${p.game}</span>
+                        <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-sky-200 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold shadow">${p.game}</span>
                     </div>
-                    <div class="p-4 flex flex-col flex-grow">
-                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${p.title}</h3>
-                        <p class="text-[11px] text-sky-200/85 mb-2.5"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
+                    <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${p.title}</h3>
+                        <p class="text-[10px] sm:text-[11px] text-sky-200/85 mb-2"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
                         ${moreBtnHtml}
-                        <div class="mt-auto flex items-center justify-between pt-2.5 border-t border-sky-200/15">
-                            <span class="text-base font-extrabold text-sky-200">${p.price} ฿</span>
-                            <button onclick="buyProduct('${p.id}', ${p.price}, '${p.title.replace(/'/g, "\\'")}')" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-4 py-1.5 rounded-xl text-xs transition shadow">ซื้อทันที</button>
+                        <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
+                            <span class="text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
+                            <button onclick="buyProduct('${p.id}', ${p.price}, '${p.title.replace(/'/g, "\\'")}')" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">ซื้อทันที</button>
                         </div>
                     </div>
                 </div>
