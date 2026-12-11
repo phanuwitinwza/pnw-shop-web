@@ -37,6 +37,7 @@
             background-color: #060b16;
             color: #f0f9ff;
             overflow-x: hidden;
+            transition: background-color 0.25s ease;
         }
 
         #nightSkyCanvas {
@@ -46,6 +47,7 @@
             height: 100%;
             z-index: -1;
             pointer-events: none;
+            transition: opacity 0.25s ease;
         }
 
         .glass-panel {
@@ -59,6 +61,32 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
+
+        /* โหมดมืดสนิท (Deep Dark Mode) */
+        body.deep-dark-mode {
+            background-color: #020409;
+        }
+        body.deep-dark-mode #nightSkyCanvas {
+            opacity: 0.35;
+        }
+        body.deep-dark-mode .glass-panel {
+            background: rgba(4, 8, 16, 0.92);
+            border-color: rgba(148, 163, 184, 0.16);
+        }
+        body.deep-dark-mode .glass-modal {
+            background: rgba(3, 6, 12, 0.98);
+        }
+
+        /* บังคับมุมมองเดสก์ท็อปบนจอเล็กเมื่อผู้ใช้เลือกโหมดเดสก์ท็อป */
+        body.force-desktop-view .desktop-grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+        body.force-desktop-view .desktop-container {
+            max-width: 80rem !important;
+        }
+        body.force-desktop-view .desktop-hero-title {
+            font-size: 2.25rem !important;
+        }
     </style>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -70,7 +98,7 @@
 
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg">
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 h-20 flex items-center justify-between gap-2">
+        <div class="desktop-container max-w-7xl mx-auto px-3 sm:px-4 h-20 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2.5 shrink-0">
                 <img src="1796651751528.jpg" alt="PNW Shop Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-sky-200/40 shadow-[0_0_15px_rgba(186,230,253,0.25)]" onerror="this.style.display='none'">
                 <div>
@@ -101,11 +129,11 @@
 
     <!-- Hero Banner -->
     <section class="py-5 sm:py-8 border-b border-sky-200/15 text-center px-4">
-        <div class="max-w-4xl mx-auto">
+        <div class="desktop-container max-w-4xl mx-auto">
             <span class="inline-block bg-sky-200/15 border border-sky-200/30 text-sky-100 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-2 shadow-[0_0_20px_rgba(186,230,253,0.15)]">
                 <i class="fa-solid fa-moon mr-1 text-sky-200"></i> แสงสีซีดแห่งฟากฟ้าและละอองดาวเรืองแสง
             </span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-50 drop-shadow-[0_2px_14px_rgba(186,230,253,0.3)] mb-1.5">
+            <h1 class="desktop-hero-title text-2xl sm:text-4xl font-extrabold text-sky-50 drop-shadow-[0_2px_14px_rgba(186,230,253,0.3)] mb-1.5">
                 ยินดีต้อนรับสู่ <span class="text-sky-200">PNW Shop</span>
             </h1>
             <p class="text-sky-100/80 text-xs sm:text-sm">ร้านจำหน่ายไอดีเกม RoV, LINE Rangers และ One Piece Bounty Rush ระบบอัตโนมัติ 24 ชม.</p>
@@ -114,7 +142,24 @@
     </section>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-grow w-full pb-20">
+    <main class="desktop-container max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-grow w-full pb-24">
+        <!-- แถบเลือกมุมมอง (มือถือ / เดสก์ท็อป) และ โหมดมืด -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="inline-flex items-center bg-slate-950/75 border border-sky-200/20 rounded-xl p-1 text-[11px]">
+                <button type="button" id="btnViewMobile" onclick="setViewMode('mobile')" class="px-2.5 py-1 rounded-lg font-bold bg-sky-200 text-slate-950 transition flex items-center gap-1">
+                    <i class="fa-solid fa-mobile-screen-button"></i> มือถือ
+                </button>
+                <button type="button" id="btnViewDesktop" onclick="setViewMode('desktop')" class="px-2.5 py-1 rounded-lg font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center gap-1">
+                    <i class="fa-solid fa-desktop"></i> เดสก์ท็อป
+                </button>
+            </div>
+
+            <button type="button" id="btnDeepDark" onclick="toggleDeepDarkMode()" class="glass-panel hover:bg-slate-900 border border-sky-200/25 text-sky-100 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-moon text-amber-300"></i>
+                <span id="deepDarkLabel">โหมดมืด: ปกติ</span>
+            </button>
+        </div>
+
         <!-- กล่องเดียวแบ่ง 3 ส่วนสำหรับสรุปสต็อก ยอดขาย และยอดสุ่ม -->
         <div class="glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-4 sm:mb-6 grid grid-cols-3 divide-x divide-sky-200/15">
             <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
@@ -163,7 +208,7 @@
                 <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-dice text-amber-300 mr-2"></i> ตู้สุ่มลุ้นไอดี / รางวัล</h2>
                 <span id="gachaPoolCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-amber-200 border border-amber-200/25">0 ตู้</span>
             </div>
-            <div id="gachaList" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+            <div id="gachaList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 <p class="text-sky-100/75 col-span-full text-center py-6 text-xs">กำลังโหลดตู้สุ่ม...</p>
             </div>
         </div>
@@ -174,7 +219,7 @@
             <span id="productCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-sky-100 border border-sky-200/25">0 รายการ</span>
         </div>
 
-        <div id="productList" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+        <div id="productList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             <p class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดข้อมูลสินค้า...</p>
         </div>
 
@@ -224,16 +269,26 @@
                 <button type="button" onclick="quickSearchMusic('Piano Night')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เปียโน</button>
             </div>
 
-            <!-- แถบเพลงที่กำลังเล่น -->
-            <div id="nowPlayingBox" class="hidden bg-slate-950/85 border border-sky-200/25 rounded-2xl p-2.5 mb-2 flex items-center gap-2.5">
-                <img id="nowPlayingCover" src="1796651751528.jpg" class="w-10 h-10 rounded-xl object-cover border border-sky-200/25 shrink-0" alt="cover">
-                <div class="min-w-0 flex-1">
-                    <p id="nowPlayingTitle" class="text-[11px] font-bold text-sky-50 truncate">-</p>
-                    <p id="nowPlayingArtist" class="text-[10px] text-sky-200/75 truncate">-</p>
+            <!-- แถบเพลงที่กำลังเล่น + ตัวบอกเวลาและเลื่อนท่อน -->
+            <div id="nowPlayingBox" class="hidden bg-slate-950/85 border border-sky-200/25 rounded-2xl p-2.5 mb-2 space-y-2">
+                <div class="flex items-center gap-2.5">
+                    <img id="nowPlayingCover" src="1796651751528.jpg" class="w-10 h-10 rounded-xl object-cover border border-sky-200/25 shrink-0" alt="cover">
+                    <div class="min-w-0 flex-1">
+                        <p id="nowPlayingTitle" class="text-[11px] font-bold text-sky-50 truncate">-</p>
+                        <p id="nowPlayingArtist" class="text-[10px] text-sky-200/75 truncate">-</p>
+                    </div>
+                    <button type="button" onclick="togglePlayPauseAudio()" id="nowPlayingToggleBtn" class="w-8 h-8 rounded-full bg-sky-200 hover:bg-white text-slate-950 flex items-center justify-center text-xs shrink-0 shadow">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
                 </div>
-                <button type="button" onclick="togglePlayPauseAudio()" id="nowPlayingToggleBtn" class="w-8 h-8 rounded-full bg-sky-200 hover:bg-white text-slate-950 flex items-center justify-center text-xs shrink-0 shadow">
-                    <i class="fa-solid fa-play"></i>
-                </button>
+
+                <div>
+                    <input type="range" id="musicSeekSlider" min="0" max="100" value="0" step="0.1" oninput="seekMusicTrack(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg accent-sky-300 cursor-pointer">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-sky-200/75 mt-0.5">
+                        <span id="musicCurrentTime">00:00</span>
+                        <span id="musicDurationTime">00:00</span>
+                    </div>
+                </div>
             </div>
 
             <!-- รายการผลการค้นหา -->
@@ -250,7 +305,7 @@
             <span id="musicFloatingLabel">เปิดเพลง</span>
         </button>
 
-        <audio id="bgMusicAudio" preload="none"></audio>
+        <audio id="bgMusicAudio" preload="metadata"></audio>
     </div>
 
     <!-- MODAL: ยืนยันการซื้อสินค้า + โค้ดส่วนลด -->
@@ -639,10 +694,58 @@
         })();
     </script>
 
-    <!-- Script ระบบค้นหาและเปิดเพลงในเว็บ -->
+    <!-- Script สวิตช์มุมมอง มือถือ/เดสก์ท็อป และ โหมดมืด -->
+    <script>
+        window.setViewMode = function(mode) {
+            const btnMobile = document.getElementById('btnViewMobile');
+            const btnDesktop = document.getElementById('btnViewDesktop');
+
+            if (mode === 'desktop') {
+                document.body.classList.add('force-desktop-view');
+                btnDesktop.className = "px-2.5 py-1 rounded-lg font-bold bg-sky-200 text-slate-950 transition flex items-center gap-1";
+                btnMobile.className = "px-2.5 py-1 rounded-lg font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center gap-1";
+                localStorage.setItem('pnw_view_mode', 'desktop');
+            } else {
+                document.body.classList.remove('force-desktop-view');
+                btnMobile.className = "px-2.5 py-1 rounded-lg font-bold bg-sky-200 text-slate-950 transition flex items-center gap-1";
+                btnDesktop.className = "px-2.5 py-1 rounded-lg font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center gap-1";
+                localStorage.setItem('pnw_view_mode', 'mobile');
+            }
+        };
+
+        window.toggleDeepDarkMode = function() {
+            const isDeep = document.body.classList.toggle('deep-dark-mode');
+            const label = document.getElementById('deepDarkLabel');
+            label.innerText = isDeep ? 'โหมดมืด: มืดสนิท' : 'โหมดมืด: ปกติ';
+            localStorage.setItem('pnw_deep_dark', isDeep ? '1' : '0');
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedView = localStorage.getItem('pnw_view_mode');
+            if (savedView === 'desktop') {
+                setViewMode('desktop');
+            }
+            const savedDark = localStorage.getItem('pnw_deep_dark');
+            if (savedDark === '1') {
+                document.body.classList.add('deep-dark-mode');
+                document.getElementById('deepDarkLabel').innerText = 'โหมดมืด: มืดสนิท';
+            }
+        });
+    </script>
+
+    <!-- Script ระบบค้นหาและเปิดเพลงในเว็บ (มีแถบเวลา + เลื่อนท่อน + เล่นต่อเนื่อง) -->
     <script>
         let musicSearchTracksList = [];
         let currentTrackIndex = -1;
+        let isSeekingMusic = false;
+
+        function formatMusicTime(sec) {
+            if (!Number.isFinite(sec) || sec < 0) return '00:00';
+            const totalSec = Math.floor(sec);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
 
         function updateMusicFloatingState(isPlaying, titleText) {
             const iconWrap = document.getElementById('musicFloatingIcon');
@@ -679,7 +782,7 @@
             listEl.innerHTML = `<p class="text-[11px] text-sky-200/75 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังค้นหา "${query}"...</p>`;
 
             try {
-                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=10`;
+                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=12`;
                 const res = await fetch(url);
                 const data = await res.json();
                 musicSearchTracksList = (data.results || []).filter(item => item.previewUrl);
@@ -710,8 +813,13 @@
 
             currentTrackIndex = idx;
             const audio = document.getElementById('bgMusicAudio');
+            const slider = document.getElementById('musicSeekSlider');
             audio.src = track.previewUrl;
-            audio.volume = 0.5;
+            audio.volume = 0.55;
+            slider.value = 0;
+            document.getElementById('musicCurrentTime').innerText = '00:00';
+            document.getElementById('musicDurationTime').innerText = '00:00';
+
             audio.play().then(() => {
                 document.getElementById('nowPlayingBox').classList.remove('hidden');
                 document.getElementById('nowPlayingCover').src = track.artworkUrl100 || track.artworkUrl60 || '1796651751528.jpg';
@@ -721,6 +829,16 @@
             }).catch(() => {
                 alert('เบราว์เซอร์บล็อกเสียง กรุณากดปุ่มเล่นอีกครั้งครับ');
             });
+        };
+
+        window.seekMusicTrack = function(percentValue) {
+            const audio = document.getElementById('bgMusicAudio');
+            if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+            isSeekingMusic = true;
+            const targetSec = (Number(percentValue) / 100) * audio.duration;
+            audio.currentTime = targetSec;
+            document.getElementById('musicCurrentTime').innerText = formatMusicTime(targetSec);
+            setTimeout(() => { isSeekingMusic = false; }, 80);
         };
 
         window.togglePlayPauseAudio = function() {
@@ -738,12 +856,33 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const audio = document.getElementById('bgMusicAudio');
+            const slider = document.getElementById('musicSeekSlider');
+            const curEl = document.getElementById('musicCurrentTime');
+            const durEl = document.getElementById('musicDurationTime');
+
             if (audio) {
+                audio.addEventListener('loadedmetadata', () => {
+                    durEl.innerText = formatMusicTime(audio.duration);
+                });
+
+                audio.addEventListener('timeupdate', () => {
+                    if (isSeekingMusic) return;
+                    const dur = audio.duration || 0;
+                    const cur = audio.currentTime || 0;
+                    curEl.innerText = formatMusicTime(cur);
+                    if (dur > 0) {
+                        durEl.innerText = formatMusicTime(dur);
+                        slider.value = ((cur / dur) * 100).toFixed(2);
+                    }
+                });
+
                 audio.addEventListener('ended', () => {
                     if (musicSearchTracksList.length > 0 && currentTrackIndex >= 0) {
                         const nextIdx = (currentTrackIndex + 1) % musicSearchTracksList.length;
                         playSearchedTrack(nextIdx);
                     } else {
+                        slider.value = 0;
+                        curEl.innerText = '00:00';
                         updateMusicFloatingState(false, '');
                     }
                 });
@@ -1875,3 +2014,4 @@
     </script>
 </body>
 </html>
+
