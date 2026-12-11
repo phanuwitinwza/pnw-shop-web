@@ -1004,6 +1004,7 @@
                 const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
                 const totalPhotos = 1 + extraCount;
                 const soldCount = getSoldCount(p.title);
+                const itemQty = Math.max(1, Number(p.stock ?? p.quantity ?? 1) || 1);
                 const moreBtnHtml = extraCount > 0
                     ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูป (${totalPhotos})</button>`
                     : '';
@@ -1016,6 +1017,7 @@
                     </div>
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${p.title}</h3>
+                        <p class="text-[10px] sm:text-[11px] text-sky-100/85 mb-0.5"><i class="fa-solid fa-box mr-1 text-sky-300"></i> จำนวนสินค้า ${itemQty}</p>
                         <p class="text-[10px] sm:text-[11px] text-sky-200/85 mb-2"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
                         ${moreBtnHtml}
                         <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
