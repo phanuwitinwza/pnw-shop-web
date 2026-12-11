@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNW Shop - ร้านค้าไอดีเกมอัตโนมัติ</title>
+    
+    <link rel="icon" type="image/jpeg" href="179665175128.jpg">
+    <meta property="og:title" content="PNW Shop - ร้านค้าไอดีเกมอัตโนมัติ 24 ชม." />
+    <meta property="og:description" content="จำหน่ายไอดีเกม RoV, LINE Rangers และ One Piece Bounty Rush ระบบเติมเงินและรับรหัสอัตโนมัติ" />
+    <meta property="og:image" content="https://pnw-shop.netlify.app/179665175128.jpg" />
+    <meta property="og:url" content="https://pnw-shop.netlify.app/" />
+    <meta property="og:type" content="website" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#060b16',
+                        cardBg: '#0c1629',
+                        accentRed: '#f43f5e',
+                        skyBlue: '#7dd3fc',
+                        brightBlue: '#bae6fd',
+                        iceBlue: '#f0f9ff'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #060b16;
+            color: #f0f9ff;
+            overflow-x: hidden;
+        }
+
+        #nightSkyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(11, 22, 42, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .glass-modal {
+            background: rgba(9, 18, 36, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-skyBlue selection:text-darkBg">
+
+    <canvas id="nightSkyCanvas"></canvas>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 h-20 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 shrink-0">
+                <img src="179665175128.jpg" alt="PNW Shop Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-sky-200/40 shadow-[0_0_15px_rgba(186,230,253,0.25)]" onerror="this.style.display='none'">
+                <div>
+                    <span class="text-base sm:text-2xl font-extrabold tracking-wide text-sky-100 drop-shadow whitespace-nowrap">PNW Shop</span>
+                    <p class="text-[10px] text-sky-200/75 font-medium hidden md:block">ใต้แสงดาวและสายลมแห่งทุ่งหญ้า • พร้อมส่ง 24 ชม.</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-1.5 sm:space-x-3">
+                <div class="bg-slate-900/75 border border-sky-200/25 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs flex items-center space-x-1 whitespace-nowrap">
+                    <i class="fa-solid fa-wallet text-sky-300"></i>
+                    <span id="navBalance" class="font-bold text-sky-50">0.00 ฿</span>
+                </div>
+                <button onclick="openTopupModal()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs transition shadow-[0_0_15px_rgba(186,230,253,0.35)] whitespace-nowrap">
+                    <i class="fa-solid fa-bolt mr-1"></i> เติมเงิน
+                </button>
+                <button id="adminNavBtn" onclick="openAdminModal()" class="bg-amber-200 hover:bg-amber-100 text-slate-950 font-bold px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs transition hidden relative shadow whitespace-nowrap">
+                    <i class="fa-solid fa-screwdriver-wrench mr-1"></i> หลังบ้าน
+                    <span id="pendingTopupBadge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <div id="authContainer">
+                    <button onclick="openAuthModal()" class="bg-slate-900/80 hover:bg-slate-800 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap">
+                        เข้าสู่ระบบ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="py-9 border-b border-sky-200/15 text-center px-4">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block bg-sky-200/15 border border-sky-200/30 text-sky-100 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-2.5 shadow-[0_0_20px_rgba(186,230,253,0.15)]">
+                <i class="fa-solid fa-moon mr-1 text-sky-200"></i> แสงสีซีดแห่งฟากฟ้าและละอองดาวเรืองแสง
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-50 drop-shadow-[0_2px_14px_rgba(186,230,253,0.3)] mb-2">
+                ยินดีต้อนรับสู่ <span class="text-sky-200">PNW Shop</span>
+            </h1>
+            <p class="text-sky-100/80 text-xs sm:text-sm">ร้านจำหน่ายไอดีเกม RoV, LINE Rangers และ One Piece Bounty Rush ระบบอัตโนมัติ 24 ชม.</p>
+            <div id="adminStatusBadge" class="mt-3 inline-block"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-7 flex-grow w-full">
+        <!-- กล่องสรุปยอดสินค้าและยอดขาย -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
+            <div class="glass-panel p-4 rounded-2xl border border-sky-200/20 shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] text-sky-200/75 font-medium">สินค้าพร้อมส่งคงเหลือ</p>
+                    <p id="statAvailableProducts" class="text-xl sm:text-2xl font-extrabold text-sky-100 mt-0.5">0 ชิ้น</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-sky-200/15 border border-sky-200/25 flex items-center justify-center text-sky-200">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-2xl border border-emerald-300/25 shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] text-emerald-200/80 font-medium">ไอดี / สินค้าที่ขายไปแล้ว</p>
+                    <p id="statTotalSold" class="text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">0 ชิ้น</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-400/15 border border-emerald-300/25 flex items-center justify-center text-emerald-300">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-2xl border border-amber-200/25 shadow-lg flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] text-amber-200/80 font-medium">ยอดสุ่มตู้กาชาทั้งหมด</p>
+                    <p id="statTotalGacha" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">0 ครั้ง</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-300/15 border border-amber-200/25 flex items-center justify-center text-amber-300">
+                    <i class="fa-solid fa-dice"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-6">
+            <div class="flex space-x-2 overflow-x-auto">
+                <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-sky-200 text-slate-950 shrink-0 shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">RoV</button>
+                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">LINE Rangers</button>
+                <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">One Piece BR</button>
+            </div>
+        </div>
+
+        <!-- โซนระบบสุ่ม (Gacha) -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-dice text-amber-300 mr-2"></i> ตู้สุ่มลุ้นไอดี / รางวัล</h2>
+                <span id="gachaPoolCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-amber-200 border border-amber-200/25">0 ตู้</span>
+            </div>
+            <div id="gachaList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <p class="text-sky-100/75 col-span-full text-center py-6 text-xs">กำลังโหลดตู้สุ่ม...</p>
+            </div>
+        </div>
+
+        <!-- โซนสินค้าพร้อมส่ง -->
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-store text-sky-200 mr-2"></i> สินค้าพร้อมส่ง</h2>
+            <span id="productCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-sky-100 border border-sky-200/25">0 รายการ</span>
+        </div>
+
+        <div id="productList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <p class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดข้อมูลสินค้า...</p>
+        </div>
+
+        <div class="mt-12 glass-panel border border-sky-200/25 rounded-3xl p-5 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-sky-200/15 pb-3">
+                <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> ประวัติของฉัน</h3>
+                <div class="flex space-x-2 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 self-start">
+                    <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition">ประวัติการซื้อ (<span id="buyCountBadge">0</span>)</button>
+                    <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition">ประวัติการสุ่ม (<span id="gachaCountBadge">0</span>)</button>
+                </div>
+            </div>
+            
+            <div id="myOrdersList">
+                <p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>
+            </div>
+            <div id="myGachaList" class="hidden">
+                <p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: ยืนยันการซื้อสินค้า + โค้ดส่วนลด -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-md rounded-3xl p-5 relative shadow-2xl">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-base font-extrabold text-sky-50 mb-3"><i class="fa-solid fa-cart-shopping text-sky-200 mr-2"></i> ยืนยันการสั่งซื้อ</h3>
+
+            <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3.5 mb-3 space-y-1.5 text-xs">
+                <p class="font-bold text-sky-50 text-sm" id="checkoutTitle">-</p>
+                <div class="flex justify-between text-sky-200/80">
+                    <span>ราคาปกติ:</span>
+                    <span id="checkoutOriginalPrice">0.00 ฿</span>
+                </div>
+                <div class="flex justify-between text-emerald-300">
+                    <span>ส่วนลดโค้ด:</span>
+                    <span id="checkoutDiscountText">-0.00 ฿</span>
+                </div>
+                <div class="flex justify-between font-extrabold text-sky-200 text-sm pt-1.5 border-t border-sky-200/15">
+                    <span>ยอดที่ต้องชำระ:</span>
+                    <span id="checkoutFinalPrice">0.00 ฿</span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-[11px] text-sky-100/80 font-medium mb-1">โค้ดส่วนลด (ถ้ามี)</label>
+                <div class="flex space-x-2">
+                    <input type="text" id="checkoutPromoInput" oninput="resetAppliedPromo()" class="flex-1 bg-slate-950/80 border border-sky-200/25 rounded-xl px-3 py-2 text-xs text-sky-50 font-mono uppercase" placeholder="กรอกโค้ดส่วนลด">
+                    <button onclick="applyPromoCode()" id="applyPromoBtn" type="button" class="bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition shrink-0">ใช้โค้ด</button>
+                </div>
+                <p id="promoFeedback" class="text-[11px] mt-1 text-sky-200/75"></p>
+            </div>
+
+            <button onclick="confirmCheckoutPurchase()" id="confirmCheckoutBtn" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow transition">ยืนยันชำระเงิน</button>
+        </div>
+    </div>
+
+    <!-- MODAL: ดูรูปภาพเพิ่มเติมของไอดี -->
+    <div id="galleryModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-2xl rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+            <button onclick="closeGalleryModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-100 flex items-center justify-center border border-sky-200/20">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="galleryTitle" class="text-base font-extrabold text-sky-50 pr-8 mb-3"><i class="fa-solid fa-images text-sky-200 mr-2"></i> รูปภาพเพิ่มเติม</h3>
+            <div id="galleryImagesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: แสดงรหัสลับหลังซื้อหรือสุ่มสำเร็จ -->
+    <div id="receiptModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-emerald-300/40 w-full max-w-sm rounded-3xl p-6 text-center relative shadow-2xl">
+            <div class="w-12 h-12 bg-emerald-400/20 text-emerald-300 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="receiptHeading" class="text-lg font-extrabold text-sky-50 mb-1">สั่งซื้อสำเร็จ!</h3>
+            <p id="receiptTitle" class="text-xs text-sky-200/75 mb-4"></p>
+            <div class="bg-slate-950/80 border border-sky-200/25 rounded-2xl p-4 mb-4 text-left">
+                <p class="text-[11px] text-sky-200 font-semibold mb-1">ข้อมูลไอดี / รหัสลับของคุณ (แตะเพื่อคัดลอก):</p>
+                <p id="receiptSecret" class="font-mono text-sm text-emerald-300 font-bold break-all select-all"></p>
+            </div>
+            <button onclick="closeReceiptModal()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs">เรียบร้อย</button>
+        </div>
+    </div>
+
+    <!-- MODAL: Topup -->
+    <div id="topupModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-md rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+            <button onclick="closeTopupModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-base font-extrabold text-sky-50 mb-3"><i class="fa-solid fa-bolt text-sky-200 mr-2"></i> เติมเงินเข้าสู่ระบบ</h3>
+            
+            <div class="flex space-x-2 mb-4 bg-slate-950/75 p-1 rounded-xl border border-sky-200/20">
+                <button onclick="switchTopupTab('truegift')" id="tabTruegift" class="flex-1 py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition">ซองอั่งเปา TrueMoney</button>
+                <button onclick="switchTopupTab('qr')" id="tabQr" class="flex-1 py-2 rounded-lg text-xs font-bold text-sky-100 transition">สแกน QR / ตรวจสลิป</button>
+            </div>
+
+            <div id="panelTruegift" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] text-sky-100/80 font-medium mb-1">ลิงก์ซองของขวัญ TrueMoney</label>
+                    <input type="text" id="truegiftLink" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-sky-50 font-mono" placeholder="https://gift.truemoney.com/campaign/?v=...">
+                </div>
+                <button onclick="submitTrueGift()" id="truegiftSubmitBtn" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow">เติมเงินอัตโนมัติทันที</button>
+            </div>
+
+            <div id="panelQr" class="space-y-3 hidden text-center">
+                <div class="bg-white p-3 rounded-2xl inline-block border-2 border-sky-200 shadow-sm">
+                    <img src="1796644730095.jpg" class="w-40 h-40 mx-auto object-contain" alt="PromptPay QR Code">
+                </div>
+                <div class="bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-left space-y-0.5">
+                    <p class="text-sky-200 font-bold">พร้อมเพย์: <span class="font-mono text-emerald-300 select-all">0944464277</span></p>
+                    <p class="text-sky-100/80">ชื่อบัญชี: นาย ภาณุวิชญ์ หิตะชาติ (กรุงไทย)</p>
+                </div>
+                <div class="bg-rose-500/15 border border-rose-400/40 rounded-xl p-2.5 text-xs text-left space-y-1">
+                    <p class="text-rose-200 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> คำเตือนสำคัญเรื่องเวลาส่งสลิป</p>
+                    <p class="text-rose-100/90 text-[11px] leading-relaxed">
+                        กรุณาโอนเงินและอัปโหลดสลิปส่งเข้าระบบ <strong>ภายใน 10 นาทีหลังโอน</strong> หากส่งสลิปช้าเกินเวลา สลิปเก่า หรือสลิปซ้ำ ระบบจะปฏิเสธรายการอัตโนมัติและ <strong>ทางร้านขอสงวนสิทธิ์ไม่รับผิดชอบทุกกรณี</strong>
+                    </p>
+                </div>
+                <div class="bg-amber-300/10 border border-amber-200/35 rounded-xl p-2.5 text-xs text-center">
+                    <p class="text-amber-200 font-medium">ระบบตรวจสลิปและบวกยอดเงินอัตโนมัติ</p>
+                    <p class="text-amber-100/85 text-[11px] mt-0.5">โอนเงินแล้วแนบรูปสลิปเพื่อรับเครดิตเข้าบัญชีทันที</p>
+                </div>
+                <div class="text-left space-y-2">
+                    <div>
+                        <label class="block text-[11px] text-sky-100/80 font-medium mb-1">จำนวนเงินที่โอน (บาท - ไม่บังคับ ระบบอ่านจากสลิปให้)</label>
+                        <input type="number" id="qrAmount" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-sky-50" placeholder="เช่น 50, 100">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-sky-100/80 font-medium mb-1">อัปโหลดรูปภาพสลิปโอนเงิน</label>
+                        <input type="file" id="qrSlipFile" accept="image/*" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-1.5 text-xs text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-emerald-400 file:text-slate-950">
+                    </div>
+                </div>
+                <button onclick="submitQrSlip()" id="qrSlipSubmitBtn" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow">ตรวจสอบสลิปและเติมเงินอัตโนมัติ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Admin Panel -->
+    <div id="adminModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-2xl rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-base font-extrabold text-sky-50 mb-3"><i class="fa-solid fa-screwdriver-wrench text-sky-200 mr-2"></i> หลังบ้าน PNW Shop</h3>
+            
+            <div class="mb-5 bg-amber-300/10 p-3.5 rounded-2xl border border-amber-200/30">
+                <h4 class="font-bold text-xs text-amber-200 mb-2"><i class="fa-solid fa-receipt mr-1"></i> ตรวจสอบสลิปโอนเงิน (รออนุมัติ)</h4>
+                <div id="adminTopupList" class="space-y-3 max-h-48 overflow-y-auto">
+                    <p class="text-[11px] text-sky-200/65 text-center py-2">ไม่มีรายการรออนุมัติ</p>
+                </div>
+            </div>
+
+            <!-- จัดการโค้ดส่วนลด -->
+            <div class="space-y-3 mb-5 bg-slate-950/65 p-3.5 rounded-2xl border border-sky-200/20">
+                <h4 class="font-bold text-xs text-amber-200"><i class="fa-solid fa-ticket mr-1"></i> สร้างโค้ดส่วนลด</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="promoCodeInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50 font-mono uppercase" placeholder="รหัสโค้ด เช่น PNW50">
+                    <select id="promoTypeInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
+                        <option value="fixed">ลดเป็นจำนวนเงิน (บาท)</option>
+                        <option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option>
+                    </select>
+                    <input type="number" id="promoValueInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="มูลค่าส่วนลด เช่น 20 หรือ 10">
+                    <input type="number" id="promoMaxUsesInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="จำนวนสิทธิ์สูงสุด เช่น 50 (เว้นว่าง = ไม่จำกัด)">
+                </div>
+                <button onclick="addPromoCode()" id="addPromoBtn" class="w-full bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold py-2 rounded-xl text-xs shadow">บันทึกโค้ดส่วนลด</button>
+                <div id="adminPromoList" class="space-y-1.5 max-h-36 overflow-y-auto pt-1">
+                    <p class="text-[11px] text-sky-200/65 text-center py-1">ยังไม่มีโค้ดส่วนลด</p>
+                </div>
+            </div>
+
+            <!-- จัดการตู้สุ่ม (Gacha) -->
+            <div class="space-y-3 mb-5 bg-slate-950/65 p-3.5 rounded-2xl border border-sky-200/20">
+                <h4 class="font-bold text-xs text-sky-200"><i class="fa-solid fa-dice mr-1"></i> เพิ่มตู้สุ่มรางวัล / ไอดีใหม่</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="gachaTitleInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อตู้สุ่ม เช่น กล่องสุ่มไอดี RoV">
+                    <select id="gachaGameInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
+                        <option value="rov">RoV</option>
+                        <option value="ranger">LINE Rangers</option>
+                        <option value="opbr">One Piece BR</option>
+                    </select>
+                    <input type="number" id="gachaPriceInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคาต่อครั้ง (บาท)">
+                    <div>
+                        <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปตู้สุ่ม (1 รูป)</label>
+                        <input type="file" id="gachaImageFile" accept="image/*" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-200 file:text-slate-950">
+                    </div>
+                </div>
+                <textarea id="gachaRewardsInput" rows="3" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50 font-mono" placeholder="ใส่รางวัล/รหัสลับ บรรทัดละ 1 ชิ้น เช่น&#10;user1:pass1&#10;user2:pass2"></textarea>
+                <button onclick="addNewGachaPool()" id="addGachaBtn" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2 rounded-xl text-xs shadow">บันทึกตู้สุ่มขึ้นหน้าร้าน</button>
+                <div id="adminGachaList" class="space-y-1.5 max-h-36 overflow-y-auto pt-1"></div>
+            </div>
+
+            <div class="space-y-3 mb-5 bg-slate-950/65 p-3.5 rounded-2xl border border-sky-200/20">
+                <h4 class="font-bold text-xs text-sky-200">เพิ่มรหัสไอดีเกมใหม่ลงหน้าร้าน (รองรับทุกรูปภาพ)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="adminTitle" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อสินค้า เช่น RoV 50 สกิน">
+                    <select id="adminGame" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
+                        <option value="rov">RoV</option>
+                        <option value="ranger">LINE Rangers</option>
+                        <option value="opbr">One Piece BR</option>
+                    </select>
+                    <input type="number" id="adminPrice" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคา (บาท)">
+                    <div>
+                        <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปปกหลัก (1 รูป)</label>
+                        <input type="file" id="adminImageFile" accept="image/*" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-200 file:text-slate-950">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปภาพเพิ่มเติมของไอดี (เลือกได้หลายรูปพร้อมกัน)</label>
+                    <input type="file" id="adminExtraImagesFile" accept="image/*" multiple class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1.5 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-300 file:text-slate-950">
+                </div>
+                <textarea id="adminSecret" rows="2" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50 font-mono" placeholder="ข้อมูลรหัสลับ (username:password)"></textarea>
+                <button onclick="addNewProduct()" id="addProductBtn" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold py-2 rounded-xl text-xs shadow">บันทึกสินค้าขึ้นหน้าร้าน</button>
+            </div>
+
+            <div class="mb-5 bg-slate-950/65 p-3.5 rounded-2xl border border-sky-200/20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                    <h4 class="font-bold text-xs text-sky-200"><i class="fa-solid fa-clipboard-list mr-1"></i> เช็กประวัติการซื้อ/สุ่ม (ใครได้รายการไหนไป)</h4>
+                    <input type="text" id="adminOrderSearch" oninput="filterAdminOrders()" class="bg-slate-900/90 border border-sky-200/25 rounded-lg px-2.5 py-1 text-[11px] text-sky-50 w-full sm:w-48" placeholder="ค้นหาคนซื้อ / ชื่อรายการ...">
+                </div>
+                <div id="adminAllOrdersList" class="space-y-2 max-h-60 overflow-y-auto">
+                    <p class="text-[11px] text-sky-200/65 text-center py-3">กำลังโหลดประวัติการสั่งซื้อ...</p>
+                </div>
+            </div>
+
+            <h4 class="text-xs font-bold text-sky-50 mb-2">รายการสินค้าที่กำลังวางขาย</h4>
+            <div id="adminProductTableList" class="space-y-2 max-h-40 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: Auth -->
+    <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 id="authTitle" class="text-base font-extrabold text-sky-50 mb-3"><i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ / สมัครสมาชิก</h3>
+            
+            <div class="flex space-x-2 mb-4 bg-slate-950/75 p-1 rounded-xl border border-sky-200/20">
+                <button onclick="switchAuthType('user')" id="btnAuthUser" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition">ยูสเซอร์เนม</button>
+                <button onclick="switchAuthType('email')" id="btnAuthEmail" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition">อีเมล</button>
+            </div>
+
+            <div class="space-y-3">
+                <div id="fieldIdentifierContainer">
+                    <label id="identifierLabel" class="block text-[11px] text-sky-100/80 font-medium mb-1">ชื่อผู้ใช้ (Username)</label>
+                    <input type="text" id="authIdentifier" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-sky-50" placeholder="ระบุยูสเซอร์เนมของคุณ">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-sky-100/80 font-medium mb-1">รหัสผ่าน (6 ตัวขึ้นไป)</label>
+                    <input type="password" id="authPassword" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-sky-50" placeholder="••••••••">
+                </div>
+                <button onclick="handleAuthSubmit()" id="authSubmitBtn" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow">เข้าสู่ระบบ</button>
+                <div class="text-center pt-1">
+                    <button onclick="toggleAuthMode()" id="authSwitchToggle" class="text-[11px] text-sky-200 font-semibold hover:underline">ยังไม่มีบัญชี? สมัครสมาชิกใหม่</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script ฉากท้องฟ้า ดวงจันทร์ ดวงดาว และละอองดาวเรืองแสง -->
+    <script>
+        (function initNightSkyParticles() {
+            const canvas = document.getElementById('nightSkyCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = 0;
+            let height = 0;
+            let stars = [];
+            let stardust = [];
+            let time = 0;
+
+            const celestialBodies = [
+                { xRatio: 0.78, yRatio: 0.18, r: 42, glow: 170, alpha: 0.95, isCrescent: false },
+                { xRatio: 0.56, yRatio: 0.12, r: 15, glow: 75, alpha: 0.75, isCrescent: false },
+                { xRatio: 0.22, yRatio: 0.22, r: 10, glow: 55, alpha: 0.65, isCrescent: true }
+            ];
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const starCount = Math.min(180, Math.floor((width * height) / 7500));
+                stars = Array.from({ length: starCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.75,
+                    size: Math.random() * 1.6 + 0.5,
+                    baseAlpha: Math.random() * 0.65 + 0.25,
+                    twinkleSpeed: Math.random() * 0.03 + 0.008,
+                    phase: Math.random() * Math.PI * 2
+                }));
+
+                const dustCount = Math.min(130, Math.floor((width * height) / 9500));
+                stardust = Array.from({ length: dustCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.2 + 0.7,
+                    driftX: Math.random() * 0.35 + 0.12,
+                    bobAmp: Math.random() * 14 + 6,
+                    bobSpeed: Math.random() * 1.4 + 0.5,
+                    glowSpeed: Math.random() * 2.4 + 0.9,
+                    phase: Math.random() * Math.PI * 2
+                }));
+            }
+
+            function draw() {
+                time += 0.016;
+
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+                skyGrad.addColorStop(0, '#040814');
+                skyGrad.addColorStop(0.45, '#0b1830');
+                skyGrad.addColorStop(0.75, '#12243e');
+                skyGrad.addColorStop(1, '#071120');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                const paleGlow = ctx.createRadialGradient(
+                    width * 0.65, height * 0.68, 25,
+                    width * 0.5, height * 0.78, Math.max(width, height) * 0.68
+                );
+                paleGlow.addColorStop(0, 'rgba(207, 236, 255, 0.15)');
+                paleGlow.addColorStop(0.55, 'rgba(148, 197, 233, 0.07)');
+                paleGlow.addColorStop(1, 'rgba(4, 8, 20, 0)');
+                ctx.fillStyle = paleGlow;
+                ctx.fillRect(0, 0, width, height);
+
+                for (const s of stars) {
+                    const alpha = s.baseAlpha + Math.sin(time * s.twinkleSpeed * 60 + s.phase) * 0.22;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(226, 243, 255, ${Math.max(0.08, Math.min(1, alpha))})`;
+                    ctx.fill();
+                }
+
+                for (const body of celestialBodies) {
+                    const bx = width * body.xRatio;
+                    const by = height * body.yRatio;
+
+                    const halo = ctx.createRadialGradient(bx, by, body.r * 0.2, bx, by, body.glow);
+                    halo.addColorStop(0, `rgba(224, 242, 254, ${0.36 * body.alpha})`);
+                    halo.addColorStop(0.45, `rgba(186, 230, 253, ${0.11 * body.alpha})`);
+                    halo.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                    ctx.fillStyle = halo;
+                    ctx.beginPath();
+                    ctx.arc(bx, by, body.glow, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(bx, by, body.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(232, 246, 255, ${body.alpha})`;
+                    ctx.fill();
+
+                    if (body.isCrescent) {
+                        ctx.globalCompositeOperation = 'destination-out';
+                        ctx.beginPath();
+                        ctx.arc(bx + body.r * 0.42, by - body.r * 0.15, body.r * 0.88, 0, Math.PI * 2);
+                        ctx.fillStyle = '#000';
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                const hillGrad = ctx.createLinearGradient(0, height * 0.68, 0, height);
+                hillGrad.addColorStop(0, 'rgba(14, 34, 54, 0.55)');
+                hillGrad.addColorStop(1, 'rgba(5, 13, 24, 0.92)');
+                ctx.fillStyle = hillGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, height);
+                ctx.lineTo(0, height * 0.76);
+                ctx.quadraticCurveTo(width * 0.35, height * 0.69, width * 0.7, height * 0.77);
+                ctx.quadraticCurveTo(width * 0.88, height * 0.81, width, height * 0.74);
+                ctx.lineTo(width, height);
+                ctx.closePath();
+                ctx.fill();
+
+                for (const d of stardust) {
+                    d.x += d.driftX + Math.sin(time * 0.7 + d.phase) * 0.25;
+                    if (d.x > width + 20) d.x = -20;
+
+                    const px = d.x;
+                    const py = d.y + Math.sin(time * d.bobSpeed + d.phase) * d.bobAmp;
+                    const twinkle = 0.5 + 0.5 * Math.sin(time * d.glowSpeed + d.phase);
+                    const alpha = 0.2 + twinkle * 0.75;
+
+                    const dotGlow = ctx.createRadialGradient(px, py, 0, px, py, d.radius * (3.2 + twinkle * 2));
+                    dotGlow.addColorStop(0, `rgba(240, 249, 255, ${alpha})`);
+                    dotGlow.addColorStop(0.45, `rgba(186, 230, 253, ${alpha * 0.45})`);
+                    dotGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                    ctx.fillStyle = dotGlow;
+                    ctx.beginPath();
+                    ctx.arc(px, py, d.radius * (3.2 + twinkle * 2), 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(px, py, d.radius * (0.7 + twinkle * 0.45), 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.15)})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
+    </script>
+
+    <!-- Script ระบบ Firebase & API -->
+    <script>
+        const API_BASE_URL = "https://pnw-shop-api.vercel.app";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBKM5mtvwCpQskz84ul-W-K2xXL6fJ-sJI",
+            authDomain: "pnw-shop.firebaseapp.com",
+            projectId: "pnw-shop",
+            storageBucket: "pnw-shop.firebasestorage.app",
+            messagingSenderId: "1068731483551",
+            appId: "1:1068731483551:web:1c1488d572ddf7b4ed69aa",
+            measurementId: "G-DKLY73S9XB"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const ADMIN_EMAIL = "phanuwithitachard1@gmail.com";
+        let allProducts = [];
+        let allGachaPools = [];
+        let allPromoCodes = [];
+        let allAdminOrders = [];
+        let salesStatsMap = {};
+        let currentFilter = 'all';
+        let isRegisterMode = false;
+        let authType = 'user';
+        let currentUserBalance = 0;
+        let unsubscribeUserDoc = null;
+
+        let pendingCheckoutItem = null;
+        let appliedPromo = null;
+
+        function makeStatDocId(title) {
+            const cleaned = String(title || '').trim().toLowerCase().replace(/[^a-z0-9ก-๙]+/g, '_').replace(/^_+|_+$/g, '');
+            return cleaned || 'item';
+        }
+
+        function getSoldCount(title) {
+            const key = makeStatDocId(title);
+            return Number(salesStatsMap[key]?.soldCount || 0);
+        }
+
+        function updateSummaryCounters() {
+            const filteredProducts = currentFilter === 'all'
+                ? allProducts
+                : allProducts.filter(p => p.game === currentFilter);
+
+            const availableEl = document.getElementById('statAvailableProducts');
+            const totalSoldEl = document.getElementById('statTotalSold');
+            const totalGachaEl = document.getElementById('statTotalGacha');
+
+            if (availableEl) {
+                availableEl.innerText = `${filteredProducts.length} ชิ้น`;
+            }
+
+            let statsBuyCount = 0;
+            let statsGachaCount = 0;
+            const gachaTitles = new Set(allGachaPools.map(g => makeStatDocId(g.title)));
+
+            Object.entries(salesStatsMap).forEach(([key, val]) => {
+                const count = Number(val?.soldCount) || 0;
+                if (gachaTitles.has(key)) {
+                    statsGachaCount += count;
+                } else {
+                    statsBuyCount += count;
+                }
+            });
+
+            if (totalSoldEl) {
+                totalSoldEl.innerText = `${statsBuyCount} ชิ้น`;
+            }
+            if (totalGachaEl) {
+                totalGachaEl.innerText = `${statsGachaCount} ครั้ง`;
+            }
+        }
+
+        function recordSaleStatInTransaction(transaction, title, incrementBy = 1) {
+            const key = makeStatDocId(title);
+            const statRef = db.collection("sales_stats").doc(key);
+            return transaction.get(statRef).then((statDoc) => {
+                const currentSold = statDoc.exists ? (Number(statDoc.data().soldCount) || 0) : 0;
+                transaction.set(statRef, {
+                    title: String(title || ''),
+                    soldCount: currentSold + incrementBy,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            });
+        }
+
+        function processImageFile(file, maxWidth = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("อ่านไฟล์รูปไม่สำเร็จ"));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("ไฟล์นี้ไม่ใช่รูปภาพหรือเสียหาย"));
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let currentQuality = quality;
+                        let dataUrl = canvas.toDataURL('image/jpeg', currentQuality);
+
+                        while (dataUrl.length > 680000 && currentQuality > 0.35) {
+                            currentQuality -= 0.1;
+                            dataUrl = canvas.toDataURL('image/jpeg', currentQuality);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function calculateDiscount(price, promo) {
+            if (!promo) return 0;
+            const base = Number(price) || 0;
+            if (promo.type === 'percent') {
+                const pct = Math.min(100, Math.max(0, Number(promo.value) || 0));
+                return Math.min(base, (base * pct) / 100);
+            }
+            return Math.min(base, Math.max(0, Number(promo.value) || 0));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            db.collection("sales_stats").onSnapshot((snapshot) => {
+                salesStatsMap = {};
+                snapshot.forEach((doc) => {
+                    salesStatsMap[doc.id] = doc.data();
+                });
+                filterCategory(currentFilter);
+            });
+
+            db.collection("products").onSnapshot((snapshot) => {
+                allProducts = [];
+                snapshot.forEach((doc) => {
+                    allProducts.push({ id: doc.id, ...doc.data() });
+                });
+                allProducts.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+                filterCategory(currentFilter);
+                renderAdminTable(allProducts);
+            });
+
+            db.collection("gacha_pools").onSnapshot((snapshot) => {
+                allGachaPools = [];
+                snapshot.forEach((doc) => {
+                    allGachaPools.push({ id: doc.id, ...doc.data() });
+                });
+                allGachaPools.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+                renderGachaPools(currentFilter === 'all' ? allGachaPools : allGachaPools.filter(g => g.game === currentFilter));
+                renderAdminGachaList(allGachaPools);
+                updateSummaryCounters();
+            });
+
+            db.collection("promo_codes").onSnapshot((snapshot) => {
+                allPromoCodes = [];
+                snapshot.forEach((doc) => {
+                    allPromoCodes.push({ id: doc.id, ...doc.data() });
+                });
+                renderAdminPromoList(allPromoCodes);
+            });
+
+            auth.onAuthStateChanged((user) => {
+                const authContainer = document.getElementById('authContainer');
+                const adminNavBtn = document.getElementById('adminNavBtn');
+                const adminStatusBadge = document.getElementById('adminStatusBadge');
+
+                if (unsubscribeUserDoc) {
+                    unsubscribeUserDoc();
+                    unsubscribeUserDoc = null;
+                }
+
+                if (user) {
+                    const displayName = user.displayName || user.email.split('@')[0];
+                    authContainer.innerHTML = `
+                        <div class="flex items-center space-x-1 bg-slate-900/80 border border-sky-200/25 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs whitespace-nowrap">
+                            <span class="text-sky-200 font-bold truncate max-w-[75px] sm:max-w-[95px]">${displayName}</span>
+                            <button onclick="handleLogout()" class="text-rose-400 hover:text-rose-300 ml-1" title="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button>
+                        </div>
+                    `;
+
+                    const userRef = db.collection("users").doc(user.uid);
+                    unsubscribeUserDoc = userRef.onSnapshot((doc) => {
+                        if (doc.exists) {
+                            currentUserBalance = doc.data().balance || 0;
+                        } else {
+                            userRef.set({ email: user.email, username: displayName, balance: 0 });
+                            currentUserBalance = 0;
+                        }
+                        document.getElementById('navBalance').innerText = currentUserBalance.toFixed(2) + ' ฿';
+                    });
+
+                    if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                        adminNavBtn.classList.remove('hidden');
+                        adminStatusBadge.innerHTML = `<span class="bg-emerald-400/15 border border-emerald-300/35 text-emerald-200 text-[11px] font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-shield-halved mr-1"></i> เจ้าของร้าน (Admin)</span>`;
+                        loadPendingTopups();
+                        loadAllOrdersForAdmin();
+                    } else {
+                        adminNavBtn.classList.add('hidden');
+                        adminStatusBadge.innerHTML = `<span class="bg-sky-200/15 border border-sky-200/30 text-sky-100 text-[11px] font-semibold px-3 py-1 rounded-full"><i class="fa-solid fa-user mr-1"></i> สมาชิก: ${displayName}</span>`;
+                    }
+                    loadUserOrders(user.uid);
+                } else {
+                    currentUserBalance = 0;
+                    document.getElementById('navBalance').innerText = '0.00 ฿';
+                    authContainer.innerHTML = `
+                        <button onclick="openAuthModal()" class="bg-slate-900/80 hover:bg-slate-800 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap">
+                            เข้าสู่ระบบ
+                        </button>
+                    `;
+                    adminNavBtn.classList.add('hidden');
+                    adminStatusBadge.innerHTML = '';
+                    document.getElementById('myOrdersList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>`;
+                    document.getElementById('myGachaList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>`;
+                    document.getElementById('buyCountBadge').innerText = '0';
+                    document.getElementById('gachaCountBadge').innerText = '0';
+                }
+            });
+        });
+
+        window.renderGachaPools = function(list) {
+            const container = document.getElementById('gachaList');
+            document.getElementById('gachaPoolCount').innerText = list.length + ' ตู้';
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-6 text-xs">ยังไม่มีตู้สุ่มในหมวดหมู่นี้</p>`;
+                return;
+            }
+            container.innerHTML = list.map(g => {
+                const remaining = Array.isArray(g.rewards) ? g.rewards.length : 0;
+                const soldCount = getSoldCount(g.title);
+                return `
+                <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
+                    <div class="h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
+                        <img src="${g.image || '179665175128.jpg'}" class="w-full h-full object-contain" onerror="this.src='179665175128.jpg'">
+                        <span class="absolute top-2.5 left-2.5 bg-amber-300 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] uppercase font-extrabold shadow">${g.game || 'GACHA'}</span>
+                        <span class="absolute top-2.5 right-2.5 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2.5 py-0.5 rounded-full text-[10px] font-bold">เหลือ ${remaining} รางวัล</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${g.title}</h3>
+                        <p class="text-[11px] text-amber-200/90 mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> สุ่มไปแล้ว ${soldCount} ครั้ง</p>
+                        <div class="mt-auto flex items-center justify-between pt-2.5 border-t border-sky-200/15">
+                            <span class="text-base font-extrabold text-amber-300">${g.price} ฿ / ครั้ง</span>
+                            <button onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-bold px-4 py-1.5 rounded-xl text-xs transition shadow">
+                                ${remaining > 0 ? 'สุ่มเลย!' : 'ของหมด'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        };
+
+        window.spinGachaPool = function(poolId) {
+            const user = auth.currentUser;
+            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสุ่มรางวัล!'); openAuthModal(); return; }
+
+            const pool = allGachaPools.find(p => p.id === poolId);
+            if (!pool) return;
+
+            if (currentUserBalance < pool.price) {
+                alert(`ยอดเงินคงเหลือไม่พอ (คุณมี ${currentUserBalance.toFixed(2)} ฿)\nกรุณาเติมเงินก่อนสุ่มครับ`);
+                openTopupModal();
+                return;
+            }
+
+            if (!confirm(`ยืนยันการสุ่ม "${pool.title}" ราคา ${pool.price} บาท?`)) return;
+
+            const userRef = db.collection("users").doc(user.uid);
+            const poolRef = db.collection("gacha_pools").doc(poolId);
+            const orderRef = db.collection("orders").doc();
+            const buyerName = user.displayName || user.email.split('@')[0];
+
+            db.runTransaction(async (transaction) => {
+                const poolDoc = await transaction.get(poolRef);
+                if (!poolDoc.exists) throw "ไม่พบตู้สุ่มนี้!";
+                const poolData = poolDoc.data();
+                const rewards = Array.isArray(poolData.rewards) ? [...poolData.rewards] : [];
+                if (rewards.length === 0) throw "ของรางวัลในตู้นี้หมดแล้ว!";
+
+                const userDoc = await transaction.get(userRef);
+                const balance = userDoc.exists ? (userDoc.data().balance || 0) : 0;
+                const cost = Number(poolData.price) || 0;
+                if (balance < cost) throw "ยอดเงินคงเหลือไม่พอ!";
+
+                const pickedIndex = Math.floor(Math.random() * rewards.length);
+                const [wonReward] = rewards.splice(pickedIndex, 1);
+
+                await recordSaleStatInTransaction(transaction, poolData.title, 1);
+
+                transaction.update(userRef, { balance: balance - cost });
+                transaction.update(poolRef, { rewards });
+                transaction.set(orderRef, {
+                    userId: user.uid,
+                    buyerName,
+                    userEmail: user.email,
+                    title: `[สุ่ม] ${poolData.title}`,
+                    price: cost,
+                    type: 'gacha',
+                    secret: wonReward,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                return { wonReward, title: poolData.title, cost };
+            }).then(({ wonReward, title, cost }) => {
+                document.getElementById('receiptHeading').innerText = 'สุ่มรางวัลสำเร็จ!';
+                document.getElementById('receiptTitle').innerText = `${title} (${cost} ฿)`;
+                document.getElementById('receiptSecret').innerText = wonReward;
+                document.getElementById('receiptModal').classList.remove('hidden');
+            }).catch((err) => {
+                alert('ไม่สามารถสุ่มได้: ' + err);
+            });
+        };
+
+        window.openGalleryModal = function(productId) {
+            const prod = allProducts.find(p => p.id === productId);
+            if (!prod) return;
+
+            const images = [];
+            if (prod.image) images.push(prod.image);
+            if (Array.isArray(prod.extraImages)) {
+                prod.extraImages.forEach(img => {
+                    if (img && !images.includes(img)) images.push(img);
+                });
+            }
+
+            document.getElementById('galleryTitle').innerHTML = `<i class="fa-solid fa-images text-sky-200 mr-2"></i> ${prod.title}`;
+            document.getElementById('galleryImagesContainer').innerHTML = images.map((src, idx) => `
+                <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-2 flex flex-col items-center">
+                    <a href="${src}" target="_blank" class="w-full">
+                        <img src="${src}" class="w-full h-56 object-contain rounded-xl bg-black/50" alt="รูปที่ ${idx + 1}">
+                    </a>
+                    <span class="text-[11px] text-sky-200 font-semibold mt-1.5">รูปที่ ${idx + 1} (แตะเพื่อเปิดรูปเต็ม)</span>
+                </div>
+            `).join('');
+
+            document.getElementById('galleryModal').classList.remove('hidden');
+        };
+        window.closeGalleryModal = () => document.getElementById('galleryModal').classList.add('hidden');
+
+        window.switchHistoryTab = function(tab) {
+            const btnBuy = document.getElementById('tabHistBuy');
+            const btnGacha = document.getElementById('tabHistGacha');
+            const listBuy = document.getElementById('myOrdersList');
+            const listGacha = document.getElementById('myGachaList');
+
+            if (tab === 'buy') {
+                btnBuy.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                btnGacha.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                listBuy.classList.remove('hidden');
+                listGacha.classList.add('hidden');
+            } else {
+                btnGacha.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                btnBuy.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                listGacha.classList.remove('hidden');
+                listBuy.classList.add('hidden');
+            }
+        };
+
+        window.switchAuthType = function(type) {
+            authType = type;
+            const btnUser = document.getElementById('btnAuthUser');
+            const btnEmail = document.getElementById('btnAuthEmail');
+            const label = document.getElementById('identifierLabel');
+            const input = document.getElementById('authIdentifier');
+
+            if (type === 'user') {
+                btnUser.className = "flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                btnEmail.className = "flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                label.innerText = "ชื่อผู้ใช้ (Username)";
+                input.placeholder = "ระบุยูสเซอร์เนมของคุณ";
+            } else {
+                btnEmail.className = "flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                btnUser.className = "flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                label.innerText = "อีเมล (Email)";
+                input.placeholder = "example@email.com";
+            }
+        };
+
+        window.switchTopupTab = function(tab) {
+            const tabGift = document.getElementById('tabTruegift');
+            const tabQr = document.getElementById('tabQr');
+            const panelGift = document.getElementById('panelTruegift');
+            const panelQr = document.getElementById('panelQr');
+
+            if (tab === 'truegift') {
+                tabGift.className = "flex-1 py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                tabQr.className = "flex-1 py-2 rounded-lg text-xs font-bold text-sky-100 transition";
+                panelGift.classList.remove('hidden');
+                panelQr.classList.add('hidden');
+            } else {
+                tabQr.className = "flex-1 py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                tabGift.className = "flex-1 py-2 rounded-lg text-xs font-bold text-sky-100 transition";
+                panelQr.className = "space-y-3 text-center";
+                panelGift.classList.add('hidden');
+            }
+        };
+
+        window.renderProducts = function(list) {
+            const container = document.getElementById('productList');
+            document.getElementById('productCount').innerText = list.length + ' รายการ';
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">ยังไม่มีสินค้าในหมวดหมู่นี้</p>`;
+                return;
+            }
+            container.innerHTML = list.map(p => {
+                const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
+                const totalPhotos = 1 + extraCount;
+                const soldCount = getSoldCount(p.title);
+                const moreBtnHtml = extraCount > 0
+                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-2 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1.5 rounded-xl text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูปภาพเพิ่มเติม (${totalPhotos} รูป)</button>`
+                    : '';
+
+                return `
+                <div class="glass-panel border border-sky-200/25 hover:border-sky-200/50 rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
+                    <div class="h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
+                        <img src="${p.image}" class="w-full h-full object-contain" onerror="this.src='https://picsum.photos/seed/fallback/500/300'">
+                        <span class="absolute top-2.5 left-2.5 bg-sky-200 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] uppercase font-extrabold shadow">${p.game}</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${p.title}</h3>
+                        <p class="text-[11px] text-sky-200/85 mb-2.5"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
+                        ${moreBtnHtml}
+                        <div class="mt-auto flex items-center justify-between pt-2.5 border-t border-sky-200/15">
+                            <span class="text-base font-extrabold text-sky-200">${p.price} ฿</span>
+                            <button onclick="buyProduct('${p.id}', ${p.price}, '${p.title.replace(/'/g, "\\'")}')" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-4 py-1.5 rounded-xl text-xs transition shadow">ซื้อทันที</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        };
+
+        window.filterCategory = function(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0");
+            document.getElementById(`btn-cat-${cat}`).className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-sky-200 text-slate-950 shrink-0 shadow";
+            if (cat === 'all') {
+                renderProducts(allProducts);
+                renderGachaPools(allGachaPools);
+            } else {
+                renderProducts(allProducts.filter(p => p.game === cat));
+                renderGachaPools(allGachaPools.filter(g => g.game === cat));
+            }
+            updateSummaryCounters();
+        };
+
+        function updateCheckoutSummary() {
+            if (!pendingCheckoutItem) return;
+            const orig = Number(pendingCheckoutItem.price) || 0;
+            const discount = calculateDiscount(orig, appliedPromo);
+            const finalPrice = Math.max(0, orig - discount);
+
+            document.getElementById('checkoutTitle').innerText = pendingCheckoutItem.title;
+            document.getElementById('checkoutOriginalPrice').innerText = orig.toFixed(2) + ' ฿';
+            document.getElementById('checkoutDiscountText').innerText = `-${discount.toFixed(2)} ฿`;
+            document.getElementById('checkoutFinalPrice').innerText = finalPrice.toFixed(2) + ' ฿';
+        }
+
+        window.resetAppliedPromo = function() {
+            if (appliedPromo) {
+                appliedPromo = null;
+                document.getElementById('promoFeedback').innerText = '';
+                document.getElementById('promoFeedback').className = 'text-[11px] mt-1 text-sky-200/75';
+                updateCheckoutSummary();
+            }
+        };
+
+        window.applyPromoCode = async function() {
+            if (!pendingCheckoutItem) return;
+            const code = document.getElementById('checkoutPromoInput').value.trim().toUpperCase();
+            const feedback = document.getElementById('promoFeedback');
+
+            if (!code) {
+                feedback.innerText = 'กรุณากรอกโค้ดส่วนลดก่อนครับ';
+                feedback.className = 'text-[11px] mt-1 text-rose-300';
+                return;
+            }
+
+            try {
+                const doc = await db.collection("promo_codes").doc(code).get();
+                if (!doc.exists) {
+                    appliedPromo = null;
+                    feedback.innerText = 'ไม่พบโค้ดส่วนลดนี้';
+                    feedback.className = 'text-[11px] mt-1 text-rose-300';
+                    updateCheckoutSummary();
+                    return;
+                }
+
+                const data = doc.data();
+                const usedCount = Number(data.usedCount) || 0;
+                const maxUses = data.maxUses ? Number(data.maxUses) : null;
+
+                if (maxUses !== null && usedCount >= maxUses) {
+                    appliedPromo = null;
+                    feedback.innerText = 'โค้ดส่วนลดนี้ถูกใช้ครบจำนวนสิทธิ์แล้ว';
+                    feedback.className = 'text-[11px] mt-1 text-rose-300';
+                    updateCheckoutSummary();
+                    return;
+                }
+
+                appliedPromo = { id: doc.id, ...data };
+                const disc = calculateDiscount(pendingCheckoutItem.price, appliedPromo);
+                feedback.innerText = `ใช้โค้ด ${doc.id} สำเร็จ ลด ${disc.toFixed(2)} บาท`;
+                feedback.className = 'text-[11px] mt-1 text-emerald-300 font-semibold';
+                updateCheckoutSummary();
+            } catch (err) {
+                feedback.innerText = 'ตรวจสอบโค้ดไม่สำเร็จ: ' + err.message;
+                feedback.className = 'text-[11px] mt-1 text-rose-300';
+            }
+        };
+
+        window.buyProduct = function(productId, price, title) {
+            const user = auth.currentUser;
+            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสั่งซื้อสินค้า!'); openAuthModal(); return; }
+
+            pendingCheckoutItem = { productId, price: Number(price), title };
+            appliedPromo = null;
+            document.getElementById('checkoutPromoInput').value = '';
+            document.getElementById('promoFeedback').innerText = '';
+            updateCheckoutSummary();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        };
+
+        window.closeCheckoutModal = function() {
+            pendingCheckoutItem = null;
+            appliedPromo = null;
+            document.getElementById('checkoutModal').classList.add('hidden');
+        };
+
+        window.confirmCheckoutPurchase = function() {
+            const user = auth.currentUser;
+            if (!user || !pendingCheckoutItem) return;
+
+            const { productId, title } = pendingCheckoutItem;
+            const origPrice = Number(pendingCheckoutItem.price) || 0;
+            const promoCodeId = appliedPromo ? appliedPromo.id : null;
+            const discount = appliedPromo ? calculateDiscount(origPrice, appliedPromo) : 0;
+            const finalPrice = Math.max(0, origPrice - discount);
+
+            if (currentUserBalance < finalPrice) {
+                alert(`ยอดเงินคงเหลือไม่พอ (คุณมี ${currentUserBalance.toFixed(2)} ฿, ต้องชำระ ${finalPrice.toFixed(2)} ฿)\nกรุณาเติมเงินก่อนซื้อครับ`);
+                closeCheckoutModal();
+                openTopupModal();
+                return;
+            }
+
+            const btn = document.getElementById('confirmCheckoutBtn');
+            btn.disabled = true;
+            btn.innerText = 'กำลังดำเนินการ...';
+
+            const userRef = db.collection("users").doc(user.uid);
+            const productRef = db.collection("products").doc(productId);
+            const orderRef = db.collection("orders").doc();
+            const promoRef = promoCodeId ? db.collection("promo_codes").doc(promoCodeId) : null;
+            const buyerName = user.displayName || user.email.split('@')[0];
+
+            db.runTransaction(async (transaction) => {
+                const prodDoc = await transaction.get(productRef);
+                if (!prodDoc.exists) throw "ขออภัย สินค้านี้ถูกซื้อไปแล้ว!";
+
+                const userDoc = await transaction.get(userRef);
+                const balance = userDoc.exists ? (userDoc.data().balance || 0) : 0;
+
+                let actualDiscount = 0;
+                let promoDoc = null;
+                if (promoRef) {
+                    promoDoc = await transaction.get(promoRef);
+                    if (!promoDoc.exists) throw "โค้ดส่วนลดไม่ถูกต้อง!";
+                    const pData = promoDoc.data();
+                    const usedCount = Number(pData.usedCount) || 0;
+                    const maxUses = pData.maxUses ? Number(pData.maxUses) : null;
+                    if (maxUses !== null && usedCount >= maxUses) throw "โค้ดส่วนลดนี้ถูกใช้ครบสิทธิ์แล้ว!";
+                    actualDiscount = calculateDiscount(origPrice, pData);
+                }
+
+                const netPrice = Math.max(0, origPrice - actualDiscount);
+                if (balance < netPrice) throw "ยอดเงินคงเหลือไม่พอ!";
+
+                const prodData = prodDoc.data();
+                const secretData = prodData.secret;
+                await recordSaleStatInTransaction(transaction, prodData.title || title, 1);
+
+                transaction.update(userRef, { balance: balance - netPrice });
+                if (promoRef && promoDoc) {
+                    const nextUsed = (Number(promoDoc.data().usedCount) || 0) + 1;
+                    transaction.update(promoRef, { usedCount: nextUsed });
+                }
+                transaction.delete(productRef);
+                transaction.set(orderRef, {
+                    userId: user.uid,
+                    buyerName: buyerName,
+                    userEmail: user.email,
+                    title: title,
+                    price: netPrice,
+                    originalPrice: origPrice,
+                    discount: actualDiscount,
+                    promoCode: promoCodeId || null,
+                    type: 'buy',
+                    secret: secretData,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                return { secretData, netPrice, actualDiscount };
+            }).then(({ secretData, netPrice, actualDiscount }) => {
+                closeCheckoutModal();
+                document.getElementById('receiptHeading').innerText = 'สั่งซื้อสำเร็จ!';
+                document.getElementById('receiptTitle').innerText = actualDiscount > 0
+                    ? `${title} (จ่าย ${netPrice.toFixed(2)} ฿ • ลด ${actualDiscount.toFixed(2)} ฿)`
+                    : `${title} (${netPrice.toFixed(2)} ฿)`;
+                document.getElementById('receiptSecret').innerText = secretData;
+                document.getElementById('receiptModal').classList.remove('hidden');
+            }).catch((err) => {
+                alert('ไม่สามารถซื้อได้: ' + err);
+            }).finally(() => {
+                btn.disabled = false;
+                btn.innerText = 'ยืนยันชำระเงิน';
+            });
+        };
+
+        window.loadUserOrders = function(userId) {
+            db.collection("orders").where("userId", "==", userId).onSnapshot((snapshot) => {
+                const buyContainer = document.getElementById('myOrdersList');
+                const gachaContainer = document.getElementById('myGachaList');
+
+                let buyOrders = [];
+                let gachaOrders = [];
+
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (data.type === 'gacha') {
+                        gachaOrders.push(data);
+                    } else {
+                        buyOrders.push(data);
+                    }
+                });
+
+                buyOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+                gachaOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+                document.getElementById('buyCountBadge').innerText = buyOrders.length;
+                document.getElementById('gachaCountBadge').innerText = gachaOrders.length;
+
+                if (buyOrders.length === 0) {
+                    buyContainer.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการซื้อสินค้า</p>`;
+                } else {
+                    buyContainer.innerHTML = buyOrders.map(o => `
+                        <div class="bg-slate-950/75 p-3 rounded-xl border border-sky-200/20 text-xs mb-2">
+                            <p class="font-bold text-sky-50">${o.title} (${o.price} ฿)${o.promoCode ? ` <span class="text-emerald-300 font-normal">[โค้ด ${o.promoCode}]</span>` : ''}</p>
+                            <p class="font-mono text-emerald-300 font-semibold text-[11px] select-all mt-1">รหัสลับ: ${o.secret}</p>
+                        </div>
+                    `).join('');
+                }
+
+                if (gachaOrders.length === 0) {
+                    gachaContainer.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการสุ่ม</p>`;
+                } else {
+                    gachaContainer.innerHTML = gachaOrders.map(o => `
+                        <div class="bg-slate-950/75 p-3 rounded-xl border border-sky-200/20 text-xs mb-2">
+                            <p class="font-bold text-sky-50">${o.title} (${o.price} ฿)</p>
+                            <p class="font-mono text-emerald-300 font-semibold text-[11px] select-all mt-1">รางวัล/รหัสลับ: ${o.secret}</p>
+                        </div>
+                    `).join('');
+                }
+            });
+        };
+
+        window.loadAllOrdersForAdmin = function() {
+            db.collection("orders").onSnapshot((snapshot) => {
+                allAdminOrders = [];
+                snapshot.forEach((doc) => {
+                    allAdminOrders.push({ id: doc.id, ...doc.data() });
+                });
+                allAdminOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+                renderAdminAllOrders(allAdminOrders);
+            });
+        };
+
+        window.filterAdminOrders = function() {
+            const keyword = document.getElementById('adminOrderSearch').value.toLowerCase().trim();
+            if (!keyword) {
+                renderAdminAllOrders(allAdminOrders);
+                return;
+            }
+            const filtered = allAdminOrders.filter(o =>
+                (o.buyerName && o.buyerName.toLowerCase().includes(keyword)) ||
+                (o.userEmail && o.userEmail.toLowerCase().includes(keyword)) ||
+                (o.title && o.title.toLowerCase().includes(keyword)) ||
+                (o.secret && o.secret.toLowerCase().includes(keyword))
+            );
+            renderAdminAllOrders(filtered);
+        };
+
+        window.renderAdminAllOrders = function(list) {
+            const container = document.getElementById('adminAllOrdersList');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-3">ยังไม่มีประวัติการซื้อสินค้า</p>`;
+                return;
+            }
+            container.innerHTML = list.map(o => {
+                const dateStr = o.createdAt ? new Date(o.createdAt.toMillis()).toLocaleString('th-TH') : 'เมื่อสักครู่';
+                const buyerDisplay = o.buyerName || (o.userEmail ? o.userEmail.split('@')[0] : 'ไม่ระบุชื่อ');
+                return `
+                    <div class="bg-slate-900/90 p-2.5 rounded-xl border border-sky-200/20 text-xs space-y-1">
+                        <div class="flex flex-wrap justify-between items-center gap-1">
+                            <div>
+                                <span class="font-bold text-sky-200">คนซื้อ: ${buyerDisplay}</span>
+                                <span class="text-[10px] text-sky-100/65">(${o.userEmail || '-'})</span>
+                            </div>
+                            <span class="text-[10px] text-sky-100/60">${dateStr}</span>
+                        </div>
+                        <p class="text-sky-50">รายการ: <span class="font-bold">${o.title}</span> (${o.price} ฿)${o.promoCode ? ` <span class="text-emerald-300">[โค้ด ${o.promoCode}]</span>` : ''}</p>
+                        <p class="font-mono text-[11px] text-emerald-300 font-semibold bg-slate-950/80 px-2 py-1 rounded border border-sky-200/15 break-all select-all">รหัสลับ: ${o.secret}</p>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.submitTrueGift = async function() {
+            const user = auth.currentUser;
+            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนเติมเงิน!'); openAuthModal(); return; }
+            const link = document.getElementById('truegiftLink').value.trim();
+            const btn = document.getElementById('truegiftSubmitBtn');
+
+            if (!link || !link.includes('truemoney.com')) {
+                alert('กรุณากรอกลิงก์ซองของขวัญ TrueMoney ให้ถูกต้อง');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'กำลังรับซองและตรวจสอบยอดเงิน...';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/topup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: user.uid, giftLink: link })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'ไม่สามารถรับซองอั่งเปาได้');
+                }
+
+                document.getElementById('truegiftLink').value = '';
+                closeTopupModal();
+                alert(data.message || `เติมเงินสำเร็จ +${Number(data.amount || 0).toFixed(2)} ฿`);
+            } catch (err) {
+                alert('เติมเงินไม่สำเร็จ: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'เติมเงินอัตโนมัติทันที';
+            }
+        };
+
+        window.submitQrSlip = async function() {
+            const user = auth.currentUser;
+            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนตรวจสอบสลิป!'); openAuthModal(); return; }
+            const fileInput = document.getElementById('qrSlipFile');
+            const btn = document.getElementById('qrSlipSubmitBtn');
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert('กรุณาแนบรูปภาพสลิปการโอนเงินด้วยครับ');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            btn.disabled = true;
+            btn.innerText = 'กำลังตรวจสอบสลิปกับระบบ...';
+
+            try {
+                const slipImageBase64 = await processImageFile(file, 1280, 0.85);
+                const res = await fetch(`${API_BASE_URL}/api/slip`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: user.uid,
+                        imageBase64: slipImageBase64,
+                        mimeType: 'image/jpeg',
+                        fileName: file.name || 'slip.jpg'
+                    })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'ตรวจสลิปไม่ผ่าน');
+                }
+
+                document.getElementById('qrAmount').value = '';
+                document.getElementById('qrSlipFile').value = '';
+                closeTopupModal();
+                alert(data.message || `ตรวจสลิปสำเร็จ เติมเงิน +${Number(data.amount || 0).toFixed(2)} ฿`);
+            } catch (err) {
+                alert('ตรวจสอบสลิปไม่สำเร็จ: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'ตรวจสอบสลิปและเติมเงินอัตโนมัติ';
+            }
+        };
+
+        window.loadPendingTopups = function() {
+            db.collection("topups").where("status", "==", "pending").onSnapshot((snapshot) => {
+                const container = document.getElementById('adminTopupList');
+                const badge = document.getElementById('pendingTopupBadge');
+                if (snapshot.empty) {
+                    container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-2">ไม่มีรายการสลิปรอตรวจสอบ</p>`;
+                    badge.classList.add('hidden');
+                    return;
+                }
+                badge.innerText = snapshot.size;
+                badge.classList.remove('hidden');
+
+                let html = '';
+                snapshot.forEach((doc) => {
+                    const t = doc.data();
+                    html += `
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-amber-200/30 text-xs flex flex-col sm:flex-row justify-between items-center gap-3">
+                            <div class="flex items-center space-x-3 w-full sm:w-auto">
+                                <a href="${t.slipImage}" target="_blank" class="shrink-0">
+                                    <img src="${t.slipImage}" class="w-16 h-16 object-cover rounded-lg border border-sky-200/25 hover:opacity-80">
+                                </a>
+                                <div>
+                                    <p class="font-bold text-sky-50">${t.userEmail}</p>
+                                    <p class="text-emerald-300 font-bold text-sm">+${t.amount} ฿</p>
+                                    <p class="text-[10px] text-sky-100/65">แตะที่รูปเพื่อดูสลิปเต็ม</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-1 shrink-0 w-full sm:w-auto justify-end">
+                                <button onclick="approveTopup('${doc.id}', '${t.userId}', ${t.amount})" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-bold">อนุมัติเครดิต</button>
+                                <button onclick="rejectTopup('${doc.id}')" class="bg-rose-500/20 text-rose-300 font-semibold px-3 py-1.5 rounded-lg text-xs">ปฏิเสธ</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            });
+        };
+
+        window.approveTopup = function(topupId, targetUserId, amount) {
+            if (confirm(`ยืนยันการเติมเงิน +${amount} บาท ให้ลูกค้า?`)) {
+                const userRef = db.collection("users").doc(targetUserId);
+                const topupRef = db.collection("topups").doc(topupId);
+                db.runTransaction((t) => {
+                    return t.get(userRef).then((doc) => {
+                        const oldBal = doc.exists ? (doc.data().balance || 0) : 0;
+                        t.set(userRef, { balance: oldBal + amount }, { merge: true });
+                        t.update(topupRef, { status: 'approved' });
+                    });
+                }).then(() => alert('อนุมัติยอดเงินสำเร็จ!')).catch(err => alert('Error: ' + err));
+            }
+        };
+
+        window.rejectTopup = function(topupId) {
+            if (confirm('ปฏิเสธรายการนี้?')) db.collection("topups").doc(topupId).update({ status: 'rejected' });
+        };
+
+        window.addPromoCode = async function() {
+            const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+            const type = document.getElementById('promoTypeInput').value;
+            const value = parseFloat(document.getElementById('promoValueInput').value);
+            const maxUsesRaw = document.getElementById('promoMaxUsesInput').value.trim();
+            const maxUses = maxUsesRaw ? parseInt(maxUsesRaw, 10) : null;
+
+            if (!code || !value || value <= 0) {
+                alert('กรุณากรอกรหัสโค้ดและมูลค่าส่วนลดให้ถูกต้อง');
+                return;
+            }
+
+            try {
+                await db.collection("promo_codes").doc(code).set({
+                    code,
+                    type,
+                    value,
+                    maxUses: maxUses && maxUses > 0 ? maxUses : null,
+                    usedCount: 0,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                document.getElementById('promoCodeInput').value = '';
+                document.getElementById('promoValueInput').value = '';
+                document.getElementById('promoMaxUsesInput').value = '';
+                alert(`บันทึกโค้ด ${code} เรียบร้อยแล้ว`);
+            } catch (err) {
+                alert('บันทึกโค้ดไม่สำเร็จ: ' + err.message);
+            }
+        };
+
+        window.renderAdminPromoList = function(list) {
+            const container = document.getElementById('adminPromoList');
+            if (!list || list.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-1">ยังไม่มีโค้ดส่วนลด</p>`;
+                return;
+            }
+            container.innerHTML = list.map(p => {
+                const discText = p.type === 'percent' ? `ลด ${p.value}%` : `ลด ${p.value}฿`;
+                const limitText = p.maxUses ? `${p.usedCount || 0}/${p.maxUses} ครั้ง` : `ใช้แล้ว ${p.usedCount || 0} ครั้ง`;
+                return `
+                    <div class="flex items-center justify-between bg-slate-900/85 px-2.5 py-1.5 rounded-xl border border-sky-200/20 text-xs">
+                        <span class="font-mono font-bold text-amber-200">${p.id}</span>
+                        <span class="text-sky-100 text-[11px]">${discText} • ${limitText}</span>
+                        <button onclick="deletePromoCode('${p.id}')" class="bg-rose-500/20 text-rose-300 font-semibold px-2 py-0.5 rounded-lg text-[11px]">ลบ</button>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.deletePromoCode = function(codeId) {
+            if (confirm(`ยืนยันการลบโค้ด ${codeId}?`)) {
+                db.collection("promo_codes").doc(codeId).delete();
+            }
+        };
+
+        window.addNewGachaPool = async function() {
+            const title = document.getElementById('gachaTitleInput').value.trim();
+            const game = document.getElementById('gachaGameInput').value;
+            const price = parseFloat(document.getElementById('gachaPriceInput').value);
+            const rewardsRaw = document.getElementById('gachaRewardsInput').value;
+            const fileInput = document.getElementById('gachaImageFile');
+            const btn = document.getElementById('addGachaBtn');
+
+            const rewards = rewardsRaw
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            if (!title || !price || price <= 0 || rewards.length === 0) {
+                alert('กรุณากรอกชื่อตู้ ราคา และใส่รางวัลอย่างน้อย 1 บรรทัด');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'กำลังบันทึกตู้สุ่ม...';
+
+            try {
+                let imageUrl = '179665175128.jpg';
+                if (fileInput.files && fileInput.files[0]) {
+                    imageUrl = await processImageFile(fileInput.files[0], 1280, 0.85);
+                }
+
+                await db.collection("gacha_pools").add({
+                    title,
+                    game,
+                    price,
+                    image: imageUrl,
+                    rewards,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('gachaTitleInput').value = '';
+                document.getElementById('gachaPriceInput').value = '';
+                document.getElementById('gachaRewardsInput').value = '';
+                document.getElementById('gachaImageFile').value = '';
+                alert(`เพิ่มตู้สุ่ม "${title}" สำเร็จ (${rewards.length} รางวัล)`);
+            } catch (err) {
+                alert('เพิ่มตู้สุ่มไม่สำเร็จ: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'บันทึกตู้สุ่มขึ้นหน้าร้าน';
+            }
+        };
+
+        window.renderAdminGachaList = function(list) {
+            const container = document.getElementById('adminGachaList');
+            if (!list || list.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-1">ยังไม่มีตู้สุ่ม</p>`;
+                return;
+            }
+            container.innerHTML = list.map(g => {
+                const rem = Array.isArray(g.rewards) ? g.rewards.length : 0;
+                return `
+                    <div class="flex items-center justify-between bg-slate-900/85 px-2.5 py-1.5 rounded-xl border border-sky-200/20 text-xs">
+                        <span class="text-sky-50 font-medium truncate max-w-[230px]">${g.title} (${g.price}฿ • เหลือ ${rem})</span>
+                        <button onclick="deleteGachaPool('${g.id}')" class="bg-rose-500/20 text-rose-300 font-semibold px-2 py-0.5 rounded-lg text-[11px]">ลบ</button>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.deleteGachaPool = function(poolId) {
+            if (confirm('ยืนยันการลบตู้สุ่มนี้?')) {
+                db.collection("gacha_pools").doc(poolId).delete();
+            }
+        };
+
+        window.toggleAuthMode = function() {
+            isRegisterMode = !isRegisterMode;
+            document.getElementById('authTitle').innerHTML = isRegisterMode ? '<i class="fa-solid fa-user-plus text-sky-200 mr-2"></i> สมัครสมาชิกใหม่' : '<i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ';
+            document.getElementById('authSubmitBtn').innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+            document.getElementById('authSwitchToggle').innerText = isRegisterMode ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
+        };
+
+        window.handleAuthSubmit = function() {
+            const rawInput = document.getElementById('authIdentifier').value.trim();
+            const pass = document.getElementById('authPassword').value;
+            if (!rawInput || !pass) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
+
+            let email = rawInput;
+            if (authType === 'user') {
+                if (rawInput.includes('@')) { alert('กรุณาอย่าใส่เครื่องหมาย @ หากใช้ยูสเซอร์เนม'); return; }
+                email = `${rawInput.toLowerCase().replace(/\s+/g, '')}@pnwshop.internal`;
+            }
+
+            if (isRegisterMode) {
+                auth.createUserWithEmailAndPassword(email, pass)
+                    .then((cred) => {
+                        return cred.user.updateProfile({ displayName: rawInput }).then(() => {
+                            db.collection("users").doc(cred.user.uid).set({ email: email, username: rawInput, balance: 0 });
+                            alert('สมัครสมาชิกสำเร็จ!');
+                            closeAuthModal();
+                        });
+                    })
+                    .catch((error) => { alert('สมัครไม่สำเร็จ: ' + error.message); });
+            } else {
+                auth.signInWithEmailAndPassword(email, pass)
+                    .then(() => { alert('เข้าสู่ระบบสำเร็จ!'); closeAuthModal(); })
+                    .catch((error) => { alert('เข้าสู่ระบบไม่สำเร็จ: ' + error.message); });
+            }
+        };
+
+        window.handleLogout = function() {
+            auth.signOut().then(() => alert('ออกจากระบบเรียบร้อยแล้ว'));
+        };
+
+        window.renderAdminTable = function(list) {
+            const container = document.getElementById('adminProductTableList');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-2">ไม่มีสินค้า</p>`;
+                return;
+            }
+            container.innerHTML = list.map(p => {
+                const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
+                return `
+                <div class="flex items-center justify-between bg-slate-900/85 p-2 rounded-xl border border-sky-200/20 text-xs">
+                    <span class="text-sky-50 font-medium truncate max-w-[220px]">${p.title} (${p.price}฿)${extraCount > 0 ? ` [+${extraCount} รูป]` : ''}</span>
+                    <button onclick="deleteProduct('${p.id}')" class="bg-rose-500/20 text-rose-300 font-semibold px-2.5 py-1 rounded-lg text-[11px]">ลบ</button>
+                </div>
+            `;
+            }).join('');
+        };
+
+        window.addNewProduct = async function() {
+            const title = document.getElementById('adminTitle').value.trim();
+            const game = document.getElementById('adminGame').value;
+            const price = parseFloat(document.getElementById('adminPrice').value);
+            const secret = document.getElementById('adminSecret').value.trim();
+            const fileInput = document.getElementById('adminImageFile');
+            const extraInput = document.getElementById('adminExtraImagesFile');
+            const btn = document.getElementById('addProductBtn');
+
+            if (!title || !price || !secret) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
+
+            btn.disabled = true;
+            btn.innerText = 'กำลังเตรียมรูปภาพและบันทึก...';
+
+            try {
+                let mainImage = `https://picsum.photos/seed/rand${Date.now()}/500/300`;
+                if (fileInput.files && fileInput.files[0]) {
+                    mainImage = await processImageFile(fileInput.files[0], 1280, 0.85);
+                }
+
+                const extraImages = [];
+                if (extraInput.files && extraInput.files.length > 0) {
+                    for (let i = 0; i < extraInput.files.length; i++) {
+                        const processed = await processImageFile(extraInput.files[i], 1280, 0.82);
+                        extraImages.push(processed);
+                    }
+                }
+
+                await db.collection("products").add({
+                    title,
+                    game,
+                    price,
+                    image: mainImage,
+                    extraImages,
+                    secret,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('adminTitle').value = '';
+                document.getElementById('adminPrice').value = '';
+                document.getElementById('adminImageFile').value = '';
+                document.getElementById('adminExtraImagesFile').value = '';
+                document.getElementById('adminSecret').value = '';
+                alert('เพิ่มสินค้าสำเร็จ!');
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'บันทึกสินค้าขึ้นหน้าร้าน';
+            }
+        };
+
+        window.deleteProduct = function(id) {
+            if (confirm('ยืนยันการลบสินค้านี้?')) {
+                db.collection("products").doc(id).delete().then(() => alert('ลบสินค้าสำเร็จ!'));
+            }
+        };
+
+        window.closeReceiptModal = () => {
+            document.getElementById('receiptHeading').innerText = 'สั่งซื้อสำเร็จ!';
+            document.getElementById('receiptModal').classList.add('hidden');
+        };
+        window.openAdminModal = () => document.getElementById('adminModal').classList.remove('hidden');
+        window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
+        window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
+        window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+        window.openTopupModal = () => document.getElementById('topupModal').classList.remove('hidden');
+        window.closeTopupModal = () => document.getElementById('topupModal').classList.add('hidden');
+    </script>
+</body>
+</html>
