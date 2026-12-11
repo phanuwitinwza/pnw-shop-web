@@ -77,7 +77,7 @@
             background: rgba(3, 6, 12, 0.98);
         }
 
-        /* บังคับมุมมองเดสก์ท็อปบนจอเล็กเมื่อผู้ใช้เลือกโหมดเดสก์ท็อป */
+        /* บังคับมุมมองเดสก์ท็อปเมื่อผู้ใช้เลือกโหมดเดสก์ท็อป */
         body.force-desktop-view .desktop-grid-3 {
             grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
         }
@@ -98,37 +98,36 @@
 
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg">
-        <div class="desktop-container max-w-7xl mx-auto px-3 sm:px-4 h-20 flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2.5 shrink-0">
-                <img src="1796651751528.jpg" alt="PNW Shop Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-sky-200/40 shadow-[0_0_15px_rgba(186,230,253,0.25)]" onerror="this.style.display='none'">
+        <div class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-1.5">
+            <div class="flex items-center space-x-2 shrink-0">
+                <img src="1796651751528.jpg" alt="PNW Shop Logo" class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl object-cover border border-sky-200/40 shadow-[0_0_15px_rgba(186,230,253,0.25)]" onerror="this.style.display='none'">
                 <div>
-                    <span class="text-base sm:text-2xl font-extrabold tracking-wide text-sky-100 drop-shadow whitespace-nowrap">PNW Shop</span>
+                    <span class="text-sm sm:text-2xl font-extrabold tracking-wide text-sky-100 drop-shadow whitespace-nowrap">PNW Shop</span>
                     <p class="text-[10px] text-sky-200/75 font-medium hidden md:block">ใต้แสงดาวและสายลมแห่งทุ่งหญ้า • พร้อมส่ง 24 ชม.</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-1.5 sm:space-x-3">
+            <div class="flex items-center space-x-1.5 sm:space-x-2.5">
                 <div class="bg-slate-900/75 border border-sky-200/25 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs flex items-center space-x-1 whitespace-nowrap">
                     <i class="fa-solid fa-wallet text-sky-300"></i>
                     <span id="navBalance" class="font-bold text-sky-50">0.00 ฿</span>
                 </div>
-                <button onclick="openTopupModal()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs transition shadow-[0_0_15px_rgba(186,230,253,0.35)] whitespace-nowrap">
+                <button onclick="openTopupModal()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs transition shadow-[0_0_15px_rgba(186,230,253,0.35)] whitespace-nowrap">
                     <i class="fa-solid fa-bolt mr-1"></i> เติมเงิน
                 </button>
-                <button id="adminNavBtn" onclick="openAdminModal()" class="bg-amber-200 hover:bg-amber-100 text-slate-950 font-bold px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs transition hidden relative shadow whitespace-nowrap">
+                <button id="adminNavBtn" onclick="openAdminModal()" class="bg-amber-200 hover:bg-amber-100 text-slate-950 font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs transition hidden relative shadow whitespace-nowrap">
                     <i class="fa-solid fa-screwdriver-wrench mr-1"></i> หลังบ้าน
                     <span id="pendingTopupBadge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
                 </button>
-                <div id="authContainer">
-                    <button onclick="openAuthModal()" class="bg-slate-900/80 hover:bg-slate-800 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap">
-                        เข้าสู่ระบบ
-                    </button>
-                </div>
+                <!-- ปุ่มฟันเฟืองตั้งค่า (รวมเข้าสู่ระบบ / ออกจากระบบ / มุมมอง / โหมดมืด) -->
+                <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-sky-200/30 text-sky-100 flex items-center justify-center text-sm sm:text-base transition shadow shrink-0">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- Hero Banner -->
-    <section class="py-5 sm:py-8 border-b border-sky-200/15 text-center px-4">
+    <section class="py-5 sm:py-8 border-b border-sky-200/15 text-center px-3 sm:px-4">
         <div class="desktop-container max-w-4xl mx-auto">
             <span class="inline-block bg-sky-200/15 border border-sky-200/30 text-sky-100 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-2 shadow-[0_0_20px_rgba(186,230,253,0.15)]">
                 <i class="fa-solid fa-moon mr-1 text-sky-200"></i> แสงสีซีดแห่งฟากฟ้าและละอองดาวเรืองแสง
@@ -142,26 +141,9 @@
     </section>
 
     <!-- Main Content -->
-    <main class="desktop-container max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-grow w-full pb-24">
-        <!-- แถบเลือกมุมมอง (มือถือ / เดสก์ท็อป) และ โหมดมืด -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="inline-flex items-center bg-slate-950/75 border border-sky-200/20 rounded-xl p-1 text-[11px]">
-                <button type="button" id="btnViewMobile" onclick="setViewMode('mobile')" class="px-2.5 py-1 rounded-lg font-bold bg-sky-200 text-slate-950 transition flex items-center gap-1">
-                    <i class="fa-solid fa-mobile-screen-button"></i> มือถือ
-                </button>
-                <button type="button" id="btnViewDesktop" onclick="setViewMode('desktop')" class="px-2.5 py-1 rounded-lg font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center gap-1">
-                    <i class="fa-solid fa-desktop"></i> เดสก์ท็อป
-                </button>
-            </div>
-
-            <button type="button" id="btnDeepDark" onclick="toggleDeepDarkMode()" class="glass-panel hover:bg-slate-900 border border-sky-200/25 text-sky-100 px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5">
-                <i class="fa-solid fa-moon text-amber-300"></i>
-                <span id="deepDarkLabel">โหมดมืด: ปกติ</span>
-            </button>
-        </div>
-
-        <!-- กล่องเดียวแบ่ง 3 ส่วนสำหรับสรุปสต็อก ยอดขาย และยอดสุ่ม -->
-        <div class="glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-4 sm:mb-6 grid grid-cols-3 divide-x divide-sky-200/15">
+    <main class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-4 sm:py-6 flex-grow w-full pb-24">
+        <!-- กล่องเดียวแบ่ง 3 ส่วนเต็มความกว้างสำหรับสรุปสต็อก ยอดขาย และยอดสุ่ม -->
+        <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-3 divide-x divide-sky-200/15">
             <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
                 <div class="min-w-0">
                     <p class="text-[10px] sm:text-xs text-sky-200/75 font-medium truncate">พร้อมส่งคงเหลือ</p>
@@ -193,42 +175,43 @@
             </div>
         </div>
 
-        <div class="glass-panel p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6">
-            <div class="flex space-x-2 overflow-x-auto">
-                <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-sky-200 text-slate-950 shrink-0 shadow">ทั้งหมด</button>
-                <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">RoV</button>
-                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">LINE Rangers</button>
-                <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0">One Piece BR</button>
+        <!-- แถบหมวดหมู่เต็มความกว้างจอมือถือ (4 ช่องเท่ากันพอดีจอ) -->
+        <div class="w-full glass-panel p-1.5 sm:p-2 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6">
+            <div class="grid grid-cols-4 gap-1.5 w-full">
+                <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
+                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
+                <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
             </div>
         </div>
 
         <!-- โซนระบบสุ่ม (Gacha) -->
-        <div class="mb-8 sm:mb-10">
+        <div class="mb-8 sm:mb-10 w-full">
             <div class="flex items-center justify-between mb-3 sm:mb-4">
                 <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-dice text-amber-300 mr-2"></i> ตู้สุ่มลุ้นไอดี / รางวัล</h2>
                 <span id="gachaPoolCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-amber-200 border border-amber-200/25">0 ตู้</span>
             </div>
-            <div id="gachaList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+            <div id="gachaList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 w-full">
                 <p class="text-sky-100/75 col-span-full text-center py-6 text-xs">กำลังโหลดตู้สุ่ม...</p>
             </div>
         </div>
 
         <!-- โซนสินค้าพร้อมส่ง -->
-        <div class="flex items-center justify-between mb-3 sm:mb-4">
+        <div class="flex items-center justify-between mb-3 sm:mb-4 w-full">
             <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-store text-sky-200 mr-2"></i> สินค้าพร้อมส่ง</h2>
             <span id="productCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-sky-100 border border-sky-200/25">0 รายการ</span>
         </div>
 
-        <div id="productList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+        <div id="productList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 w-full">
             <p class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดข้อมูลสินค้า...</p>
         </div>
 
-        <div class="mt-10 sm:mt-12 glass-panel border border-sky-200/25 rounded-3xl p-4 sm:p-5 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-sky-200/15 pb-3">
+        <div class="mt-10 sm:mt-12 w-full glass-panel border border-sky-200/25 rounded-3xl p-3.5 sm:p-5 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 border-b border-sky-200/15 pb-3">
                 <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> ประวัติของฉัน</h3>
-                <div class="flex space-x-2 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 self-start">
-                    <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition">ประวัติการซื้อ (<span id="buyCountBadge">0</span>)</button>
-                    <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition">ประวัติการสุ่ม (<span id="gachaCountBadge">0</span>)</button>
+                <div class="grid grid-cols-2 sm:flex gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 w-full sm:w-auto">
+                    <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition text-center">ประวัติการซื้อ (<span id="buyCountBadge">0</span>)</button>
+                    <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition text-center">ประวัติการสุ่ม (<span id="gachaCountBadge">0</span>)</button>
                 </div>
             </div>
             
@@ -241,12 +224,60 @@
         </div>
     </main>
 
-    <!-- WIDGET: ค้นหาและเปิดเพลงลอยมุมขวาล่าง -->
+    <!-- MODAL: ฟันเฟืองตั้งค่า (บัญชี เข้าสู่ระบบ/ออกจากระบบ + มุมมอง + โหมดมืด) -->
+    <div id="settingsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl space-y-4">
+            <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2">
+                <i class="fa-solid fa-gear text-sky-300"></i> ตั้งค่าและการใช้งาน
+            </h3>
+
+            <!-- ส่วนบัญชีผู้ใช้ -->
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2.5">
+                <p class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">บัญชีสมาชิก</p>
+                <div id="settingsAccountInfo" class="text-xs text-sky-100">
+                    ยังไม่ได้เข้าสู่ระบบ
+                </div>
+                <div id="settingsAccountActions" class="pt-1">
+                    <button onclick="closeSettingsModal(); openAuthModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                    </button>
+                </div>
+            </div>
+
+            <!-- ส่วนขนาดมุมมอง (มือถือ / เดสก์ท็อป) -->
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
+                <p class="text-[11px] font-bold text-sky-200/80">ขนาดหน้าจอแสดงผล</p>
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-sky-200/15">
+                    <button type="button" id="btnViewMobile" onclick="setViewMode('mobile')" class="py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i> มือถือ
+                    </button>
+                    <button type="button" id="btnViewDesktop" onclick="setViewMode('desktop')" class="py-2 rounded-lg text-xs font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-desktop"></i> เดสก์ท็อป
+                    </button>
+                </div>
+            </div>
+
+            <!-- ส่วนโหมดมืด -->
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-bold text-sky-50">โหมดมืดสนิท</p>
+                    <p class="text-[10px] text-sky-200/65">ลดแสงพื้นหลังให้มืดลง</p>
+                </div>
+                <button type="button" id="btnDeepDark" onclick="toggleDeepDarkMode()" class="bg-slate-900 hover:bg-slate-800 border border-sky-200/30 text-sky-100 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-moon text-amber-300"></i>
+                    <span id="deepDarkLabel">ปกติ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WIDGET: ค้นหาและเปิดเพลงเต็มลอยมุมขวาล่าง -->
     <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
         <div id="musicDrawer" class="hidden glass-modal border border-sky-200/30 w-80 max-w-[calc(100vw-2rem)] rounded-3xl p-3.5 mb-2.5 shadow-2xl">
             <div class="flex items-center justify-between mb-2.5">
                 <span class="text-xs font-extrabold text-sky-100 flex items-center gap-1.5">
-                    <i class="fa-solid fa-music text-sky-300"></i> ค้นหาเพลงฟังในเว็บ
+                    <i class="fa-solid fa-music text-sky-300"></i> ค้นหาเพลงเต็มฟังในเว็บ
                 </span>
                 <button onclick="toggleMusicDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -264,15 +295,15 @@
             <!-- ปุ่มค้นหาด่วน -->
             <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-sky-200/15">
                 <button type="button" onclick="quickSearchMusic('Lofi Chill')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Lofi</button>
-                <button type="button" onclick="quickSearchMusic('Anime OST')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Anime</button>
-                <button type="button" onclick="quickSearchMusic('Thai Pop')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เพลงไทย</button>
+                <button type="button" onclick="quickSearchMusic('Anime')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Anime</button>
                 <button type="button" onclick="quickSearchMusic('Piano Night')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เปียโน</button>
+                <button type="button" onclick="quickSearchMusic('Phonk')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Phonk</button>
             </div>
 
             <!-- แถบเพลงที่กำลังเล่น + ตัวบอกเวลาและเลื่อนท่อน -->
             <div id="nowPlayingBox" class="hidden bg-slate-950/85 border border-sky-200/25 rounded-2xl p-2.5 mb-2 space-y-2">
                 <div class="flex items-center gap-2.5">
-                    <img id="nowPlayingCover" src="1796651751528.jpg" class="w-10 h-10 rounded-xl object-cover border border-sky-200/25 shrink-0" alt="cover">
+                    <img id="nowPlayingCover" src="1796651751528.jpg" class="w-10 h-10 rounded-xl object-cover border border-sky-200/25 shrink-0" alt="cover" onerror="this.src='1796651751528.jpg'">
                     <div class="min-w-0 flex-1">
                         <p id="nowPlayingTitle" class="text-[11px] font-bold text-sky-50 truncate">-</p>
                         <p id="nowPlayingArtist" class="text-[10px] text-sky-200/75 truncate">-</p>
@@ -293,7 +324,7 @@
 
             <!-- รายการผลการค้นหา -->
             <div id="musicResultsList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5">
-                <p class="text-[11px] text-sky-200/65 text-center py-4">พิมพ์ชื่อเพลงแล้วกดค้นหาเพื่อเปิดฟังได้เลย</p>
+                <p class="text-[11px] text-sky-200/65 text-center py-4">พิมพ์ชื่อเพลงแล้วกดค้นหาเพื่อเปิดฟังจนจบเพลงได้เลย</p>
             </div>
         </div>
 
@@ -702,13 +733,13 @@
 
             if (mode === 'desktop') {
                 document.body.classList.add('force-desktop-view');
-                btnDesktop.className = "px-2.5 py-1 rounded-lg font-bold bg-sky-200 text-slate-950 transition flex items-center gap-1";
-                btnMobile.className = "px-2.5 py-1 rounded-lg font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center gap-1";
+                if (btnDesktop) btnDesktop.className = "py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition flex items-center justify-center gap-1.5";
+                if (btnMobile) btnMobile.className = "py-2 rounded-lg text-xs font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5";
                 localStorage.setItem('pnw_view_mode', 'desktop');
             } else {
                 document.body.classList.remove('force-desktop-view');
-                btnMobile.className = "px-2.5 py-1 rounded-lg font-bold bg-sky-200 text-slate-950 transition flex items-center gap-1";
-                btnDesktop.className = "px-2.5 py-1 rounded-lg font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center gap-1";
+                if (btnMobile) btnMobile.className = "py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition flex items-center justify-center gap-1.5";
+                if (btnDesktop) btnDesktop.className = "py-2 rounded-lg text-xs font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5";
                 localStorage.setItem('pnw_view_mode', 'mobile');
             }
         };
@@ -716,7 +747,7 @@
         window.toggleDeepDarkMode = function() {
             const isDeep = document.body.classList.toggle('deep-dark-mode');
             const label = document.getElementById('deepDarkLabel');
-            label.innerText = isDeep ? 'โหมดมืด: มืดสนิท' : 'โหมดมืด: ปกติ';
+            if (label) label.innerText = isDeep ? 'มืดสนิท' : 'ปกติ';
             localStorage.setItem('pnw_deep_dark', isDeep ? '1' : '0');
         };
 
@@ -728,16 +759,28 @@
             const savedDark = localStorage.getItem('pnw_deep_dark');
             if (savedDark === '1') {
                 document.body.classList.add('deep-dark-mode');
-                document.getElementById('deepDarkLabel').innerText = 'โหมดมืด: มืดสนิท';
+                const label = document.getElementById('deepDarkLabel');
+                if (label) label.innerText = 'มืดสนิท';
             }
         });
     </script>
 
-    <!-- Script ระบบค้นหาและเปิดเพลงในเว็บ (มีแถบเวลา + เลื่อนท่อน + เล่นต่อเนื่อง) -->
+    <!-- Script ระบบค้นหาและเปิดเพลงเต็มในเว็บ (Audius API + fallback) -->
     <script>
         let musicSearchTracksList = [];
         let currentTrackIndex = -1;
         let isSeekingMusic = false;
+        let audiusHostUrl = 'https://discoveryprovider.audius.co';
+
+        async function resolveAudiusHost() {
+            try {
+                const res = await fetch('https://api.audius.co');
+                const json = await res.json();
+                if (Array.isArray(json.data) && json.data.length > 0) {
+                    audiusHostUrl = json.data[0];
+                }
+            } catch (_) {}
+        }
 
         function formatMusicTime(sec) {
             if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -782,10 +825,22 @@
             listEl.innerHTML = `<p class="text-[11px] text-sky-200/75 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังค้นหา "${query}"...</p>`;
 
             try {
-                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=12`;
-                const res = await fetch(url);
-                const data = await res.json();
-                musicSearchTracksList = (data.results || []).filter(item => item.previewUrl);
+                const searchUrl = `${audiusHostUrl}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=PNWShop`;
+                const res = await fetch(searchUrl);
+                const json = await res.json();
+                const rawTracks = Array.isArray(json.data) ? json.data : [];
+
+                musicSearchTracksList = rawTracks
+                    .filter(t => t && t.id && t.is_streamable !== false)
+                    .slice(0, 15)
+                    .map(t => ({
+                        id: t.id,
+                        title: t.title || 'ไม่ทราบชื่อเพลง',
+                        artist: (t.user && t.user.name) ? t.user.name : 'Unknown Artist',
+                        artwork: (t.artwork && (t.artwork['150x150'] || t.artwork['480x480'])) || '1796651751528.jpg',
+                        duration: Number(t.duration) || 0,
+                        streamUrl: `${audiusHostUrl}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=PNWShop`
+                    }));
 
                 if (musicSearchTracksList.length === 0) {
                     listEl.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-4">ไม่พบเพลงที่ตรงกับ "${query}"</p>`;
@@ -794,10 +849,10 @@
 
                 listEl.innerHTML = musicSearchTracksList.map((track, idx) => `
                     <button type="button" onclick="playSearchedTrack(${idx})" class="w-full text-left bg-slate-900/85 hover:bg-slate-800 border border-sky-200/15 rounded-xl p-2 flex items-center gap-2 transition">
-                        <img src="${track.artworkUrl60 || '1796651751528.jpg'}" class="w-9 h-9 rounded-lg object-cover shrink-0" alt="art">
+                        <img src="${track.artwork}" class="w-9 h-9 rounded-lg object-cover shrink-0" alt="art" onerror="this.src='1796651751528.jpg'">
                         <div class="min-w-0 flex-1">
-                            <p class="text-[11px] font-bold text-sky-50 truncate">${track.trackName}</p>
-                            <p class="text-[10px] text-sky-200/70 truncate">${track.artistName}</p>
+                            <p class="text-[11px] font-bold text-sky-50 truncate">${track.title}</p>
+                            <p class="text-[10px] text-sky-200/70 truncate">${track.artist} ${track.duration > 0 ? '• ' + formatMusicTime(track.duration) : ''}</p>
                         </div>
                         <span class="text-sky-300 text-xs px-1.5"><i class="fa-solid fa-play"></i></span>
                     </button>
@@ -809,25 +864,25 @@
 
         window.playSearchedTrack = function(idx) {
             const track = musicSearchTracksList[idx];
-            if (!track || !track.previewUrl) return;
+            if (!track || !track.streamUrl) return;
 
             currentTrackIndex = idx;
             const audio = document.getElementById('bgMusicAudio');
             const slider = document.getElementById('musicSeekSlider');
-            audio.src = track.previewUrl;
-            audio.volume = 0.55;
+            audio.src = track.streamUrl;
+            audio.volume = 0.6;
             slider.value = 0;
             document.getElementById('musicCurrentTime').innerText = '00:00';
-            document.getElementById('musicDurationTime').innerText = '00:00';
+            document.getElementById('musicDurationTime').innerText = track.duration > 0 ? formatMusicTime(track.duration) : '00:00';
 
             audio.play().then(() => {
                 document.getElementById('nowPlayingBox').classList.remove('hidden');
-                document.getElementById('nowPlayingCover').src = track.artworkUrl100 || track.artworkUrl60 || '1796651751528.jpg';
-                document.getElementById('nowPlayingTitle').innerText = track.trackName;
-                document.getElementById('nowPlayingArtist').innerText = track.artistName;
-                updateMusicFloatingState(true, track.trackName);
+                document.getElementById('nowPlayingCover').src = track.artwork || '1796651751528.jpg';
+                document.getElementById('nowPlayingTitle').innerText = track.title;
+                document.getElementById('nowPlayingArtist').innerText = track.artist;
+                updateMusicFloatingState(true, track.title);
             }).catch(() => {
-                alert('เบราว์เซอร์บล็อกเสียง กรุณากดปุ่มเล่นอีกครั้งครับ');
+                alert('ไม่สามารถเล่นแทร็กนี้ได้ ลองเลือกเพลงอื่นในรายการครับ');
             });
         };
 
@@ -846,7 +901,7 @@
             if (!audio.src) return;
             if (audio.paused) {
                 audio.play();
-                const currentTitle = musicSearchTracksList[currentTrackIndex]?.trackName || '';
+                const currentTitle = musicSearchTracksList[currentTrackIndex]?.title || '';
                 updateMusicFloatingState(true, currentTitle);
             } else {
                 audio.pause();
@@ -855,6 +910,7 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            resolveAudiusHost();
             const audio = document.getElementById('bgMusicAudio');
             const slider = document.getElementById('musicSeekSlider');
             const curEl = document.getElementById('musicCurrentTime');
@@ -862,7 +918,9 @@
 
             if (audio) {
                 audio.addEventListener('loadedmetadata', () => {
-                    durEl.innerText = formatMusicTime(audio.duration);
+                    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                        durEl.innerText = formatMusicTime(audio.duration);
+                    }
                 });
 
                 audio.addEventListener('timeupdate', () => {
@@ -1068,9 +1126,10 @@
             });
 
             auth.onAuthStateChanged((user) => {
-                const authContainer = document.getElementById('authContainer');
                 const adminNavBtn = document.getElementById('adminNavBtn');
                 const adminStatusBadge = document.getElementById('adminStatusBadge');
+                const settingsInfo = document.getElementById('settingsAccountInfo');
+                const settingsActions = document.getElementById('settingsAccountActions');
 
                 if (unsubscribeUserDoc) {
                     unsubscribeUserDoc();
@@ -1079,12 +1138,20 @@
 
                 if (user) {
                     const displayName = user.displayName || user.email.split('@')[0];
-                    authContainer.innerHTML = `
-                        <div class="flex items-center space-x-1 bg-slate-900/80 border border-sky-200/25 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs whitespace-nowrap">
-                            <span class="text-sky-200 font-bold truncate max-w-[75px] sm:max-w-[95px]">${displayName}</span>
-                            <button onclick="handleLogout()" class="text-rose-400 hover:text-rose-300 ml-1" title="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button>
-                        </div>
-                    `;
+
+                    if (settingsInfo) {
+                        settingsInfo.innerHTML = `
+                            <p class="font-bold text-sky-50 text-sm">${displayName}</p>
+                            <p class="text-[11px] text-sky-200/70 truncate">${user.email}</p>
+                        `;
+                    }
+                    if (settingsActions) {
+                        settingsActions.innerHTML = `
+                            <button onclick="handleLogout()" class="w-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold py-2.5 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-right-from-bracket mr-1.5"></i> ออกจากระบบ
+                            </button>
+                        `;
+                    }
 
                     const userRef = db.collection("users").doc(user.uid);
                     unsubscribeUserDoc = userRef.onSnapshot((doc) => {
@@ -1110,11 +1177,16 @@
                 } else {
                     currentUserBalance = 0;
                     document.getElementById('navBalance').innerText = '0.00 ฿';
-                    authContainer.innerHTML = `
-                        <button onclick="openAuthModal()" class="bg-slate-900/80 hover:bg-slate-800 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap">
-                            เข้าสู่ระบบ
-                        </button>
-                    `;
+                    if (settingsInfo) {
+                        settingsInfo.innerHTML = `<p class="text-sky-200/75">ยังไม่ได้เข้าสู่ระบบ</p>`;
+                    }
+                    if (settingsActions) {
+                        settingsActions.innerHTML = `
+                            <button onclick="closeSettingsModal(); openAuthModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow">
+                                <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                            </button>
+                        `;
+                    }
                     adminNavBtn.classList.add('hidden');
                     adminStatusBadge.innerHTML = '';
                     document.getElementById('myOrdersList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>`;
@@ -1250,13 +1322,13 @@
             const listGacha = document.getElementById('myGachaList');
 
             if (tab === 'buy') {
-                btnBuy.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
-                btnGacha.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                btnBuy.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition text-center";
+                btnGacha.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition text-center";
                 listBuy.classList.remove('hidden');
                 listGacha.classList.add('hidden');
             } else {
-                btnGacha.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
-                btnBuy.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                btnGacha.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition text-center";
+                btnBuy.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition text-center";
                 listGacha.classList.remove('hidden');
                 listBuy.classList.add('hidden');
             }
@@ -1340,8 +1412,8 @@
 
         window.filterCategory = function(cat) {
             currentFilter = cat;
-            document.querySelectorAll('.cat-btn').forEach(b => b.className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 shrink-0");
-            document.getElementById(`btn-cat-${cat}`).className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-sky-200 text-slate-950 shrink-0 shadow";
+            document.querySelectorAll('.cat-btn').forEach(b => b.className = "cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate");
+            document.getElementById(`btn-cat-${cat}`).className = "cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow";
             if (cat === 'all') {
                 renderProducts(allProducts);
                 renderGachaPools(allGachaPools);
@@ -1923,7 +1995,10 @@
         };
 
         window.handleLogout = function() {
-            auth.signOut().then(() => alert('ออกจากระบบเรียบร้อยแล้ว'));
+            auth.signOut().then(() => {
+                closeSettingsModal();
+                alert('ออกจากระบบเรียบร้อยแล้ว');
+            });
         };
 
         window.renderAdminTable = function(list) {
@@ -2001,6 +2076,8 @@
             }
         };
 
+        window.openSettingsModal = () => document.getElementById('settingsModal').classList.remove('hidden');
+        window.closeSettingsModal = () => document.getElementById('settingsModal').classList.add('hidden');
         window.closeReceiptModal = () => {
             document.getElementById('receiptHeading').innerText = 'สั่งซื้อสำเร็จ!';
             document.getElementById('receiptModal').classList.add('hidden');
@@ -2014,4 +2091,3 @@
     </script>
 </body>
 </html>
-
