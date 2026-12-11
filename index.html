@@ -114,7 +114,7 @@
     </section>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-grow w-full">
+    <main class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-grow w-full pb-20">
         <!-- กล่องเดียวแบ่ง 3 ส่วนสำหรับสรุปสต็อก ยอดขาย และยอดสุ่ม -->
         <div class="glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-4 sm:mb-6 grid grid-cols-3 divide-x divide-sky-200/15">
             <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
@@ -195,6 +195,63 @@
             </div>
         </div>
     </main>
+
+    <!-- WIDGET: ค้นหาและเปิดเพลงลอยมุมขวาล่าง -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
+        <div id="musicDrawer" class="hidden glass-modal border border-sky-200/30 w-80 max-w-[calc(100vw-2rem)] rounded-3xl p-3.5 mb-2.5 shadow-2xl">
+            <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold text-sky-100 flex items-center gap-1.5">
+                    <i class="fa-solid fa-music text-sky-300"></i> ค้นหาเพลงฟังในเว็บ
+                </span>
+                <button onclick="toggleMusicDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <!-- ช่องค้นหาเพลง -->
+            <form onsubmit="searchMusicTracks(event)" class="flex gap-1.5 mb-2">
+                <input type="text" id="musicSearchInput" class="flex-1 bg-slate-950/85 border border-sky-200/25 rounded-xl px-2.5 py-1.5 text-xs text-sky-50 placeholder:text-sky-200/45 focus:outline-none focus:border-sky-300" placeholder="พิมพ์ชื่อเพลง / ศิลปิน...">
+                <button type="submit" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs transition shrink-0">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <!-- ปุ่มค้นหาด่วน -->
+            <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-sky-200/15">
+                <button type="button" onclick="quickSearchMusic('Lofi Chill')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Lofi</button>
+                <button type="button" onclick="quickSearchMusic('Anime OST')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Anime</button>
+                <button type="button" onclick="quickSearchMusic('Thai Pop')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เพลงไทย</button>
+                <button type="button" onclick="quickSearchMusic('Piano Night')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เปียโน</button>
+            </div>
+
+            <!-- แถบเพลงที่กำลังเล่น -->
+            <div id="nowPlayingBox" class="hidden bg-slate-950/85 border border-sky-200/25 rounded-2xl p-2.5 mb-2 flex items-center gap-2.5">
+                <img id="nowPlayingCover" src="1796651751528.jpg" class="w-10 h-10 rounded-xl object-cover border border-sky-200/25 shrink-0" alt="cover">
+                <div class="min-w-0 flex-1">
+                    <p id="nowPlayingTitle" class="text-[11px] font-bold text-sky-50 truncate">-</p>
+                    <p id="nowPlayingArtist" class="text-[10px] text-sky-200/75 truncate">-</p>
+                </div>
+                <button type="button" onclick="togglePlayPauseAudio()" id="nowPlayingToggleBtn" class="w-8 h-8 rounded-full bg-sky-200 hover:bg-white text-slate-950 flex items-center justify-center text-xs shrink-0 shadow">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+
+            <!-- รายการผลการค้นหา -->
+            <div id="musicResultsList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5">
+                <p class="text-[11px] text-sky-200/65 text-center py-4">พิมพ์ชื่อเพลงแล้วกดค้นหาเพื่อเปิดฟังได้เลย</p>
+            </div>
+        </div>
+
+        <!-- ปุ่มเปิด/ปิดกล่องเพลง -->
+        <button type="button" onclick="toggleMusicDrawer()" class="glass-panel hover:bg-slate-900/95 border border-sky-200/35 text-sky-100 px-3.5 py-2.5 rounded-full shadow-[0_0_20px_rgba(125,211,252,0.25)] flex items-center gap-2 text-xs font-bold transition">
+            <span id="musicFloatingIcon" class="w-6 h-6 rounded-full bg-sky-200 text-slate-950 flex items-center justify-center text-[11px]">
+                <i class="fa-solid fa-music"></i>
+            </span>
+            <span id="musicFloatingLabel">เปิดเพลง</span>
+        </button>
+
+        <audio id="bgMusicAudio" preload="none"></audio>
+    </div>
 
     <!-- MODAL: ยืนยันการซื้อสินค้า + โค้ดส่วนลด -->
     <div id="checkoutModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
@@ -580,6 +637,118 @@
             resize();
             draw();
         })();
+    </script>
+
+    <!-- Script ระบบค้นหาและเปิดเพลงในเว็บ -->
+    <script>
+        let musicSearchTracksList = [];
+        let currentTrackIndex = -1;
+
+        function updateMusicFloatingState(isPlaying, titleText) {
+            const iconWrap = document.getElementById('musicFloatingIcon');
+            const labelEl = document.getElementById('musicFloatingLabel');
+            const toggleBtn = document.getElementById('nowPlayingToggleBtn');
+
+            if (isPlaying) {
+                iconWrap.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                labelEl.innerText = titleText ? titleText.slice(0, 14) + (titleText.length > 14 ? '...' : '') : 'กำลังเล่น';
+                if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            } else {
+                iconWrap.innerHTML = '<i class="fa-solid fa-music"></i>';
+                labelEl.innerText = 'เปิดเพลง';
+                if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            }
+        }
+
+        window.toggleMusicDrawer = function() {
+            const drawer = document.getElementById('musicDrawer');
+            drawer.classList.toggle('hidden');
+        };
+
+        window.quickSearchMusic = function(keyword) {
+            document.getElementById('musicSearchInput').value = keyword;
+            searchMusicTracks();
+        };
+
+        window.searchMusicTracks = async function(event) {
+            if (event) event.preventDefault();
+            const query = document.getElementById('musicSearchInput').value.trim();
+            const listEl = document.getElementById('musicResultsList');
+            if (!query) return;
+
+            listEl.innerHTML = `<p class="text-[11px] text-sky-200/75 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังค้นหา "${query}"...</p>`;
+
+            try {
+                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=10`;
+                const res = await fetch(url);
+                const data = await res.json();
+                musicSearchTracksList = (data.results || []).filter(item => item.previewUrl);
+
+                if (musicSearchTracksList.length === 0) {
+                    listEl.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-4">ไม่พบเพลงที่ตรงกับ "${query}"</p>`;
+                    return;
+                }
+
+                listEl.innerHTML = musicSearchTracksList.map((track, idx) => `
+                    <button type="button" onclick="playSearchedTrack(${idx})" class="w-full text-left bg-slate-900/85 hover:bg-slate-800 border border-sky-200/15 rounded-xl p-2 flex items-center gap-2 transition">
+                        <img src="${track.artworkUrl60 || '1796651751528.jpg'}" class="w-9 h-9 rounded-lg object-cover shrink-0" alt="art">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[11px] font-bold text-sky-50 truncate">${track.trackName}</p>
+                            <p class="text-[10px] text-sky-200/70 truncate">${track.artistName}</p>
+                        </div>
+                        <span class="text-sky-300 text-xs px-1.5"><i class="fa-solid fa-play"></i></span>
+                    </button>
+                `).join('');
+            } catch (err) {
+                listEl.innerHTML = `<p class="text-[11px] text-rose-300 text-center py-4">ค้นหาเพลงไม่สำเร็จ กรุณาลองใหม่</p>`;
+            }
+        };
+
+        window.playSearchedTrack = function(idx) {
+            const track = musicSearchTracksList[idx];
+            if (!track || !track.previewUrl) return;
+
+            currentTrackIndex = idx;
+            const audio = document.getElementById('bgMusicAudio');
+            audio.src = track.previewUrl;
+            audio.volume = 0.5;
+            audio.play().then(() => {
+                document.getElementById('nowPlayingBox').classList.remove('hidden');
+                document.getElementById('nowPlayingCover').src = track.artworkUrl100 || track.artworkUrl60 || '1796651751528.jpg';
+                document.getElementById('nowPlayingTitle').innerText = track.trackName;
+                document.getElementById('nowPlayingArtist').innerText = track.artistName;
+                updateMusicFloatingState(true, track.trackName);
+            }).catch(() => {
+                alert('เบราว์เซอร์บล็อกเสียง กรุณากดปุ่มเล่นอีกครั้งครับ');
+            });
+        };
+
+        window.togglePlayPauseAudio = function() {
+            const audio = document.getElementById('bgMusicAudio');
+            if (!audio.src) return;
+            if (audio.paused) {
+                audio.play();
+                const currentTitle = musicSearchTracksList[currentTrackIndex]?.trackName || '';
+                updateMusicFloatingState(true, currentTitle);
+            } else {
+                audio.pause();
+                updateMusicFloatingState(false, '');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('bgMusicAudio');
+            if (audio) {
+                audio.addEventListener('ended', () => {
+                    if (musicSearchTracksList.length > 0 && currentTrackIndex >= 0) {
+                        const nextIdx = (currentTrackIndex + 1) % musicSearchTracksList.length;
+                        playSearchedTrack(nextIdx);
+                    } else {
+                        updateMusicFloatingState(false, '');
+                    }
+                });
+            }
+        });
     </script>
 
     <!-- Script ระบบ Firebase & API -->
