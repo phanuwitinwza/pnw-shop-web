@@ -272,19 +272,30 @@
         </div>
     </div>
 
-    <!-- WIDGET: ค้นหาและเปิดเพลงเต็มลอยมุมขวาล่าง -->
+    <!-- WIDGET: ระบบค้นหาเพลง 2 แหล่ง (Audius เพลงเต็ม + iTunes คลังกว้าง) + ใส่ลิงก์ตรง -->
     <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
         <div id="musicDrawer" class="hidden glass-modal border border-sky-200/30 w-80 max-w-[calc(100vw-2rem)] rounded-3xl p-3.5 mb-2.5 shadow-2xl">
-            <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-extrabold text-sky-100 flex items-center gap-1.5">
-                    <i class="fa-solid fa-music text-sky-300"></i> ค้นหาเพลงเต็มฟังในเว็บ
+                    <i class="fa-solid fa-music text-sky-300"></i> ค้นหาเพลงในเว็บ
                 </span>
-                <button onclick="toggleMusicDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="toggleDirectUrlBox()" title="เปิดเพลงจากลิงก์ตรง" class="text-[10px] px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-sky-200 font-semibold">
+                        <i class="fa-solid fa-link mr-0.5"></i> ลิงก์ตรง
+                    </button>
+                    <button onclick="toggleMusicDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
             </div>
 
-            <!-- ช่องค้นหาเพลง -->
+            <!-- ช่องใส่ลิงก์เพลงตรง (.mp3 / stream) -->
+            <form id="directUrlForm" onsubmit="playDirectMusicUrl(event)" class="hidden flex gap-1.5 mb-2 bg-slate-950/75 p-1.5 rounded-xl border border-sky-200/20">
+                <input type="url" id="directMusicUrlInput" class="flex-1 bg-slate-900/90 border border-sky-200/20 rounded-lg px-2 py-1 text-[11px] text-sky-50 placeholder:text-sky-200/40 focus:outline-none" placeholder="วางลิงก์ .mp3 หรือลิงก์เสียง...">
+                <button type="submit" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[11px] shrink-0">เล่น</button>
+            </form>
+
+            <!-- ช่องค้นหาเพลงรวม Audius + iTunes -->
             <form onsubmit="searchMusicTracks(event)" class="flex gap-1.5 mb-2">
                 <input type="text" id="musicSearchInput" class="flex-1 bg-slate-950/85 border border-sky-200/25 rounded-xl px-2.5 py-1.5 text-xs text-sky-50 placeholder:text-sky-200/45 focus:outline-none focus:border-sky-300" placeholder="พิมพ์ชื่อเพลง / ศิลปิน...">
                 <button type="submit" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs transition shrink-0">
@@ -296,8 +307,8 @@
             <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-sky-200/15">
                 <button type="button" onclick="quickSearchMusic('Lofi Chill')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Lofi</button>
                 <button type="button" onclick="quickSearchMusic('Anime')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Anime</button>
+                <button type="button" onclick="quickSearchMusic('Thai Pop')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เพลงไทย</button>
                 <button type="button" onclick="quickSearchMusic('Piano Night')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เปียโน</button>
-                <button type="button" onclick="quickSearchMusic('Phonk')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Phonk</button>
             </div>
 
             <!-- แถบเพลงที่กำลังเล่น + ตัวบอกเวลาและเลื่อนท่อน -->
@@ -324,7 +335,7 @@
 
             <!-- รายการผลการค้นหา -->
             <div id="musicResultsList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5">
-                <p class="text-[11px] text-sky-200/65 text-center py-4">พิมพ์ชื่อเพลงแล้วกดค้นหาเพื่อเปิดฟังจนจบเพลงได้เลย</p>
+                <p class="text-[11px] text-sky-200/65 text-center py-4">ค้นหาได้ทั้งเพลงเต็ม (Audius) และคลังเพลงกว้าง (iTunes)</p>
             </div>
         </div>
 
@@ -765,7 +776,7 @@
         });
     </script>
 
-    <!-- Script ระบบค้นหาและเปิดเพลงเต็มในเว็บ (Audius API + fallback) -->
+    <!-- Script ระบบค้นหาเพลงเต็มระบบ (รวม Audius เพลงเต็ม + iTunes คลังเพลงกว้าง + ลิงก์ตรง) -->
     <script>
         let musicSearchTracksList = [];
         let currentTrackIndex = -1;
@@ -811,10 +822,77 @@
             drawer.classList.toggle('hidden');
         };
 
+        window.toggleDirectUrlBox = function() {
+            document.getElementById('directUrlForm').classList.toggle('hidden');
+        };
+
+        window.playDirectMusicUrl = function(event) {
+            if (event) event.preventDefault();
+            const rawUrl = document.getElementById('directMusicUrlInput').value.trim();
+            if (!rawUrl) return;
+
+            const customTrack = {
+                title: decodeURIComponent(rawUrl.split('/').pop().split('?')[0] || 'ลิงก์เพลงตรง'),
+                artist: 'ลิงก์เสียงโดยตรง',
+                artwork: '1796651751528.jpg',
+                duration: 0,
+                streamUrl: rawUrl,
+                badge: 'ลิงก์ตรง'
+            };
+            musicSearchTracksList = [customTrack];
+            playSearchedTrack(0);
+        };
+
         window.quickSearchMusic = function(keyword) {
             document.getElementById('musicSearchInput').value = keyword;
             searchMusicTracks();
         };
+
+        async function fetchAudiusTracks(query) {
+            try {
+                const url = `${audiusHostUrl}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=PNWShop`;
+                const res = await fetch(url);
+                const json = await res.json();
+                const items = Array.isArray(json.data) ? json.data : [];
+                return items
+                    .filter(t => t && t.id && t.is_streamable !== false)
+                    .slice(0, 8)
+                    .map(t => ({
+                        title: t.title || 'ไม่ทราบชื่อเพลง',
+                        artist: (t.user && t.user.name) ? t.user.name : 'Audius Artist',
+                        artwork: (t.artwork && (t.artwork['150x150'] || t.artwork['480x480'])) || '1796651751528.jpg',
+                        duration: Number(t.duration) || 0,
+                        streamUrl: `${audiusHostUrl}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=PNWShop`,
+                        badge: 'เพลงเต็ม',
+                        badgeClass: 'bg-emerald-400/20 text-emerald-200 border-emerald-300/35'
+                    }));
+            } catch (_) {
+                return [];
+            }
+        }
+
+        async function fetchItunesTracks(query) {
+            try {
+                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=10`;
+                const res = await fetch(url);
+                const json = await res.json();
+                const items = Array.isArray(json.results) ? json.results : [];
+                return items
+                    .filter(item => item && item.previewUrl)
+                    .slice(0, 8)
+                    .map(item => ({
+                        title: item.trackName || 'ไม่ทราบชื่อเพลง',
+                        artist: item.artistName || 'Unknown Artist',
+                        artwork: item.artworkUrl100 || item.artworkUrl60 || '1796651751528.jpg',
+                        duration: 30,
+                        streamUrl: item.previewUrl,
+                        badge: 'ตัวอย่าง',
+                        badgeClass: 'bg-sky-300/20 text-sky-200 border-sky-200/35'
+                    }));
+            } catch (_) {
+                return [];
+            }
+        }
 
         window.searchMusicTracks = async function(event) {
             if (event) event.preventDefault();
@@ -822,44 +900,33 @@
             const listEl = document.getElementById('musicResultsList');
             if (!query) return;
 
-            listEl.innerHTML = `<p class="text-[11px] text-sky-200/75 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังค้นหา "${query}"...</p>`;
+            listEl.innerHTML = `<p class="text-[11px] text-sky-200/75 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังค้นหา "${query}" จากหลายแหล่ง...</p>`;
 
-            try {
-                const searchUrl = `${audiusHostUrl}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=PNWShop`;
-                const res = await fetch(searchUrl);
-                const json = await res.json();
-                const rawTracks = Array.isArray(json.data) ? json.data : [];
+            const [audiusList, itunesList] = await Promise.all([
+                fetchAudiusTracks(query),
+                fetchItunesTracks(query)
+            ]);
 
-                musicSearchTracksList = rawTracks
-                    .filter(t => t && t.id && t.is_streamable !== false)
-                    .slice(0, 15)
-                    .map(t => ({
-                        id: t.id,
-                        title: t.title || 'ไม่ทราบชื่อเพลง',
-                        artist: (t.user && t.user.name) ? t.user.name : 'Unknown Artist',
-                        artwork: (t.artwork && (t.artwork['150x150'] || t.artwork['480x480'])) || '1796651751528.jpg',
-                        duration: Number(t.duration) || 0,
-                        streamUrl: `${audiusHostUrl}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=PNWShop`
-                    }));
+            musicSearchTracksList = [...audiusList, ...itunesList];
 
-                if (musicSearchTracksList.length === 0) {
-                    listEl.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-4">ไม่พบเพลงที่ตรงกับ "${query}"</p>`;
-                    return;
-                }
-
-                listEl.innerHTML = musicSearchTracksList.map((track, idx) => `
-                    <button type="button" onclick="playSearchedTrack(${idx})" class="w-full text-left bg-slate-900/85 hover:bg-slate-800 border border-sky-200/15 rounded-xl p-2 flex items-center gap-2 transition">
-                        <img src="${track.artwork}" class="w-9 h-9 rounded-lg object-cover shrink-0" alt="art" onerror="this.src='1796651751528.jpg'">
-                        <div class="min-w-0 flex-1">
-                            <p class="text-[11px] font-bold text-sky-50 truncate">${track.title}</p>
-                            <p class="text-[10px] text-sky-200/70 truncate">${track.artist} ${track.duration > 0 ? '• ' + formatMusicTime(track.duration) : ''}</p>
-                        </div>
-                        <span class="text-sky-300 text-xs px-1.5"><i class="fa-solid fa-play"></i></span>
-                    </button>
-                `).join('');
-            } catch (err) {
-                listEl.innerHTML = `<p class="text-[11px] text-rose-300 text-center py-4">ค้นหาเพลงไม่สำเร็จ กรุณาลองใหม่</p>`;
+            if (musicSearchTracksList.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-4">ไม่พบเพลงที่ตรงกับ "${query}" ลองใช้คำค้นอื่นหรือวางลิงก์ตรงครับ</p>`;
+                return;
             }
+
+            listEl.innerHTML = musicSearchTracksList.map((track, idx) => `
+                <button type="button" onclick="playSearchedTrack(${idx})" class="w-full text-left bg-slate-900/85 hover:bg-slate-800 border border-sky-200/15 rounded-xl p-2 flex items-center gap-2 transition">
+                    <img src="${track.artwork}" class="w-9 h-9 rounded-lg object-cover shrink-0" alt="art" onerror="this.src='1796651751528.jpg'">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <p class="text-[11px] font-bold text-sky-50 truncate">${track.title}</p>
+                            <span class="text-[9px] px-1.5 py-0.2 rounded border shrink-0 font-semibold ${track.badgeClass || 'bg-sky-200/15 text-sky-200 border-sky-200/25'}">${track.badge || 'เพลง'}</span>
+                        </div>
+                        <p class="text-[10px] text-sky-200/70 truncate">${track.artist} ${track.duration > 0 ? '• ' + formatMusicTime(track.duration) : ''}</p>
+                    </div>
+                    <span class="text-sky-300 text-xs px-1.5"><i class="fa-solid fa-play"></i></span>
+                </button>
+            `).join('');
         };
 
         window.playSearchedTrack = function(idx) {
@@ -879,10 +946,10 @@
                 document.getElementById('nowPlayingBox').classList.remove('hidden');
                 document.getElementById('nowPlayingCover').src = track.artwork || '1796651751528.jpg';
                 document.getElementById('nowPlayingTitle').innerText = track.title;
-                document.getElementById('nowPlayingArtist').innerText = track.artist;
+                document.getElementById('nowPlayingArtist').innerText = `${track.artist} (${track.badge || 'เพลง'})`;
                 updateMusicFloatingState(true, track.title);
             }).catch(() => {
-                alert('ไม่สามารถเล่นแทร็กนี้ได้ ลองเลือกเพลงอื่นในรายการครับ');
+                alert('ไม่สามารถเล่นเพลงนี้ได้ ลองเลือกเพลงอื่นในรายการครับ');
             });
         };
 
