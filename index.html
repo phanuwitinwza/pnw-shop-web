@@ -122,7 +122,7 @@
                     <i class="fa-solid fa-screwdriver-wrench mr-0.5 sm:mr-1"></i> หลังบ้าน
                     <span id="pendingTopupBadge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[9px] sm:text-[10px] w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center font-bold">0</span>
                 </button>
-                <!-- ปุ่มฟันเฟืองตั้งค่า (รวมเข้าสู่ระบบ / ออกจากระบบ / มุมมอง / โหมดมืด) -->
+                <!-- ปุ่มฟันเฟืองตั้งค่า -->
                 <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-sky-200/30 text-sky-100 flex items-center justify-center text-xs sm:text-base transition shadow shrink-0">
                     <i class="fa-solid fa-gear"></i>
                 </button>
@@ -146,7 +146,7 @@
 
     <!-- Main Content -->
     <main class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-4 sm:py-6 flex-grow w-full pb-24">
-        <!-- กล่องเดียวแบ่ง 3 ส่วนเต็มความกว้างสำหรับสรุปสต็อก ยอดขาย และยอดสุ่ม -->
+        <!-- สรุปสต็อก ยอดขาย และยอดสุ่ม -->
         <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-3 divide-x divide-sky-200/15">
             <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
                 <div class="min-w-0">
@@ -179,7 +179,7 @@
             </div>
         </div>
 
-        <!-- แถบหมวดหมู่เต็มความกว้างจอมือถือ (4 ช่องเท่ากันพอดีจอ) -->
+        <!-- แถบหมวดหมู่ -->
         <div class="w-full glass-panel p-1.5 sm:p-2 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
@@ -228,7 +228,7 @@
         </div>
     </main>
 
-    <!-- MODAL: ฟันเฟืองตั้งค่า (บัญชี เข้าสู่ระบบ/ออกจากระบบ + มุมมอง + โหมดมืด) -->
+    <!-- MODAL: ฟันเฟืองตั้งค่า -->
     <div id="settingsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
         <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl space-y-4">
             <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -276,97 +276,50 @@
         </div>
     </div>
 
-    <!-- WIDGET: ระบบค้นหาเพลง 2 แหล่ง + ใส่ลิงก์ตรง (รองรับทั้ง YouTube และลิงก์เสียงตรง) -->
+    <!-- WIDGET: เสียงทุ่งราบยามค่ำคืนที่มีลมพัด (Web Audio API ปลอดภัย 100%) -->
     <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
-        <div id="musicDrawer" class="hidden glass-modal border border-sky-200/30 w-80 max-w-[calc(100vw-2rem)] rounded-3xl p-3.5 mb-2.5 shadow-2xl">
-            <div class="flex items-center justify-between mb-2">
+        <div id="ambientDrawer" class="hidden glass-modal border border-sky-200/30 w-72 max-w-[calc(100vw-2rem)] rounded-3xl p-3.5 mb-2.5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-sky-100 flex items-center gap-1.5">
-                    <i class="fa-solid fa-music text-sky-300"></i> ค้นหาเพลงในเว็บ
+                    <i class="fa-solid fa-wind text-sky-300"></i> ทุ่งราบยามค่ำคืน
                 </span>
-                <div class="flex items-center gap-1">
-                    <button type="button" onclick="toggleDirectUrlBox()" title="วางลิงก์ YouTube หรือลิงก์เสียง" class="text-[10px] px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-sky-200 font-semibold">
-                        <i class="fa-solid fa-link mr-0.5"></i> ลิงก์ตรง
-                    </button>
-                    <button onclick="toggleMusicDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ช่องใส่ลิงก์ YouTube หรือลิงก์ไฟล์เสียงตรง -->
-            <form id="directUrlForm" onsubmit="playDirectMusicUrl(event)" class="hidden flex gap-1.5 mb-2 bg-slate-950/75 p-1.5 rounded-xl border border-sky-200/20">
-                <input type="url" id="directMusicUrlInput" class="flex-1 bg-slate-900/90 border border-sky-200/20 rounded-lg px-2 py-1 text-[11px] text-sky-50 placeholder:text-sky-200/40 focus:outline-none" placeholder="วางลิงก์ YouTube หรือ .mp3...">
-                <button type="submit" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[11px] shrink-0">เล่น</button>
-            </form>
-
-            <!-- กล่องตัวเล่น YouTube เมื่อวางลิงก์ YouTube -->
-            <div id="youtubeEmbedBox" class="hidden mb-2 bg-slate-950/85 border border-sky-200/25 rounded-2xl overflow-hidden">
-                <div class="aspect-video w-full bg-black">
-                    <iframe id="youtubeEmbedFrame" class="w-full h-full" src="" title="YouTube music player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="px-2.5 py-1.5 flex items-center justify-between text-[10px] text-sky-200/80">
-                    <span class="truncate"><i class="fa-brands fa-youtube text-rose-400 mr-1"></i> กำลังเล่นจาก YouTube</span>
-                    <button type="button" onclick="stopYoutubeEmbed()" class="text-rose-300 hover:text-rose-200 font-semibold shrink-0">ปิด</button>
-                </div>
-            </div>
-
-            <!-- ช่องค้นหาเพลงรวม Audius + iTunes -->
-            <form onsubmit="searchMusicTracks(event)" class="flex gap-1.5 mb-2">
-                <input type="text" id="musicSearchInput" class="flex-1 bg-slate-950/85 border border-sky-200/25 rounded-xl px-2.5 py-1.5 text-xs text-sky-50 placeholder:text-sky-200/45 focus:outline-none focus:border-sky-300" placeholder="พิมพ์ชื่อเพลง / ศิลปิน...">
-                <button type="submit" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs transition shrink-0">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                <button type="button" onclick="toggleAmbientDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
-            </form>
-
-            <!-- ปุ่มค้นหาด่วน -->
-            <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-sky-200/15">
-                <button type="button" onclick="quickSearchMusic('Lofi Chill')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Lofi</button>
-                <button type="button" onclick="quickSearchMusic('Anime')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">Anime</button>
-                <button type="button" onclick="quickSearchMusic('Thai Pop')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เพลงไทย</button>
-                <button type="button" onclick="quickSearchMusic('Piano Night')" class="px-2 py-0.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-sky-200/20 text-[10px] text-sky-100 shrink-0">เปียโน</button>
             </div>
 
-            <!-- แถบเพลงที่กำลังเล่น + ตัวบอกเวลาและเลื่อนท่อน -->
-            <div id="nowPlayingBox" class="hidden bg-slate-950/85 border border-sky-200/25 rounded-2xl p-2.5 mb-2 space-y-2">
-                <div class="flex items-center gap-2.5">
-                    <img id="nowPlayingCover" src="1796651751528.jpg" class="w-10 h-10 rounded-xl object-cover border border-sky-200/25 shrink-0" alt="cover" onerror="this.src='1796651751528.jpg'">
-                    <div class="min-w-0 flex-1">
-                        <p id="nowPlayingTitle" class="text-[11px] font-bold text-sky-50 truncate">-</p>
-                        <p id="nowPlayingArtist" class="text-[10px] text-sky-200/75 truncate">-</p>
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-sky-50">สายลมกลางทุ่งหญ้า</p>
+                        <p id="ambientStatusText" class="text-[10px] text-sky-200/65">ปิดเสียงอยู่</p>
                     </div>
-                    <button type="button" onclick="togglePlayPauseAudio()" id="nowPlayingToggleBtn" class="w-8 h-8 rounded-full bg-sky-200 hover:bg-white text-slate-950 flex items-center justify-center text-xs shrink-0 shadow">
+                    <button type="button" id="ambientPlayBtn" onclick="toggleNightMeadowAmbient()" class="w-9 h-9 rounded-full bg-sky-200 hover:bg-white text-slate-950 flex items-center justify-center text-xs shadow transition">
                         <i class="fa-solid fa-play"></i>
                     </button>
                 </div>
 
                 <div>
-                    <input type="range" id="musicSeekSlider" min="0" max="100" value="0" step="0.1" oninput="seekMusicTrack(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg accent-sky-300 cursor-pointer">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-sky-200/75 mt-0.5">
-                        <span id="musicCurrentTime">00:00</span>
-                        <span id="musicDurationTime">00:00</span>
+                    <div class="flex justify-between text-[10px] text-sky-200/75 mb-1">
+                        <span>ระดับเสียงลม</span>
+                        <span id="ambientVolumeLabel">60%</span>
                     </div>
+                    <input type="range" id="ambientVolumeSlider" min="0" max="100" value="60" oninput="setNightMeadowVolume(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg accent-sky-300 cursor-pointer">
                 </div>
             </div>
-
-            <!-- รายการผลการค้นหา -->
-            <div id="musicResultsList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5">
-                <p class="text-[11px] text-sky-200/65 text-center py-4">ค้นหาเพลงหรือวางลิงก์ YouTube / .mp3 ได้เลย</p>
-            </div>
-
-            <p class="text-[9px] text-sky-200/55 leading-snug mt-2 pt-1.5 border-t border-sky-200/10">
-                ลิงก์ YouTube เป็นการฝังตัวเล่นจาก YouTube โดยตรง ทางเว็บไม่ได้จัดเก็บไฟล์สื่อใด ๆ
-            </p>
         </div>
 
-        <!-- ปุ่มเปิด/ปิดกล่องเพลง -->
-        <button type="button" onclick="toggleMusicDrawer()" class="glass-panel hover:bg-slate-900/95 border border-sky-200/35 text-sky-100 px-3.5 py-2.5 rounded-full shadow-[0_0_20px_rgba(125,211,252,0.25)] flex items-center gap-2 text-xs font-bold transition">
-            <span id="musicFloatingIcon" class="w-6 h-6 rounded-full bg-sky-200 text-slate-950 flex items-center justify-center text-[11px]">
-                <i class="fa-solid fa-music"></i>
-            </span>
-            <span id="musicFloatingLabel">เปิดเพลง</span>
-        </button>
-
-        <audio id="bgMusicAudio" preload="metadata"></audio>
+        <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleNightMeadowAmbient()" class="glass-panel hover:bg-slate-900/95 border border-sky-200/35 text-sky-100 px-3.5 py-2.5 rounded-full shadow-[0_0_20px_rgba(125,211,252,0.25)] flex items-center gap-2 text-xs font-bold transition">
+                <span id="ambientFloatingIcon" class="w-6 h-6 rounded-full bg-sky-200 text-slate-950 flex items-center justify-center text-[11px]">
+                    <i class="fa-solid fa-wind"></i>
+                </span>
+                <span id="ambientFloatingLabel">เสียงลมค่ำคืน</span>
+            </button>
+            <button type="button" onclick="toggleAmbientDrawer()" aria-label="ปรับระดับเสียงลม" class="glass-panel hover:bg-slate-900/95 border border-sky-200/35 text-sky-100 w-10 h-10 rounded-full shadow-[0_0_20px_rgba(125,211,252,0.25)] flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-sliders"></i>
+            </button>
+        </div>
     </div>
 
     <!-- MODAL: ยืนยันการซื้อสินค้า + โค้ดส่วนลด -->
@@ -795,288 +748,211 @@
         });
     </script>
 
-    <!-- Script ระบบค้นหาเพลงเต็มระบบ (รวม Audius เพลงเต็ม + iTunes คลังเพลงกว้าง + ลิงก์ตรง YouTube & ไฟล์เสียง) -->
+    <!-- Script สร้างเสียงทุ่งราบยามค่ำคืนที่มีลมพัด (Web Audio API 100% ไม่ออกเน็ต) -->
     <script>
-        let musicSearchTracksList = [];
-        let currentTrackIndex = -1;
-        let isSeekingMusic = false;
-        let audiusHostUrl = 'https://discoveryprovider.audius.co';
+        (function initNightMeadowAudio() {
+            let audioCtx = null;
+            let masterGain = null;
+            let isPlaying = false;
+            let currentVolume = 0.6;
+            let cricketTimer = null;
 
-        async function resolveAudiusHost() {
-            try {
-                const res = await fetch('https://api.audius.co');
-                const json = await res.json();
-                if (Array.isArray(json.data) && json.data.length > 0) {
-                    audiusHostUrl = json.data[0];
-                }
-            } catch (_) {}
-        }
+            function buildWindAudioGraph() {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
 
-        function extractYoutubeVideoId(urlStr) {
-            try {
-                const parsed = new URL(urlStr);
-                const host = parsed.hostname.replace(/^www\./, '').replace(/^m\./, '');
-                if (host === 'youtu.be') {
-                    return parsed.pathname.split('/').filter(Boolean)[0] || null;
-                }
-                if (host.endsWith('youtube.com')) {
-                    if (parsed.pathname === '/watch') {
-                        return parsed.searchParams.get('v');
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+
+                // สร้างบัฟเฟอร์ Pink/Brown Noise สำหรับเสียงลมพัดยาว 6 วินาทีแบบวนเนียน
+                const sampleRate = audioCtx.sampleRate;
+                const length = sampleRate * 6;
+                const buffer = audioCtx.createBuffer(2, length, sampleRate);
+
+                for (let ch = 0; ch < 2; ch++) {
+                    const data = buffer.getChannelData(ch);
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < length; i++) {
+                        const white = Math.random() * 2 - 1;
+                        b0 = 0.99886 * b0 + white * 0.0555179;
+                        b1 = 0.99332 * b1 + white * 0.0750759;
+                        b2 = 0.96900 * b2 + white * 0.1538520;
+                        b3 = 0.86650 * b3 + white * 0.3104856;
+                        b4 = 0.55000 * b4 + white * 0.5329522;
+                        b5 = -0.7616 * b5 - white * 0.0168980;
+                        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                        b6 = white * 0.115926;
                     }
-                    const parts = parsed.pathname.split('/').filter(Boolean);
-                    if (parts[0] === 'embed' || parts[0] === 'shorts' || parts[0] === 'live') {
-                        return parts[1] || null;
-                    }
                 }
-            } catch (_) {}
-            return null;
-        }
 
-        window.stopYoutubeEmbed = function() {
-            const box = document.getElementById('youtubeEmbedBox');
-            const frame = document.getElementById('youtubeEmbedFrame');
-            if (frame) frame.src = '';
-            if (box) box.classList.add('hidden');
-            updateMusicFloatingState(false, '');
-        };
+                // ชั้นที่ 1: ลมทุ่งราบพัดพริ้ว (กรองความถี่ Bandpass + LFO แกว่งแรงลม)
+                const windSource1 = audioCtx.createBufferSource();
+                windSource1.buffer = buffer;
+                windSource1.loop = true;
 
-        function formatMusicTime(sec) {
-            if (!Number.isFinite(sec) || sec < 0) return '00:00';
-            const totalSec = Math.floor(sec);
-            const mins = Math.floor(totalSec / 60);
-            const secs = totalSec % 60;
-            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        }
+                const windFilter1 = audioCtx.createBiquadFilter();
+                windFilter1.type = 'bandpass';
+                windFilter1.frequency.setValueAtTime(340, audioCtx.currentTime);
+                windFilter1.Q.setValueAtTime(2.6, audioCtx.currentTime);
 
-        function updateMusicFloatingState(isPlaying, titleText) {
-            const iconWrap = document.getElementById('musicFloatingIcon');
-            const labelEl = document.getElementById('musicFloatingLabel');
-            const toggleBtn = document.getElementById('nowPlayingToggleBtn');
+                const windGain1 = audioCtx.createGain();
+                windGain1.gain.setValueAtTime(0.55, audioCtx.currentTime);
 
-            if (isPlaying) {
-                iconWrap.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
-                labelEl.innerText = titleText ? titleText.slice(0, 14) + (titleText.length > 14 ? '...' : '') : 'กำลังเล่น';
-                if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-            } else {
-                iconWrap.innerHTML = '<i class="fa-solid fa-music"></i>';
-                labelEl.innerText = 'เปิดเพลง';
-                if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                const windLfo1 = audioCtx.createOscillator();
+                windLfo1.type = 'sine';
+                windLfo1.frequency.setValueAtTime(0.11, audioCtx.currentTime);
+
+                const windLfoDepth1 = audioCtx.createGain();
+                windLfoDepth1.gain.setValueAtTime(180, audioCtx.currentTime);
+
+                windLfo1.connect(windLfoDepth1);
+                windLfoDepth1.connect(windFilter1.frequency);
+
+                windSource1.connect(windFilter1);
+                windFilter1.connect(windGain1);
+                windGain1.connect(masterGain);
+
+                // ชั้นที่ 2: สายลมยอดหญ้าแผ่วสูง (กรองความถี่สูงขึ้นอีกชั้น)
+                const windSource2 = audioCtx.createBufferSource();
+                windSource2.buffer = buffer;
+                windSource2.loop = true;
+
+                const windFilter2 = audioCtx.createBiquadFilter();
+                windFilter2.type = 'bandpass';
+                windFilter2.frequency.setValueAtTime(780, audioCtx.currentTime);
+                windFilter2.Q.setValueAtTime(4.2, audioCtx.currentTime);
+
+                const windGain2 = audioCtx.createGain();
+                windGain2.gain.setValueAtTime(0.22, audioCtx.currentTime);
+
+                const windLfo2 = audioCtx.createOscillator();
+                windLfo2.type = 'sine';
+                windLfo2.frequency.setValueAtTime(0.07, audioCtx.currentTime);
+
+                const windLfoDepth2 = audioCtx.createGain();
+                windLfoDepth2.gain.setValueAtTime(260, audioCtx.currentTime);
+
+                windLfo2.connect(windLfoDepth2);
+                windLfoDepth2.connect(windFilter2.frequency);
+
+                windSource2.connect(windFilter2);
+                windFilter2.connect(windGain2);
+                windGain2.connect(masterGain);
+
+                // ชั้นที่ 3: เสียงบรรยากาศกลางคืนทุ้มนุ่ม (Lowpad อบอุ่นเบา ๆ)
+                const padOsc = audioCtx.createOscillator();
+                padOsc.type = 'sine';
+                padOsc.frequency.setValueAtTime(110, audioCtx.currentTime);
+
+                const padGain = audioCtx.createGain();
+                padGain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+
+                padOsc.connect(padGain);
+                padGain.connect(masterGain);
+
+                windSource1.start();
+                windSource2.start();
+                windLfo1.start();
+                windLfo2.start();
+                padOsc.start();
             }
-        }
 
-        window.toggleMusicDrawer = function() {
-            const drawer = document.getElementById('musicDrawer');
-            drawer.classList.toggle('hidden');
-        };
+            // เสียงจิ้งหรีดทุ่งหญ้าแผ่ว ๆ เป็นระยะ
+            function scheduleCricketChirp() {
+                if (!isPlaying || !audioCtx) return;
 
-        window.toggleDirectUrlBox = function() {
-            document.getElementById('directUrlForm').classList.toggle('hidden');
-        };
+                const now = audioCtx.currentTime;
+                const pulses = 3 + Math.floor(Math.random() * 2);
 
-        window.playDirectMusicUrl = function(event) {
-            if (event) event.preventDefault();
-            const rawUrl = document.getElementById('directMusicUrlInput').value.trim();
-            if (!rawUrl) return;
+                for (let i = 0; i < pulses; i++) {
+                    const start = now + i * 0.085;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
 
-            const ytId = extractYoutubeVideoId(rawUrl);
-            const audio = document.getElementById('bgMusicAudio');
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(4150 + Math.random() * 220, start);
 
-            if (ytId) {
-                if (audio) audio.pause();
-                document.getElementById('nowPlayingBox').classList.add('hidden');
-                const ytBox = document.getElementById('youtubeEmbedBox');
-                const ytFrame = document.getElementById('youtubeEmbedFrame');
-                ytFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1`;
-                ytBox.classList.remove('hidden');
-                updateMusicFloatingState(true, 'YouTube');
-                return;
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.linearRampToValueAtTime(0.012, start + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.065);
+
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+
+                    osc.start(start);
+                    osc.stop(start + 0.07);
+                }
+
+                const nextDelay = 2800 + Math.random() * 4500;
+                cricketTimer = setTimeout(scheduleCricketChirp, nextDelay);
             }
 
-            stopYoutubeEmbed();
-            const customTrack = {
-                title: decodeURIComponent(rawUrl.split('/').pop().split('?')[0] || 'ลิงก์เพลงตรง'),
-                artist: 'ลิงก์เสียงโดยตรง',
-                artwork: '1796651751528.jpg',
-                duration: 0,
-                streamUrl: rawUrl,
-                badge: 'ลิงก์ตรง',
-                badgeClass: 'bg-amber-300/20 text-amber-200 border-amber-200/35'
+            function updateAmbientUI(playing) {
+                const floatIcon = document.getElementById('ambientFloatingIcon');
+                const floatLabel = document.getElementById('ambientFloatingLabel');
+                const playBtn = document.getElementById('ambientPlayBtn');
+                const statusText = document.getElementById('ambientStatusText');
+
+                if (playing) {
+                    if (floatIcon) floatIcon.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                    if (floatLabel) floatLabel.innerText = 'กำลังพัดเบา ๆ';
+                    if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                    if (statusText) statusText.innerText = 'กำลังเปิดเสียงบรรยากาศ';
+                } else {
+                    if (floatIcon) floatIcon.innerHTML = '<i class="fa-solid fa-wind"></i>';
+                    if (floatLabel) floatLabel.innerText = 'เสียงลมค่ำคืน';
+                    if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                    if (statusText) statusText.innerText = 'ปิดเสียงอยู่';
+                }
+            }
+
+            window.toggleAmbientDrawer = function() {
+                const drawer = document.getElementById('ambientDrawer');
+                if (drawer) drawer.classList.toggle('hidden');
             };
-            musicSearchTracksList = [customTrack];
-            playSearchedTrack(0);
-        };
 
-        window.quickSearchMusic = function(keyword) {
-            document.getElementById('musicSearchInput').value = keyword;
-            searchMusicTracks();
-        };
+            window.toggleNightMeadowAmbient = async function() {
+                if (!audioCtx) {
+                    buildWindAudioGraph();
+                }
 
-        async function fetchAudiusTracks(query) {
-            try {
-                const url = `${audiusHostUrl}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=PNWShop`;
-                const res = await fetch(url);
-                const json = await res.json();
-                const items = Array.isArray(json.data) ? json.data : [];
-                return items
-                    .filter(t => t && t.id && t.is_streamable !== false)
-                    .slice(0, 8)
-                    .map(t => ({
-                        title: t.title || 'ไม่ทราบชื่อเพลง',
-                        artist: (t.user && t.user.name) ? t.user.name : 'Audius Artist',
-                        artwork: (t.artwork && (t.artwork['150x150'] || t.artwork['480x480'])) || '1796651751528.jpg',
-                        duration: Number(t.duration) || 0,
-                        streamUrl: `${audiusHostUrl}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=PNWShop`,
-                        badge: 'เพลงเต็ม',
-                        badgeClass: 'bg-emerald-400/20 text-emerald-200 border-emerald-300/35'
-                    }));
-            } catch (_) {
-                return [];
-            }
-        }
+                if (audioCtx.state === 'suspended') {
+                    await audioCtx.resume();
+                }
 
-        async function fetchItunesTracks(query) {
-            try {
-                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=10`;
-                const res = await fetch(url);
-                const json = await res.json();
-                const items = Array.isArray(json.results) ? json.results : [];
-                return items
-                    .filter(item => item && item.previewUrl)
-                    .slice(0, 8)
-                    .map(item => ({
-                        title: item.trackName || 'ไม่ทราบชื่อเพลง',
-                        artist: item.artistName || 'Unknown Artist',
-                        artwork: item.artworkUrl100 || item.artworkUrl60 || '1796651751528.jpg',
-                        duration: 30,
-                        streamUrl: item.previewUrl,
-                        badge: 'ตัวอย่าง',
-                        badgeClass: 'bg-sky-300/20 text-sky-200 border-sky-200/35'
-                    }));
-            } catch (_) {
-                return [];
-            }
-        }
-
-        window.searchMusicTracks = async function(event) {
-            if (event) event.preventDefault();
-            const query = document.getElementById('musicSearchInput').value.trim();
-            const listEl = document.getElementById('musicResultsList');
-            if (!query) return;
-
-            listEl.innerHTML = `<p class="text-[11px] text-sky-200/75 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังค้นหา "${query}" จากหลายแหล่ง...</p>`;
-
-            const [audiusList, itunesList] = await Promise.all([
-                fetchAudiusTracks(query),
-                fetchItunesTracks(query)
-            ]);
-
-            musicSearchTracksList = [...audiusList, ...itunesList];
-
-            if (musicSearchTracksList.length === 0) {
-                listEl.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-4">ไม่พบเพลงที่ตรงกับ "${query}" ลองใช้คำค้นอื่นหรือวางลิงก์ YouTube / .mp3 ครับ</p>`;
-                return;
-            }
-
-            listEl.innerHTML = musicSearchTracksList.map((track, idx) => `
-                <button type="button" onclick="playSearchedTrack(${idx})" class="w-full text-left bg-slate-900/85 hover:bg-slate-800 border border-sky-200/15 rounded-xl p-2 flex items-center gap-2 transition">
-                    <img src="${track.artwork}" class="w-9 h-9 rounded-lg object-cover shrink-0" alt="art" onerror="this.src='1796651751528.jpg'">
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <p class="text-[11px] font-bold text-sky-50 truncate">${track.title}</p>
-                            <span class="text-[9px] px-1.5 py-0.2 rounded border shrink-0 font-semibold ${track.badgeClass || 'bg-sky-200/15 text-sky-200 border-sky-200/25'}">${track.badge || 'เพลง'}</span>
-                        </div>
-                        <p class="text-[10px] text-sky-200/70 truncate">${track.artist} ${track.duration > 0 ? '• ' + formatMusicTime(track.duration) : ''}</p>
-                    </div>
-                    <span class="text-sky-300 text-xs px-1.5"><i class="fa-solid fa-play"></i></span>
-                </button>
-            `).join('');
-        };
-
-        window.playSearchedTrack = function(idx) {
-            const track = musicSearchTracksList[idx];
-            if (!track || !track.streamUrl) return;
-
-            stopYoutubeEmbed();
-            currentTrackIndex = idx;
-            const audio = document.getElementById('bgMusicAudio');
-            const slider = document.getElementById('musicSeekSlider');
-            audio.src = track.streamUrl;
-            audio.volume = 0.6;
-            slider.value = 0;
-            document.getElementById('musicCurrentTime').innerText = '00:00';
-            document.getElementById('musicDurationTime').innerText = track.duration > 0 ? formatMusicTime(track.duration) : '00:00';
-
-            audio.play().then(() => {
-                document.getElementById('nowPlayingBox').classList.remove('hidden');
-                document.getElementById('nowPlayingCover').src = track.artwork || '1796651751528.jpg';
-                document.getElementById('nowPlayingTitle').innerText = track.title;
-                document.getElementById('nowPlayingArtist').innerText = `${track.artist} (${track.badge || 'เพลง'})`;
-                updateMusicFloatingState(true, track.title);
-            }).catch(() => {
-                alert('ไม่สามารถเล่นเพลงนี้ได้ ลองเลือกเพลงอื่นในรายการครับ');
-            });
-        };
-
-        window.seekMusicTrack = function(percentValue) {
-            const audio = document.getElementById('bgMusicAudio');
-            if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
-            isSeekingMusic = true;
-            const targetSec = (Number(percentValue) / 100) * audio.duration;
-            audio.currentTime = targetSec;
-            document.getElementById('musicCurrentTime').innerText = formatMusicTime(targetSec);
-            setTimeout(() => { isSeekingMusic = false; }, 80);
-        };
-
-        window.togglePlayPauseAudio = function() {
-            const audio = document.getElementById('bgMusicAudio');
-            if (!audio.src) return;
-            if (audio.paused) {
-                audio.play();
-                const currentTitle = musicSearchTracksList[currentTrackIndex]?.title || '';
-                updateMusicFloatingState(true, currentTitle);
-            } else {
-                audio.pause();
-                updateMusicFloatingState(false, '');
-            }
-        };
-
-        window.addEventListener('DOMContentLoaded', () => {
-            resolveAudiusHost();
-            const audio = document.getElementById('bgMusicAudio');
-            const slider = document.getElementById('musicSeekSlider');
-            const curEl = document.getElementById('musicCurrentTime');
-            const durEl = document.getElementById('musicDurationTime');
-
-            if (audio) {
-                audio.addEventListener('loadedmetadata', () => {
-                    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-                        durEl.innerText = formatMusicTime(audio.duration);
+                const now = audioCtx.currentTime;
+                if (!isPlaying) {
+                    isPlaying = true;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+                    masterGain.gain.linearRampToValueAtTime(currentVolume, now + 1.2);
+                    updateAmbientUI(true);
+                    scheduleCricketChirp();
+                } else {
+                    isPlaying = false;
+                    if (cricketTimer) {
+                        clearTimeout(cricketTimer);
+                        cricketTimer = null;
                     }
-                });
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+                    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+                    updateAmbientUI(false);
+                }
+            };
 
-                audio.addEventListener('timeupdate', () => {
-                    if (isSeekingMusic) return;
-                    const dur = audio.duration || 0;
-                    const cur = audio.currentTime || 0;
-                    curEl.innerText = formatMusicTime(cur);
-                    if (dur > 0) {
-                        durEl.innerText = formatMusicTime(dur);
-                        slider.value = ((cur / dur) * 100).toFixed(2);
-                    }
-                });
+            window.setNightMeadowVolume = function(val) {
+                const pct = Math.max(0, Math.min(100, Number(val) || 0));
+                currentVolume = (pct / 100) * 0.9;
+                const label = document.getElementById('ambientVolumeLabel');
+                if (label) label.innerText = pct + '%';
 
-                audio.addEventListener('ended', () => {
-                    if (musicSearchTracksList.length > 0 && currentTrackIndex >= 0) {
-                        const nextIdx = (currentTrackIndex + 1) % musicSearchTracksList.length;
-                        playSearchedTrack(nextIdx);
-                    } else {
-                        slider.value = 0;
-                        curEl.innerText = '00:00';
-                        updateMusicFloatingState(false, '');
-                    }
-                });
-            }
-        });
+                if (audioCtx && masterGain && isPlaying) {
+                    masterGain.gain.setTargetAtTime(Math.max(0.0001, currentVolume), audioCtx.currentTime, 0.08);
+                }
+            };
+        })();
     </script>
 
     <!-- Script ระบบ Firebase & API -->
