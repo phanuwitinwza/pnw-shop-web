@@ -442,35 +442,6 @@
                 </div>
                 <button onclick="submitQrSlip()" id="qrSlipSubmitBtn" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow">ตรวจสอบสลิปและเติมเงินอัตโนมัติ</button>
             </div>
-
-            <!-- จัดการโค้ดส่วนลดในหน้าเติมเงิน (แสดงเฉพาะแอดมิน) -->
-            <div id="topupAdminPromoSection" class="hidden mt-5 pt-4 border-t border-amber-300/30 text-left space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <h4 class="font-bold text-xs text-amber-200 flex items-center gap-1.5">
-                        <i class="fa-solid fa-ticket"></i> จัดการโค้ดส่วนลด (เฉพาะแอดมิน)
-                    </h4>
-                    <span id="topupPromoCountBadge" class="text-[10px] bg-amber-300/15 text-amber-200 border border-amber-200/30 px-2 py-0.5 rounded-full font-semibold">0 โค้ด</span>
-                </div>
-
-                <div class="bg-slate-950/80 border border-amber-200/25 rounded-2xl p-3 space-y-2">
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="topupPromoCodeInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50 font-mono uppercase" placeholder="รหัสโค้ด เช่น PNW50">
-                        <select id="topupPromoTypeInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
-                            <option value="fixed">ลดจำนวนเงิน (บาท)</option>
-                            <option value="percent">ลดเปอร์เซ็นต์ (%)</option>
-                        </select>
-                        <input type="number" id="topupPromoValueInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="มูลค่า เช่น 20 หรือ 10">
-                        <input type="number" id="topupPromoMaxUsesInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="สิทธิ์สูงสุด (เว้น=ไม่จำกัด)">
-                    </div>
-                    <button type="button" onclick="addPromoCodeFromTopup()" class="w-full bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold py-2 rounded-xl text-xs transition shadow">
-                        <i class="fa-solid fa-plus mr-1"></i> สร้างโค้ดส่วนลด
-                    </button>
-                </div>
-
-                <div id="topupAdminPromoList" class="space-y-1.5 max-h-40 overflow-y-auto">
-                    <p class="text-[11px] text-sky-200/65 text-center py-2">ยังไม่มีโค้ดส่วนลด</p>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -1201,13 +1172,11 @@
                     allPromoCodes.push({ id: doc.id, ...doc.data() });
                 });
                 renderAdminPromoList(allPromoCodes);
-                renderTopupAdminPromoList(allPromoCodes);
             });
 
             auth.onAuthStateChanged((user) => {
                 const adminNavBtn = document.getElementById('adminNavBtn');
                 const adminStatusBadge = document.getElementById('adminStatusBadge');
-                const topupAdminPromoSection = document.getElementById('topupAdminPromoSection');
                 const settingsInfo = document.getElementById('settingsAccountInfo');
                 const settingsActions = document.getElementById('settingsAccountActions');
 
@@ -1246,13 +1215,11 @@
 
                     if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
                         adminNavBtn.classList.remove('hidden');
-                        if (topupAdminPromoSection) topupAdminPromoSection.classList.remove('hidden');
                         adminStatusBadge.innerHTML = `<span class="bg-emerald-400/15 border border-emerald-300/35 text-emerald-200 text-[11px] font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-shield-halved mr-1"></i> เจ้าของร้าน (Admin)</span>`;
                         loadPendingTopups();
                         loadAllOrdersForAdmin();
                     } else {
                         adminNavBtn.classList.add('hidden');
-                        if (topupAdminPromoSection) topupAdminPromoSection.classList.add('hidden');
                         adminStatusBadge.innerHTML = `<span class="bg-sky-200/15 border border-sky-200/30 text-sky-100 text-[11px] font-semibold px-3 py-1 rounded-full"><i class="fa-solid fa-user mr-1"></i> สมาชิก: ${displayName}</span>`;
                     }
                     loadUserOrders(user.uid);
@@ -1270,7 +1237,6 @@
                         `;
                     }
                     adminNavBtn.classList.add('hidden');
-                    if (topupAdminPromoSection) topupAdminPromoSection.classList.add('hidden');
                     adminStatusBadge.innerHTML = '';
                     document.getElementById('myOrdersList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>`;
                     document.getElementById('myGachaList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>`;
@@ -1943,69 +1909,6 @@
             } catch (err) {
                 alert('บันทึกโค้ดไม่สำเร็จ: ' + err.message);
             }
-        };
-
-        // สร้างโค้ดส่วนลดจากหน้าต่างเติมเงิน (เฉพาะแอดมิน)
-        window.addPromoCodeFromTopup = async function() {
-            const user = auth.currentUser;
-            if (!user || user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-                alert('เฉพาะแอดมินเท่านั้น');
-                return;
-            }
-
-            const code = document.getElementById('topupPromoCodeInput').value.trim().toUpperCase();
-            const type = document.getElementById('topupPromoTypeInput').value;
-            const value = parseFloat(document.getElementById('topupPromoValueInput').value);
-            const maxUsesRaw = document.getElementById('topupPromoMaxUsesInput').value.trim();
-            const maxUses = maxUsesRaw ? parseInt(maxUsesRaw, 10) : null;
-
-            if (!code || !value || value <= 0) {
-                alert('กรุณากรอกรหัสโค้ดและมูลค่าส่วนลดให้ถูกต้อง');
-                return;
-            }
-
-            try {
-                await db.collection("promo_codes").doc(code).set({
-                    code,
-                    type,
-                    value,
-                    maxUses: maxUses && maxUses > 0 ? maxUses : null,
-                    usedCount: 0,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                document.getElementById('topupPromoCodeInput').value = '';
-                document.getElementById('topupPromoValueInput').value = '';
-                document.getElementById('topupPromoMaxUsesInput').value = '';
-                alert(`สร้างโค้ด ${code} เรียบร้อยแล้ว`);
-            } catch (err) {
-                alert('สร้างโค้ดไม่สำเร็จ: ' + err.message);
-            }
-        };
-
-        window.renderTopupAdminPromoList = function(list) {
-            const container = document.getElementById('topupAdminPromoList');
-            const badge = document.getElementById('topupPromoCountBadge');
-            if (badge) badge.innerText = `${(list || []).length} โค้ด`;
-            if (!container) return;
-
-            if (!list || list.length === 0) {
-                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-2">ยังไม่มีโค้ดส่วนลด</p>`;
-                return;
-            }
-
-            container.innerHTML = list.map(p => {
-                const discText = p.type === 'percent' ? `ลด ${p.value}%` : `ลด ${p.value}฿`;
-                const limitText = p.maxUses ? `${p.usedCount || 0}/${p.maxUses} ครั้ง` : `ใช้แล้ว ${p.usedCount || 0} ครั้ง`;
-                return `
-                    <div class="flex items-center justify-between gap-2 bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-sky-200/20 text-xs">
-                        <div class="min-w-0">
-                            <span class="font-mono font-bold text-amber-200">${p.id}</span>
-                            <span class="text-sky-100 text-[11px] ml-1.5">${discText} • ${limitText}</span>
-                        </div>
-                        <button type="button" onclick="deletePromoCode('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-semibold px-2.5 py-1 rounded-lg text-[11px] shrink-0 transition">ลบ</button>
-                    </div>
-                `;
-            }).join('');
         };
 
         window.renderAdminPromoList = function(list) {
