@@ -66,6 +66,17 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
+        /* เอฟเฟกต์เปลี่ยนแบนเนอร์นุ่ม ๆ */
+        .banner-fade-enter {
+            opacity: 0;
+            transform: scale(0.992);
+        }
+        .banner-fade-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
         /* โหมดมืดสนิท (Deep Dark Mode) - ยังคงเห็นท้องฟ้าและดวงจันทร์ชัด */
         body.deep-dark-mode {
             background-color: #020409;
@@ -130,12 +141,18 @@
         </div>
     </header>
 
-    <!-- Hero Banner (ลดขนาดลงพอดี เห็นครบทั้งภาพไม่โดนตัด) -->
+    <!-- Hero Banner (ออโต้สลับ 3 ตัวในหน้าทั้งหมด และล็อคตามหมวดเมื่อเลือกหมวด) -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-xl lg:max-w-2xl mx-auto">
-            <div class="w-full rounded-2xl overflow-hidden border border-sky-200/25 shadow-[0_0_20px_rgba(125,211,252,0.15)] bg-slate-950/80">
-                <img src="1797070817690.jpg" alt="PNW Shop Banner" class="w-full h-auto object-contain block">
+            <div class="relative w-full rounded-2xl overflow-hidden border border-sky-200/25 shadow-[0_0_20px_rgba(125,211,252,0.15)] bg-slate-950/80">
+                <img id="heroBannerImg" src="1797070817690.jpg" alt="PNW Shop Banner" class="w-full h-auto object-contain block banner-fade-active">
+                <div id="bannerModeBadge" class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 bg-slate-950/80 backdrop-blur border border-sky-200/25 text-sky-100 text-[10px] font-bold px-2.5 py-1 rounded-full">
+                    <i id="bannerModeIcon" class="fa-solid fa-rotate text-sky-300"></i>
+                    <span id="bannerModeText">ออโต้ 3 แบนเนอร์</span>
+                </div>
             </div>
+            <!-- จุดบอกแบนเนอร์ (กดเลือกดูได้เมื่ออยู่หน้าทั้งหมด) -->
+            <div id="bannerDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
         </div>
     </section>
 
@@ -609,6 +626,115 @@
             </div>
         </div>
     </div>
+
+    <!-- Script ระบบแบนเนอร์ออโต้ 3 ตัว และล็อคตามหมวดหมู่ -->
+    <script>
+        (function initHeroBannerController() {
+            const AUTO_BANNERS = [
+                { src: '1797070817690.jpg', label: 'PNW Shop' },
+                { src: '1000007522.jpg', label: 'RoV' },
+                { src: '1000007533.jpg', label: 'One Piece BR' }
+            ];
+
+            const CATEGORY_LOCK_BANNERS = {
+                rov: { src: '1000007522.jpg', label: 'ล็อคหมวด RoV' },
+                opbr: { src: '1000007533.jpg', label: 'ล็อคหมวด One Piece' },
+                ranger: { src: '1797070817690.jpg', label: 'หมวด Rangers' }
+            };
+
+            const AUTO_INTERVAL_MS = 4500;
+            let autoIndex = 0;
+            let autoTimer = null;
+            let activeCategory = 'all';
+
+            const imgEl = document.getElementById('heroBannerImg');
+            const dotsEl = document.getElementById('bannerDots');
+            const badgeIcon = document.getElementById('bannerModeIcon');
+            const badgeText = document.getElementById('bannerModeText');
+
+            function applyBannerImage(src) {
+                if (!imgEl) return;
+                if (imgEl.getAttribute('src') === src && imgEl.classList.contains('banner-fade-active')) {
+                    return;
+                }
+                imgEl.classList.remove('banner-fade-active');
+                imgEl.classList.add('banner-fade-enter');
+
+                setTimeout(() => {
+                    imgEl.src = src;
+                    requestAnimationFrame(() => {
+                        imgEl.classList.remove('banner-fade-enter');
+                        imgEl.classList.add('banner-fade-active');
+                    });
+                }, 140);
+            }
+
+            function renderDots() {
+                if (!dotsEl) return;
+                if (activeCategory !== 'all') {
+                    dotsEl.innerHTML = '';
+                    return;
+                }
+                dotsEl.innerHTML = AUTO_BANNERS.map((b, idx) => {
+                    const isCurrent = idx === autoIndex;
+                    return `
+                        <button type="button" onclick="selectAutoBanner(${idx})" aria-label="แบนเนอร์ ${b.label}"
+                            class="h-1.5 rounded-full transition-all duration-300 ${isCurrent ? 'w-6 bg-sky-200 shadow-[0_0_8px_rgba(186,230,253,0.7)]' : 'w-2 bg-sky-200/30 hover:bg-sky-200/60'}">
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function stopAutoLoop() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            function startAutoLoop() {
+                stopAutoLoop();
+                if (activeCategory !== 'all') return;
+                autoTimer = setInterval(() => {
+                    autoIndex = (autoIndex + 1) % AUTO_BANNERS.length;
+                    applyBannerImage(AUTO_BANNERS[autoIndex].src);
+                    renderDots();
+                }, AUTO_INTERVAL_MS);
+            }
+
+            window.selectAutoBanner = function(index) {
+                if (activeCategory !== 'all') return;
+                autoIndex = ((index % AUTO_BANNERS.length) + AUTO_BANNERS.length) % AUTO_BANNERS.length;
+                applyBannerImage(AUTO_BANNERS[autoIndex].src);
+                renderDots();
+                startAutoLoop();
+            };
+
+            window.syncHeroBannerByCategory = function(cat) {
+                activeCategory = cat || 'all';
+
+                if (activeCategory === 'all') {
+                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
+                    if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์';
+                    applyBannerImage(AUTO_BANNERS[autoIndex].src);
+                    renderDots();
+                    startAutoLoop();
+                } else {
+                    stopAutoLoop();
+                    const locked = CATEGORY_LOCK_BANNERS[activeCategory] || { src: '1797070817690.jpg', label: 'ล็อคหมวดหมู่' };
+                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock text-amber-300';
+                    if (badgeText) badgeText.innerText = locked.label;
+                    applyBannerImage(locked.src);
+                    renderDots();
+                }
+            };
+
+            window.addEventListener('DOMContentLoaded', () => {
+                renderDots();
+                startAutoLoop();
+            });
+        })();
+    </script>
 
     <!-- Script ฉากท้องฟ้า ดวงจันทร์ ดวงดาว และละอองดาวเรืองแสง -->
     <script>
@@ -1520,6 +1646,9 @@
             currentFilter = cat;
             document.querySelectorAll('.cat-btn').forEach(b => b.className = "cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate");
             document.getElementById(`btn-cat-${cat}`).className = "cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow";
+            if (typeof window.syncHeroBannerByCategory === 'function') {
+                window.syncHeroBannerByCategory(cat);
+            }
             if (cat === 'all') {
                 renderProducts(allProducts);
                 renderGachaPools(allGachaPools);
