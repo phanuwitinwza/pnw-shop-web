@@ -164,7 +164,7 @@
                     <img class="pnw-hero-base" src="1797070817690.jpg" alt="PNW Shop LRG Overlord" onerror="this.onerror=null;this.src='1797070975816.jpg';">
                 </div>
                 <div class="pnw-hero-slide" data-slide-index="1">
-                    <img class="pnw-hero-base" src="1797173548155.jpg" alt="PNW Shop RoV" onerror="this.onerror=null;this.src='1797070975816.jpg';">[span_1](start_span)[span_1](end_span)
+                    <img class="pnw-hero-base" src="1797173548155.jpg" alt="PNW Shop RoV" onerror="this.onerror=null;this.src='1797070975816.jpg';">
                 </div>
                 <div class="pnw-hero-slide" data-slide-index="2">
                     <img class="pnw-hero-base" src="pnw_shop_banner_shanks2.jpg" alt="PNW Shop One Piece BR" onerror="this.onerror=null;this.src='1797070975816.jpg';">
@@ -214,8 +214,8 @@
 
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[9px] sm:text-xs text-sky-200/80 font-medium truncate">คนเข้าใช้เว็บ</p>
-                    <p id="statSiteVisits" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-sky-300 mt-0.5 truncate">0 คน</p>
+                    <p class="text-[9px] sm:text-xs text-sky-200/80 font-medium truncate">ยอดเข้าชม</p>
+                    <p id="statSiteVisits" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-sky-300 mt-0.5 truncate">0 ครั้ง</p>
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-300/25 items-center justify-center text-sky-300 shrink-0">
                     <i class="fa-solid fa-eye text-xs"></i>
@@ -1195,7 +1195,7 @@
             visitRef.onSnapshot((doc) => {
                 const count = doc.exists ? (Number(doc.data().totalVisits) || 0) : 0;
                 const el = document.getElementById('statSiteVisits');
-                if (el) el.innerText = `${count.toLocaleString('th-TH')} คน`;
+                if (el) el.innerText = `${count.toLocaleString('th-TH')} ครั้ง`;
             }, () => {});
 
             if (sessionStorage.getItem(sessionKey)) return;
