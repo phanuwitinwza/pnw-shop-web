@@ -158,35 +158,55 @@
 
     <!-- Main Content -->
     <main class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
-        <!-- สรุปสต็อก ยอดขาย และยอดสุ่ม -->
-        <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-3 divide-x divide-sky-200/15">
-            <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
+        <!-- แถบเดียวรวมสถิติยอดขายและจำนวนผู้ใช้/สมาชิก (เห็นทั้งแอดมินและลูกค้า) -->
+        <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-5 divide-x divide-sky-200/15">
+            <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-xs text-sky-200/75 font-medium truncate">พร้อมส่งคงเหลือ</p>
-                    <p id="statAvailableProducts" class="text-xs sm:text-xl font-extrabold text-sky-100 mt-0.5 truncate">0 ชิ้น</p>
+                    <p class="text-[9px] sm:text-xs text-sky-200/75 font-medium truncate">พร้อมส่งคงเหลือ</p>
+                    <p id="statAvailableProducts" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-sky-100 mt-0.5 truncate">0 ชิ้น</p>
                 </div>
-                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-sky-200/15 border border-sky-200/25 items-center justify-center text-sky-200 shrink-0">
-                    <i class="fa-solid fa-boxes-stacked text-sm"></i>
+                <div class="hidden xl:flex w-8 h-8 rounded-xl bg-sky-200/15 border border-sky-200/25 items-center justify-center text-sky-200 shrink-0">
+                    <i class="fa-solid fa-boxes-stacked text-xs"></i>
                 </div>
             </div>
 
-            <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
+            <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-xs text-emerald-200/80 font-medium truncate">ขายไปแล้ว</p>
-                    <p id="statTotalSold" class="text-xs sm:text-xl font-extrabold text-emerald-300 mt-0.5 truncate">0 ชิ้น</p>
+                    <p class="text-[9px] sm:text-xs text-emerald-200/80 font-medium truncate">ขายไปแล้ว</p>
+                    <p id="statTotalSold" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-emerald-300 mt-0.5 truncate">0 ชิ้น</p>
                 </div>
-                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-emerald-400/15 border border-emerald-300/25 items-center justify-center text-emerald-300 shrink-0">
-                    <i class="fa-solid fa-circle-check text-sm"></i>
+                <div class="hidden xl:flex w-8 h-8 rounded-xl bg-emerald-400/15 border border-emerald-300/25 items-center justify-center text-emerald-300 shrink-0">
+                    <i class="fa-solid fa-circle-check text-xs"></i>
                 </div>
             </div>
 
-            <div class="px-2 py-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-center sm:text-left">
+            <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-xs text-amber-200/80 font-medium truncate">ยอดสุ่มกาชา</p>
-                    <p id="statTotalGacha" class="text-xs sm:text-xl font-extrabold text-amber-300 mt-0.5 truncate">0 ครั้ง</p>
+                    <p class="text-[9px] sm:text-xs text-amber-200/80 font-medium truncate">ยอดสุ่มกาชา</p>
+                    <p id="statTotalGacha" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-amber-300 mt-0.5 truncate">0 ครั้ง</p>
                 </div>
-                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-amber-300/15 border border-amber-200/25 items-center justify-center text-amber-300 shrink-0">
-                    <i class="fa-solid fa-dice text-sm"></i>
+                <div class="hidden xl:flex w-8 h-8 rounded-xl bg-amber-300/15 border border-amber-200/25 items-center justify-center text-amber-300 shrink-0">
+                    <i class="fa-solid fa-dice text-xs"></i>
+                </div>
+            </div>
+
+            <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
+                <div class="min-w-0">
+                    <p class="text-[9px] sm:text-xs text-sky-200/80 font-medium truncate">คนเข้าใช้เว็บ</p>
+                    <p id="statSiteVisits" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-sky-300 mt-0.5 truncate">0 คน</p>
+                </div>
+                <div class="hidden xl:flex w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-300/25 items-center justify-center text-sky-300 shrink-0">
+                    <i class="fa-solid fa-eye text-xs"></i>
+                </div>
+            </div>
+
+            <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
+                <div class="min-w-0">
+                    <p class="text-[9px] sm:text-xs text-purple-200/85 font-medium truncate">สมัครสมาชิกแล้ว</p>
+                    <p id="statRegisteredUsers" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-purple-300 mt-0.5 truncate">0 คน</p>
+                </div>
+                <div class="hidden xl:flex w-8 h-8 rounded-xl bg-purple-400/15 border border-purple-300/25 items-center justify-center text-purple-300 shrink-0">
+                    <i class="fa-solid fa-users text-xs"></i>
                 </div>
             </div>
         </div>
@@ -1167,6 +1187,40 @@
         let pendingCheckoutItem = null;
         let appliedPromo = null;
 
+        function trackSiteVisitOncePerSession() {
+            const visitRef = db.collection("site_stats").doc("visitors");
+            const sessionKey = "pnw_visit_counted_v1";
+
+            visitRef.onSnapshot((doc) => {
+                const count = doc.exists ? (Number(doc.data().totalVisits) || 0) : 0;
+                const el = document.getElementById('statSiteVisits');
+                if (el) el.innerText = `${count.toLocaleString('th-TH')} คน`;
+            }, () => {});
+
+            if (sessionStorage.getItem(sessionKey)) return;
+            sessionStorage.setItem(sessionKey, "1");
+
+            db.runTransaction(async (t) => {
+                const snap = await t.get(visitRef);
+                const current = snap.exists ? (Number(snap.data().totalVisits) || 0) : 0;
+                t.set(visitRef, {
+                    totalVisits: current + 1,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            }).catch(() => {
+                sessionStorage.removeItem(sessionKey);
+            });
+        }
+
+        function loadRegisteredUsersCount() {
+            db.collection("users").onSnapshot((snapshot) => {
+                const countEl = document.getElementById('statRegisteredUsers');
+                if (countEl) {
+                    countEl.innerText = `${snapshot.size.toLocaleString('th-TH')} คน`;
+                }
+            }, () => {});
+        }
+
         window.toggleAdminBox = function(boxKey) {
             const box = document.getElementById(`admin-box-${boxKey}`);
             const arrow = document.getElementById(`admin-arrow-${boxKey}`);
@@ -1324,6 +1378,9 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            trackSiteVisitOncePerSession();
+            loadRegisteredUsersCount();
+
             db.collection("sales_stats").onSnapshot((snapshot) => {
                 salesStatsMap = {};
                 snapshot.forEach((doc) => {
@@ -1393,7 +1450,12 @@
                         if (doc.exists) {
                             currentUserBalance = doc.data().balance || 0;
                         } else {
-                            userRef.set({ email: user.email, username: displayName, balance: 0 });
+                            userRef.set({
+                                email: user.email,
+                                username: displayName,
+                                balance: 0,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            }, { merge: true });
                             currentUserBalance = 0;
                         }
                         document.getElementById('navBalance').innerText = currentUserBalance.toFixed(2) + ' ฿';
@@ -2216,7 +2278,12 @@
                 auth.createUserWithEmailAndPassword(email, pass)
                     .then((cred) => {
                         return cred.user.updateProfile({ displayName: rawInput }).then(() => {
-                            db.collection("users").doc(cred.user.uid).set({ email: email, username: rawInput, balance: 0 });
+                            db.collection("users").doc(cred.user.uid).set({
+                                email: email,
+                                username: rawInput,
+                                balance: 0,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
                             alert('สมัครสมาชิกสำเร็จ!');
                             closeAuthModal();
                         });
