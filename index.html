@@ -66,15 +66,98 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        /* เอฟเฟกต์เปลี่ยนแบนเนอร์นุ่ม ๆ */
-        .banner-fade-enter {
-            opacity: 0;
-            transform: scale(0.992);
+        /* แบนเนอร์เคลื่อนไหวสไตล์หน้าจอเลือกฮีโร่ (RoV) */
+        .pnw-hero-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 21 / 9;
+            min-height: 165px;
+            max-height: 290px;
+            overflow: hidden;
+            background: #050a14;
         }
-        .banner-fade-active {
+
+        .pnw-hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .pnw-hero-slide.is-active {
             opacity: 1;
-            transform: scale(1);
-            transition: opacity 0.45s ease, transform 0.45s ease;
+            visibility: visible;
+        }
+
+        .pnw-hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform-origin: center center;
+            animation: pnwBgMotion 10s ease-in-out infinite alternate;
+            filter: brightness(0.92) contrast(1.05);
+        }
+
+        .pnw-hero-chars {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7% 3%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .pnw-hero-char-card {
+            height: 82%;
+            width: 31%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(6, 13, 28, 0.75);
+            border: 1px solid rgba(186, 230, 253, 0.28);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(125, 211, 252, 0.16);
+            animation: pnwCharBreath 3.2s ease-in-out infinite;
+        }
+
+        .pnw-hero-char-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.35s ease;
+        }
+
+        .pnw-hero-center-space {
+            width: 32%;
+            flex-shrink: 0;
+        }
+
+        .pnw-hero-aura {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            background:
+                radial-gradient(circle at 16% 50%, rgba(125, 211, 252, 0.2), transparent 42%),
+                radial-gradient(circle at 84% 50%, rgba(244, 63, 94, 0.18), transparent 42%);
+            animation: pnwAuraGlow 3.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pnwBgMotion {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            100% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
+        }
+
+        @keyframes pnwCharBreath {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.025); }
+        }
+
+        @keyframes pnwAuraGlow {
+            0% { opacity: 0.65; }
+            100% { opacity: 1; }
         }
 
         /* โหมดมืดสนิท (Deep Dark Mode) - ยังคงเห็นท้องฟ้าและดวงจันทร์ชัด */
@@ -141,12 +224,56 @@
         </div>
     </header>
 
-    <!-- Hero Banner (ออโต้สลับ 3 ตัวในหน้าทั้งหมด และล็อคตามหมวดเมื่อเลือกหมวด) -->
+    <!-- Hero Banner เคลื่อนไหว 3 สไลด์ สไตล์หน้าจอเลือกฮีโร่ (RoV) -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
-        <div class="max-w-md sm:max-w-xl lg:max-w-2xl mx-auto">
-            <div class="relative w-full rounded-2xl overflow-hidden border border-sky-200/25 shadow-[0_0_20px_rgba(125,211,252,0.15)] bg-slate-950/80">
-                <img id="heroBannerImg" src="1797070817690.jpg" alt="PNW Shop Banner" class="w-full h-auto object-contain block banner-fade-active">
-                <div id="bannerModeBadge" class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 bg-slate-950/80 backdrop-blur border border-sky-200/25 text-sky-100 text-[10px] font-bold px-2.5 py-1 rounded-full">
+        <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
+            <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
+                <!-- สไลด์ 0: LRG / Overlord -->
+                <div class="pnw-hero-slide is-active" data-slide-index="0">
+                    <img class="pnw-hero-bg" src="1000007477_2.jpg" alt="PNW Shop LRG Overlord">
+                    <div class="pnw-hero-chars">
+                        <div class="pnw-hero-char-card" style="animation-delay: 0s;">
+                            <img src="1000007499.jpg" alt="LINE Rangers x Overlord Left">
+                        </div>
+                        <div class="pnw-hero-center-space"></div>
+                        <div class="pnw-hero-char-card" style="animation-delay: 1.1s;">
+                            <img src="1000007499.jpg" alt="LINE Rangers x Overlord Right">
+                        </div>
+                    </div>
+                    <div class="pnw-hero-aura"></div>
+                </div>
+
+                <!-- สไลด์ 1: RoV (หมุนสลับฮีโร่ 7 ตัวอัตโนมัติ) -->
+                <div class="pnw-hero-slide" data-slide-index="1">
+                    <img class="pnw-hero-bg" src="1000007522_2.jpg" alt="PNW Shop RoV">
+                    <div class="pnw-hero-chars">
+                        <div class="pnw-hero-char-card" style="animation-delay: 0.2s;">
+                            <img id="pnwRovHeroLeft" src="1000011738.jpg" alt="RoV Hero Left">
+                        </div>
+                        <div class="pnw-hero-center-space"></div>
+                        <div class="pnw-hero-char-card" style="animation-delay: 1.3s;">
+                            <img id="pnwRovHeroRight" src="1000011739.jpg" alt="RoV Hero Right">
+                        </div>
+                    </div>
+                    <div class="pnw-hero-aura"></div>
+                </div>
+
+                <!-- สไลด์ 2: One Piece Bounty Rush -->
+                <div class="pnw-hero-slide" data-slide-index="2">
+                    <img class="pnw-hero-bg" src="1000007533_2.jpg" alt="PNW Shop One Piece BR">
+                    <div class="pnw-hero-chars">
+                        <div class="pnw-hero-char-card" style="animation-delay: 0.4s;">
+                            <img src="1000011746.jpg" alt="Shanks Left">
+                        </div>
+                        <div class="pnw-hero-center-space"></div>
+                        <div class="pnw-hero-char-card" style="animation-delay: 1.5s;">
+                            <img src="1000011745.jpg" alt="Shanks Right">
+                        </div>
+                    </div>
+                    <div class="pnw-hero-aura"></div>
+                </div>
+
+                <div id="bannerModeBadge" class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 z-10 bg-slate-950/80 backdrop-blur border border-sky-200/25 text-sky-100 text-[10px] font-bold px-2.5 py-1 rounded-full">
                     <i id="bannerModeIcon" class="fa-solid fa-rotate text-sky-300"></i>
                     <span id="bannerModeText">ออโต้ 3 แบนเนอร์</span>
                 </div>
@@ -647,46 +774,59 @@
         </div>
     </div>
 
-    <!-- Script ระบบแบนเนอร์ออโต้ 3 ตัว และล็อคตามหมวดหมู่ -->
+    <!-- Script ระบบแบนเนอร์เคลื่อนไหว 3 สไลด์ สไตล์หน้าจอเลือกฮีโร่ (RoV) -->
     <script>
         (function initHeroBannerController() {
             const AUTO_BANNERS = [
-                { src: '1797070817690.jpg', label: 'PNW Shop' },
-                { src: 'pnw_shop_no_arrow.jpg', label: 'RoV' },
-                { src: 'pnw_shop_banner_shanks2.jpg', label: 'One Piece BR' }
+                { index: 0, label: 'LRG Overlord' },
+                { index: 1, label: 'RoV' },
+                { index: 2, label: 'One Piece BR' }
             ];
 
-            const CATEGORY_LOCK_BANNERS = {
-                rov: { src: 'pnw_shop_no_arrow.jpg', label: 'ล็อคหมวด RoV' },
-                opbr: { src: 'pnw_shop_banner_shanks2.jpg', label: 'ล็อคหมวด One Piece' },
-                ranger: { src: '1797070817690.jpg', label: 'หมวด Rangers' }
+            const CATEGORY_LOCK_SLIDES = {
+                rov: { index: 1, label: 'ล็อคหมวด RoV' },
+                opbr: { index: 2, label: 'ล็อคหมวด One Piece' },
+                ranger: { index: 0, label: 'หมวด Rangers' }
             };
 
-            const AUTO_INTERVAL_MS = 4500;
+            const ROV_HERO_IMAGES = [
+                '1000011738.jpg',
+                '1000011739.jpg',
+                '1000011740.jpg',
+                '1000011741.jpg',
+                '1000011742.jpg',
+                '1000011743.jpg',
+                '1000011744.jpg'
+            ];
+
+            const AUTO_INTERVAL_MS = 4800;
+            const ROV_HERO_INTERVAL_MS = 2300;
+
             let autoIndex = 0;
+            let rovHeroIndex = 0;
             let autoTimer = null;
+            let rovHeroTimer = null;
             let activeCategory = 'all';
 
-            const imgEl = document.getElementById('heroBannerImg');
+            const slideEls = Array.from(document.querySelectorAll('#pnwHeroStage .pnw-hero-slide'));
             const dotsEl = document.getElementById('bannerDots');
             const badgeIcon = document.getElementById('bannerModeIcon');
             const badgeText = document.getElementById('bannerModeText');
+            const rovLeftImg = document.getElementById('pnwRovHeroLeft');
+            const rovRightImg = document.getElementById('pnwRovHeroRight');
 
-            function applyBannerImage(src) {
-                if (!imgEl) return;
-                if (imgEl.getAttribute('src') === src && imgEl.classList.contains('banner-fade-active')) {
-                    return;
-                }
-                imgEl.classList.remove('banner-fade-active');
-                imgEl.classList.add('banner-fade-enter');
+            function showSlide(targetIndex) {
+                const safeIdx = ((targetIndex % slideEls.length) + slideEls.length) % slideEls.length;
+                slideEls.forEach((el, idx) => {
+                    el.classList.toggle('is-active', idx === safeIdx);
+                });
+            }
 
-                setTimeout(() => {
-                    imgEl.src = src;
-                    requestAnimationFrame(() => {
-                        imgEl.classList.remove('banner-fade-enter');
-                        imgEl.classList.add('banner-fade-active');
-                    });
-                }, 140);
+            function cycleRovHeroes() {
+                rovHeroIndex = (rovHeroIndex + 1) % ROV_HERO_IMAGES.length;
+                const nextRightIndex = (rovHeroIndex + 1) % ROV_HERO_IMAGES.length;
+                if (rovLeftImg) rovLeftImg.src = ROV_HERO_IMAGES[rovHeroIndex];
+                if (rovRightImg) rovRightImg.src = ROV_HERO_IMAGES[nextRightIndex];
             }
 
             function renderDots() {
@@ -717,7 +857,7 @@
                 if (activeCategory !== 'all') return;
                 autoTimer = setInterval(() => {
                     autoIndex = (autoIndex + 1) % AUTO_BANNERS.length;
-                    applyBannerImage(AUTO_BANNERS[autoIndex].src);
+                    showSlide(AUTO_BANNERS[autoIndex].index);
                     renderDots();
                 }, AUTO_INTERVAL_MS);
             }
@@ -725,7 +865,7 @@
             window.selectAutoBanner = function(index) {
                 if (activeCategory !== 'all') return;
                 autoIndex = ((index % AUTO_BANNERS.length) + AUTO_BANNERS.length) % AUTO_BANNERS.length;
-                applyBannerImage(AUTO_BANNERS[autoIndex].src);
+                showSlide(AUTO_BANNERS[autoIndex].index);
                 renderDots();
                 startAutoLoop();
             };
@@ -736,22 +876,26 @@
                 if (activeCategory === 'all') {
                     if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
                     if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์';
-                    applyBannerImage(AUTO_BANNERS[autoIndex].src);
+                    showSlide(AUTO_BANNERS[autoIndex].index);
                     renderDots();
                     startAutoLoop();
                 } else {
                     stopAutoLoop();
-                    const locked = CATEGORY_LOCK_BANNERS[activeCategory] || { src: '1797070817690.jpg', label: 'ล็อคหมวดหมู่' };
+                    const locked = CATEGORY_LOCK_SLIDES[activeCategory] || { index: 0, label: 'ล็อคหมวดหมู่' };
                     if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock text-amber-300';
                     if (badgeText) badgeText.innerText = locked.label;
-                    applyBannerImage(locked.src);
+                    showSlide(locked.index);
                     renderDots();
                 }
             };
 
             window.addEventListener('DOMContentLoaded', () => {
+                showSlide(AUTO_BANNERS[autoIndex].index);
                 renderDots();
                 startAutoLoop();
+                if (!rovHeroTimer) {
+                    rovHeroTimer = setInterval(cycleRovHeroes, ROV_HERO_INTERVAL_MS);
+                }
             });
         })();
     </script>
