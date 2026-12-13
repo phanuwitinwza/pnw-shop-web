@@ -66,7 +66,7 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        /* แบนเนอร์หลัก: สัดส่วนเท่าภาพต้นฉบับ 1460 / 720 ไม่โดนครอปบน-ล่าง */
+        /* แบนเนอร์หลัก: สัดส่วนเท่าภาพต้นฉบับ 1460 / 720 เต็มใบไม่โดนตัดหรือหั่นกลาง */
         .pnw-hero-stage {
             position: relative;
             width: 100%;
@@ -88,45 +88,18 @@
             visibility: visible;
         }
 
-        /* ฉากฐานแบนเนอร์ (เต็มใบเท่าภาพต้นฉบับ) */
+        /* รูปแบนเนอร์เต็มใบปกติ ไม่แยกซ้าย-ขวา ไม่หั่นกลาง */
         .pnw-hero-base {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: fill;
-            display: block;
-            z-index: 1;
-        }
-
-        /* เลเยอร์ซ้าย-ขวา สำหรับสไลด์อื่น */
-        .pnw-hero-half {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .pnw-hero-half-left {
-            clip-path: polygon(0 0, 52% 0, 46% 100%, 0 100%);
-            animation: pnwLeftSideMotion 3.6s ease-in-out infinite;
-        }
-
-        .pnw-hero-half-right {
-            clip-path: polygon(52% 0, 100% 0, 100% 100%, 46% 100%);
-            animation: pnwRightSideMotion 4.1s ease-in-out infinite;
-        }
-
-        .pnw-hero-art {
-            width: 100%;
-            height: 100%;
             object-fit: cover;
             display: block;
-            filter: brightness(0.95) contrast(1.05);
+            z-index: 1;
         }
 
-        /* ตัวละคร PNG พื้นหลังใสของหมวด RoV วางทาบตรงตำแหน่งต้นฉบับ */
+        /* ตัวละคร PNG ไร้พื้นหลังของหมวด RoV วางครอบทับตัวละครบนแบนเนอร์ให้ตรงจุด */
         .pnw-char-layer {
             position: absolute;
             z-index: 2;
@@ -141,25 +114,25 @@
             height: 100%;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
         }
 
-        /* 1. มูราดขลุ่ย (ซ้ายบน นั่งบนกิ่งไม้) */
+        /* 1. ตัวซ้ายบน (นั่งบนกิ่งไม้) */
         .rov-char-1 {
-            top: 13%;
-            left: 1.5%;
-            width: 28%;
-            height: 44%;
+            top: 9%;
+            left: 2%;
+            width: 22%;
+            height: 45%;
             animation: pnwFloatSmoothA 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: 0s;
         }
 
-        /* 2. ตัวเขามังกรฟ้า (บนกลางซ้าย เหนือคำว่า PNW) */
+        /* 2. ตัวบนกลางซ้าย (เขามังกรฟ้า เหนือคำว่า PNW) */
         .rov-char-2 {
-            top: 3%;
-            left: 24.5%;
-            width: 26%;
-            height: 45%;
+            top: 1%;
+            left: 22.5%;
+            width: 24%;
+            height: 44%;
             animation: pnwFloatSmoothB 5.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: -1.4s;
         }
@@ -167,18 +140,18 @@
         /* 3. ตัวขี่ม้าดำ (ล่างซ้าย) */
         .rov-char-3 {
             bottom: 0%;
-            left: 0.5%;
-            width: 30%;
-            height: 50%;
+            left: 1%;
+            width: 28.5%;
+            height: 52%;
             animation: pnwFloatSmoothC 4.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: -2.2s;
         }
 
-        /* 4. ตัวชุดขาว-ม่วงถือดาบ (ล่างกลางซ้าย ใต้ตัว S) */
+        /* 4. ตัวชุดขาว-ม่วง (ล่างกลางซ้าย ใต้ตัว S) */
         .rov-char-4 {
             bottom: 0%;
-            left: 29%;
-            width: 17.5%;
+            left: 29.5%;
+            width: 15.5%;
             height: 36%;
             animation: pnwFloatSmoothD 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: -0.9s;
@@ -187,51 +160,51 @@
         /* 5. ตัวเกราะแดง-ทอง (ล่างกลางขวา ใต้คำว่า hop) */
         .rov-char-5 {
             bottom: 0%;
-            left: 51%;
-            width: 23%;
-            height: 41%;
+            left: 52.5%;
+            width: 21%;
+            height: 40%;
             animation: pnwFloatSmoothB 5.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: -2.8s;
         }
 
-        /* 6. ตัวผมทองตาเรืองแสง (ล่างขวา) */
+        /* 6. ตัวผมทอง (ล่างขวา) */
         .rov-char-6 {
             bottom: 0%;
-            right: 0.5%;
-            width: 23.5%;
-            height: 49%;
+            right: 1.5%;
+            width: 20.5%;
+            height: 48%;
             animation: pnwFloatSmoothA 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: -1.8s;
         }
 
-        /* 7. ตัวปีกขวาบน / บิลโลว (ขวาบน ข้างตัว W) */
+        /* 7. ตัวปีกขวาบน (ขวาบน ข้างโลโก้) */
         .rov-char-7 {
-            top: 8%;
-            right: 4%;
-            width: 31%;
-            height: 48%;
+            top: 3%;
+            right: 4.5%;
+            width: 30%;
+            height: 52%;
             animation: pnwFloatSmoothC 6.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
             animation-delay: -3.1s;
         }
 
         @keyframes pnwFloatSmoothA {
             0%, 100% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); }
-            50% { transform: translate3d(-2.5px, -4px, 0) scale(1.018) rotate(-0.4deg); }
+            50% { transform: translate3d(-2px, -3.5px, 0) scale(1.015) rotate(-0.35deg); }
         }
 
         @keyframes pnwFloatSmoothB {
             0%, 100% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); }
-            50% { transform: translate3d(2.5px, -3.5px, 0) scale(1.016) rotate(0.4deg); }
+            50% { transform: translate3d(2px, -3px, 0) scale(1.015) rotate(0.35deg); }
         }
 
         @keyframes pnwFloatSmoothC {
             0%, 100% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); }
-            50% { transform: translate3d(2px, 3.5px, 0) scale(1.018) rotate(0.35deg); }
+            50% { transform: translate3d(1.8px, 3px, 0) scale(1.015) rotate(0.3deg); }
         }
 
         @keyframes pnwFloatSmoothD {
             0%, 100% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); }
-            50% { transform: translate3d(-2px, 3px, 0) scale(1.015) rotate(-0.35deg); }
+            50% { transform: translate3d(-1.8px, 2.5px, 0) scale(1.015) rotate(-0.3deg); }
         }
 
         .pnw-hero-aura {
@@ -240,27 +213,9 @@
             pointer-events: none;
             z-index: 3;
             background:
-                radial-gradient(circle at 18% 52%, rgba(125, 211, 252, 0.18), transparent 42%),
-                radial-gradient(circle at 82% 52%, rgba(244, 63, 94, 0.15), transparent 42%);
+                radial-gradient(circle at 18% 52%, rgba(125, 211, 252, 0.14), transparent 42%),
+                radial-gradient(circle at 82% 52%, rgba(244, 63, 94, 0.12), transparent 42%);
             animation: pnwAuraGlow 3.6s ease-in-out infinite alternate;
-        }
-
-        @keyframes pnwLeftSideMotion {
-            0%, 100% {
-                transform: translate3d(0px, 0px, 0) scale(1.03);
-            }
-            50% {
-                transform: translate3d(-4px, -5px, 0) scale(1.055);
-            }
-        }
-
-        @keyframes pnwRightSideMotion {
-            0%, 100% {
-                transform: translate3d(0px, 0px, 0) scale(1.03);
-            }
-            50% {
-                transform: translate3d(4px, 5px, 0) scale(1.055);
-            }
         }
 
         @keyframes pnwAuraGlow {
@@ -333,20 +288,15 @@
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
             <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
-                <!-- สไลด์ 0: LRG / Overlord -->
+                <!-- สไลด์ 0: LRG / Overlord (เต็มใบปกติ ไม่หั่นกลาง) -->
                 <div class="pnw-hero-slide is-active" data-slide-index="0">
-                    <div class="pnw-hero-half pnw-hero-half-left">
-                        <img class="pnw-hero-art" src="1000007477_2.jpg" alt="PNW Shop LRG Overlord Left" onerror="this.onerror=null;this.src='1797070817690.jpg';">
-                    </div>
-                    <div class="pnw-hero-half pnw-hero-half-right">
-                        <img class="pnw-hero-art" src="1000007477_2.jpg" alt="PNW Shop LRG Overlord Right" onerror="this.onerror=null;this.src='1797070817690.jpg';">
-                    </div>
+                    <img class="pnw-hero-base" src="1000007477_2.jpg" alt="PNW Shop LRG Overlord" onerror="this.onerror=null;this.src='1797070817690.jpg';">
                     <div class="pnw-hero-aura"></div>
                 </div>
 
-                <!-- สไลด์ 1: RoV (พื้นหลัง 1000007522_2.jpg + ตัวละคร PNG พื้นหลังใส 7 ตัวซ้อนทับขยับเนียน) -->
+                <!-- สไลด์ 1: RoV (เต็มใบปกติ + ตัวละคร PNG ไร้พื้นหลังทับตรงตัวละครบนแบนเนอร์) -->
                 <div class="pnw-hero-slide" data-slide-index="1">
-                    <img class="pnw-hero-base" src="1000007522_2.jpg" alt="PNW Shop RoV Base" onerror="this.onerror=null;this.src='pnw_shop_no_arrow.jpg';">
+                    <img class="pnw-hero-base" src="1000007522_2.jpg" alt="PNW Shop RoV" onerror="this.onerror=null;this.src='pnw_shop_no_arrow.jpg';">
 
                     <div class="pnw-char-layer rov-char-1">
                         <img src="SnapBG.ai_1797159628475.png" alt="RoV Hero 1" loading="eager">
@@ -373,14 +323,9 @@
                     <div class="pnw-hero-aura"></div>
                 </div>
 
-                <!-- สไลด์ 2: One Piece Bounty Rush -->
+                <!-- สไลด์ 2: One Piece Bounty Rush (เต็มใบปกติ ไม่หั่นกลาง) -->
                 <div class="pnw-hero-slide" data-slide-index="2">
-                    <div class="pnw-hero-half pnw-hero-half-left">
-                        <img class="pnw-hero-art" src="1000007533_2.jpg" alt="PNW Shop One Piece BR Left" onerror="this.onerror=null;this.src='pnw_shop_banner_shanks2.jpg';">
-                    </div>
-                    <div class="pnw-hero-half pnw-hero-half-right">
-                        <img class="pnw-hero-art" src="1000007533_2.jpg" alt="PNW Shop One Piece BR Right" onerror="this.onerror=null;this.src='pnw_shop_banner_shanks2.jpg';">
-                    </div>
+                    <img class="pnw-hero-base" src="1000007533_2.jpg" alt="PNW Shop One Piece BR" onerror="this.onerror=null;this.src='pnw_shop_banner_shanks2.jpg';">
                     <div class="pnw-hero-aura"></div>
                 </div>
 
