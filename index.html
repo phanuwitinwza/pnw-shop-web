@@ -1286,19 +1286,6 @@
             }
         }
 
-        function recordSaleStatInTransaction(transaction, title, incrementBy = 1) {
-            const key = makeStatDocId(title);
-            const statRef = db.collection("sales_stats").doc(key);
-            return transaction.get(statRef).then((statDoc) => {
-                const currentSold = statDoc.exists ? (Number(statDoc.data().soldCount) || 0) : 0;
-                transaction.set(statRef, {
-                    title: String(title || ''),
-                    soldCount: currentSold + incrementBy,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
-            });
-        }
-
         function processImageFile(file, maxWidth = 1280, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1524,7 +1511,7 @@
             }).join('');
         };
 
-        window.spinGachaPool = function(poolId) {
+        window.spinGachaPool = async function(poolId) {
             const user = auth.currentUser;
             if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสุ่มรางวัล!'); openAuthModal(); return; }
 
@@ -1539,49 +1526,28 @@
 
             if (!confirm(`ยืนยันการสุ่ม "${pool.title}" ราคา ${pool.price} บาท?`)) return;
 
-            const userRef = db.collection("users").doc(user.uid);
-            const poolRef = db.collection("gacha_pools").doc(poolId);
-            const orderRef = db.collection("orders").doc();
-            const buyerName = user.displayName || user.email.split('@')[0];
-
-            db.runTransaction(async (transaction) => {
-                const poolDoc = await transaction.get(poolRef);
-                if (!poolDoc.exists) throw "ไม่พบตู้สุ่มนี้!";
-                const poolData = poolDoc.data();
-                const rewards = Array.isArray(poolData.rewards) ? [...poolData.rewards] : [];
-                if (rewards.length === 0) throw "ของรางวัลในตู้นี้หมดแล้ว!";
-
-                const userDoc = await transaction.get(userRef);
-                const balance = userDoc.exists ? (userDoc.data().balance || 0) : 0;
-                const cost = Number(poolData.price) || 0;
-                if (balance < cost) throw "ยอดเงินคงเหลือไม่พอ!";
-
-                const pickedIndex = Math.floor(Math.random() * rewards.length);
-                const [wonReward] = rewards.splice(pickedIndex, 1);
-
-                await recordSaleStatInTransaction(transaction, poolData.title, 1);
-
-                transaction.update(userRef, { balance: balance - cost });
-                transaction.update(poolRef, { rewards });
-                transaction.set(orderRef, {
-                    userId: user.uid,
-                    buyerName,
-                    userEmail: user.email,
-                    title: `[สุ่ม] ${poolData.title}`,
-                    price: cost,
-                    type: 'gacha',
-                    secret: wonReward,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            try {
+                const token = await user.getIdToken();
+                const res = await fetch(`${API_BASE_URL}/api/gacha`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ poolId })
                 });
-                return { wonReward, title: poolData.title, cost };
-            }).then(({ wonReward, title, cost }) => {
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'ไม่สามารถสุ่มได้');
+                }
+
                 document.getElementById('receiptHeading').innerText = 'สุ่มรางวัลสำเร็จ!';
-                document.getElementById('receiptTitle').innerText = `${title} (${cost} ฿)`;
-                document.getElementById('receiptSecret').innerText = wonReward;
+                document.getElementById('receiptTitle').innerText = `${data.title} (${data.cost} ฿)`;
+                document.getElementById('receiptSecret').innerText = data.wonReward;
                 document.getElementById('receiptModal').classList.remove('hidden');
-            }).catch((err) => {
-                alert('ไม่สามารถสุ่มได้: ' + err);
-            });
+            } catch (err) {
+                alert('ไม่สามารถสุ่มได้: ' + err.message);
+            }
         };
 
         window.openGalleryModal = function(productId) {
@@ -1805,7 +1771,7 @@
             document.getElementById('checkoutModal').classList.add('hidden');
         };
 
-        window.confirmCheckoutPurchase = function() {
+        window.confirmCheckoutPurchase = async function() {
             const user = auth.currentUser;
             if (!user || !pendingCheckoutItem) return;
 
@@ -1826,72 +1792,40 @@
             btn.disabled = true;
             btn.innerText = 'กำลังดำเนินการ...';
 
-            const userRef = db.collection("users").doc(user.uid);
-            const productRef = db.collection("products").doc(productId);
-            const orderRef = db.collection("orders").doc();
-            const promoRef = promoCodeId ? db.collection("promo_codes").doc(promoCodeId) : null;
-            const buyerName = user.displayName || user.email.split('@')[0];
-
-            db.runTransaction(async (transaction) => {
-                const prodDoc = await transaction.get(productRef);
-                if (!prodDoc.exists) throw "ขออภัย สินค้านี้ถูกซื้อไปแล้ว!";
-
-                const userDoc = await transaction.get(userRef);
-                const balance = userDoc.exists ? (userDoc.data().balance || 0) : 0;
-
-                let actualDiscount = 0;
-                let promoDoc = null;
-                if (promoRef) {
-                    promoDoc = await transaction.get(promoRef);
-                    if (!promoDoc.exists) throw "โค้ดส่วนลดไม่ถูกต้อง!";
-                    const pData = promoDoc.data();
-                    const usedCount = Number(pData.usedCount) || 0;
-                    const maxUses = pData.maxUses ? Number(pData.maxUses) : null;
-                    if (maxUses !== null && usedCount >= maxUses) throw "โค้ดส่วนลดนี้ถูกใช้ครบสิทธิ์แล้ว!";
-                    actualDiscount = calculateDiscount(origPrice, pData);
-                }
-
-                const netPrice = Math.max(0, origPrice - actualDiscount);
-                if (balance < netPrice) throw "ยอดเงินคงเหลือไม่พอ!";
-
-                const prodData = prodDoc.data();
-                const secretData = prodData.secret;
-                await recordSaleStatInTransaction(transaction, prodData.title || title, 1);
-
-                transaction.update(userRef, { balance: balance - netPrice });
-                if (promoRef && promoDoc) {
-                    const nextUsed = (Number(promoDoc.data().usedCount) || 0) + 1;
-                    transaction.update(promoRef, { usedCount: nextUsed });
-                }
-                transaction.delete(productRef);
-                transaction.set(orderRef, {
-                    userId: user.uid,
-                    buyerName: buyerName,
-                    userEmail: user.email,
-                    title: title,
-                    price: netPrice,
-                    originalPrice: origPrice,
-                    discount: actualDiscount,
-                    promoCode: promoCodeId || null,
-                    type: 'buy',
-                    secret: secretData,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            try {
+                const token = await user.getIdToken();
+                const res = await fetch(`${API_BASE_URL}/api/buy`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        productId,
+                        promoCode: promoCodeId
+                    })
                 });
-                return { secretData, netPrice, actualDiscount };
-            }).then(({ secretData, netPrice, actualDiscount }) => {
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'ไม่สามารถซื้อได้');
+                }
+
+                const netPrice = Number(data.netPrice) || 0;
+                const actualDiscount = Number(data.actualDiscount) || 0;
+
                 closeCheckoutModal();
                 document.getElementById('receiptHeading').innerText = 'สั่งซื้อสำเร็จ!';
                 document.getElementById('receiptTitle').innerText = actualDiscount > 0
                     ? `${title} (จ่าย ${netPrice.toFixed(2)} ฿ • ลด ${actualDiscount.toFixed(2)} ฿)`
                     : `${title} (${netPrice.toFixed(2)} ฿)`;
-                document.getElementById('receiptSecret').innerText = secretData;
+                document.getElementById('receiptSecret').innerText = data.secretData;
                 document.getElementById('receiptModal').classList.remove('hidden');
-            }).catch((err) => {
-                alert('ไม่สามารถซื้อได้: ' + err);
-            }).finally(() => {
+            } catch (err) {
+                alert('ไม่สามารถซื้อได้: ' + err.message);
+            } finally {
                 btn.disabled = false;
                 btn.innerText = 'ยืนยันชำระเงิน';
-            });
+            }
         };
 
         window.loadUserOrders = function(userId) {
