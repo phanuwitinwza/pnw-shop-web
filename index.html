@@ -143,7 +143,7 @@
         }
 
         /* =========================================================
-           HERO BANNER: ฉากหลังนิ่ง + ตัวละคร PNG ใสขยับนุ่ม ๆ
+           HERO BANNER: พื้นหลัง 1000007522_2.jpg + ตัวละคร PNG ใสขยับเนียน
            ========================================================= */
         .pnw-hero-card {
             border-radius: 18px;
@@ -176,7 +176,7 @@
             visibility: visible;
         }
 
-        /* ชั้นที่ 1: แบนเนอร์หลักของแต่ละหมวด */
+        /* ชั้นที่ 1: รูปแบนเนอร์หลัก (อยู่นิ่งสนิทเป็นฉากฐาน) */
         .pnw-hero-base {
             position: absolute;
             inset: 0;
@@ -187,13 +187,14 @@
             z-index: 1;
         }
 
-        /* ชั้นที่ 2: ตัวละคร PNG พื้นหลังใส (ไม่ใช้ mask ตัดขอบเพื่อคงความคมชัดของตัวละคร) */
+        /* ชั้นที่ 2: ตัวละคร PNG พื้นหลังใส ขยับนุ่มละมุน */
         .pnw-char-layer {
             position: absolute;
             z-index: 2;
             pointer-events: none;
             will-change: transform;
             overflow: visible;
+            transform-origin: center center;
         }
 
         .pnw-char-layer img {
@@ -201,84 +202,132 @@
             height: 100%;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.48));
         }
 
-        /* ตำแหน่งตัวละคร PNG ใสของหมวด RoV ทั้ง 7 ตัว */
+        /* แสงออร่าบรรยากาศบาง ๆ ให้กลมกลืน */
+        .pnw-hero-aura {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 22% 35%, rgba(56, 189, 248, 0.12), transparent 45%),
+                radial-gradient(circle at 78% 35%, rgba(250, 204, 21, 0.10), transparent 45%);
+            animation: pnwAuraPulse 4.5s ease-in-out infinite alternate;
+        }
+
+        /* ตำแหน่งตัวละคร PNG ใสของหมวด RoV ทั้ง 7 ตัว บนฉาก 1000007522_2.jpg */
+        /* 1. มูราดขลุ่ย - ด้านซ้ายบน */
         .rov-char-1 {
-            top: -3%;
-            left: -1%;
+            top: 8%;
+            left: 2%;
             width: 28%;
             height: 54%;
-            animation: pnwFloatA 4.2s ease-in-out infinite;
+            animation: pnwFloatSmoothA 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: 0s;
         }
 
+        /* 2. ตัวมังกรฟ้า/ถือหอก - ด้านบนค่อนไปทางซ้าย */
         .rov-char-2 {
-            top: -4%;
-            left: 20%;
+            top: 1%;
+            left: 22%;
             width: 27%;
-            height: 52%;
-            animation: pnwFloatB 4.7s ease-in-out infinite;
+            height: 56%;
+            animation: pnwFloatSmoothB 5.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: -1.4s;
         }
 
+        /* 3. ตัวขี่ม้าดำ - ด้านล่างซ้าย */
         .rov-char-3 {
-            bottom: -3%;
-            left: -1%;
-            width: 29%;
-            height: 52%;
-            animation: pnwFloatC 3.9s ease-in-out infinite;
+            bottom: 0%;
+            left: 3%;
+            width: 30%;
+            height: 48%;
+            animation: pnwFloatSmoothC 4.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: -2.2s;
         }
 
+        /* 4. ตัวชุดขาว-ม่วงถือดาบ - ด้านล่างกลางซ้าย */
         .rov-char-4 {
-            bottom: -3%;
-            left: 24%;
+            bottom: 0%;
+            left: 26%;
             width: 22%;
-            height: 45%;
-            animation: pnwFloatD 4.4s ease-in-out infinite;
+            height: 44%;
+            animation: pnwFloatSmoothD 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: -0.9s;
         }
 
+        /* 5. ตัวเกราะแดง-ทอง - ด้านล่างกลางขวา */
         .rov-char-5 {
-            bottom: -3%;
-            right: 24%;
-            width: 22%;
-            height: 45%;
-            animation: pnwFloatB 4.0s ease-in-out infinite;
-        }
-
-        .rov-char-6 {
-            bottom: -3%;
-            right: -1%;
+            bottom: 0%;
+            left: 48%;
             width: 25%;
-            height: 49%;
-            animation: pnwFloatA 4.5s ease-in-out infinite;
+            height: 46%;
+            animation: pnwFloatSmoothB 5.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: -2.8s;
         }
 
+        /* 6. ตัวผมทองตาเรืองแสง - ด้านล่างขวา */
+        .rov-char-6 {
+            bottom: 0%;
+            right: 2%;
+            width: 25%;
+            height: 50%;
+            animation: pnwFloatSmoothA 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: -1.8s;
+        }
+
+        /* 7. บิลโลวตรุษจีนแดง / ตัวปีกขวาบน - ด้านขวาบน */
         .rov-char-7 {
-            top: -4%;
-            right: -1%;
-            width: 29%;
-            height: 54%;
-            animation: pnwFloatC 5.0s ease-in-out infinite;
+            top: 2%;
+            right: 4%;
+            width: 34%;
+            height: 62%;
+            animation: pnwFloatSmoothC 6.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            animation-delay: -3.1s;
         }
 
-        @keyframes pnwFloatA {
-            0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
-            50% { transform: translate3d(-3px, -5px, 0) scale(1.025); }
+        /* คีย์เฟรมขยับเนียน ๆ ระยะสั้น + หายใจเบา ๆ */
+        @keyframes pnwFloatSmoothA {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(-2.5px, -4px, 0) scale(1.018) rotate(-0.4deg);
+            }
         }
 
-        @keyframes pnwFloatB {
-            0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
-            50% { transform: translate3d(3px, -4px, 0) scale(1.022); }
+        @keyframes pnwFloatSmoothB {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(2.5px, -3.5px, 0) scale(1.016) rotate(0.4deg);
+            }
         }
 
-        @keyframes pnwFloatC {
-            0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
-            50% { transform: translate3d(3px, 4px, 0) scale(1.025); }
+        @keyframes pnwFloatSmoothC {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(2px, 3.5px, 0) scale(1.018) rotate(0.35deg);
+            }
         }
 
-        @keyframes pnwFloatD {
-            0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
-            50% { transform: translate3d(-2px, 4px, 0) scale(1.02); }
+        @keyframes pnwFloatSmoothD {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(-2px, 3px, 0) scale(1.015) rotate(-0.35deg);
+            }
+        }
+
+        @keyframes pnwAuraPulse {
+            0% { opacity: 0.45; }
+            100% { opacity: 0.95; }
         }
 
         /* แถบสถิติ 5 ช่อง */
@@ -504,31 +553,33 @@
                     <img class="pnw-hero-base" src="pnw_shop_banner_rangers.jpg" alt="แบนเนอร์ LINE เรนเจอร์ x Overlord">
                 </div>
 
-                <!-- สไลด์ 1: RoV (ฉากฐาน + ตัวละคร PNG พื้นหลังใส 7 ตัว) -->
+                <!-- สไลด์ 1: RoV (ฉากฐาน 1000007522_2.jpg + ตัวละคร PNG พื้นหลังใส 7 ตัวซ้อนทับ) -->
                 <div class="pnw-hero-slide is-active" data-slide="ROV">
-                    <img class="pnw-hero-base" src="pnw_shop_banner_rov.jpg" alt="แบนเนอร์ RoV">
+                    <img class="pnw-hero-base" src="1000007522_2.jpg" alt="แบนเนอร์หลัก RoV PNW Shop">
 
                     <div class="pnw-char-layer rov-char-1">
-                        <img src="SnapBG.ai_1797159628475.png" alt="RoV Character 1" loading="eager">
+                        <img src="SnapBG.ai_1797159628475.png" alt="มูราดขลุ่ย" loading="eager">
                     </div>
                     <div class="pnw-char-layer rov-char-2">
-                        <img src="SnapBG.ai_1797159655463.png" alt="RoV Character 2" loading="eager">
+                        <img src="SnapBG.ai_1797159655463.png" alt="ตัวละคร RoV 2" loading="eager">
                     </div>
                     <div class="pnw-char-layer rov-char-3">
-                        <img src="SnapBG.ai_1797159689735.png" alt="RoV Character 3" loading="eager">
+                        <img src="SnapBG.ai_1797159689735.png" alt="ตัวละคร RoV 3" loading="eager">
                     </div>
                     <div class="pnw-char-layer rov-char-4">
-                        <img src="SnapBG.ai_1797159738547.png" alt="RoV Character 4" loading="eager">
+                        <img src="SnapBG.ai_1797159738547.png" alt="ตัวละคร RoV 4" loading="eager">
                     </div>
                     <div class="pnw-char-layer rov-char-5">
-                        <img src="SnapBG.ai_1797159781035.png" alt="RoV Character 5" loading="eager">
+                        <img src="SnapBG.ai_1797159781035.png" alt="ตัวละคร RoV 5" loading="eager">
                     </div>
                     <div class="pnw-char-layer rov-char-6">
-                        <img src="SnapBG.ai_1797159807747.png" alt="RoV Character 6" loading="eager">
+                        <img src="SnapBG.ai_1797159807747.png" alt="ตัวละคร RoV 6" loading="eager">
                     </div>
                     <div class="pnw-char-layer rov-char-7">
-                        <img src="SnapBG.ai_1797159824117.png" alt="RoV Character 7" loading="eager">
+                        <img src="SnapBG.ai_1797159824117.png" alt="บิลโลวตรุษจีนแดง" loading="eager">
                     </div>
+
+                    <div class="pnw-hero-aura"></div>
                 </div>
 
                 <!-- สไลด์ 2: One Piece -->
@@ -604,9 +655,6 @@
     </div>
 
     <script>
-        // =========================================================
-        // ตัวแปรและข้อมูลเริ่มต้น (ต่อยอดเชื่อม Firebase / Firestore ได้ทันที)
-        // =========================================================
         let currentCategory = 'ROV';
         let productsData = [];
         let gachaBoxesData = [];
@@ -685,9 +733,7 @@
             }
         }
 
-        // =========================================================
-        // เสียงลมค่ำคืน (Web Audio API แบบนุ่มละมุน ไม่ต้องพึ่งไฟล์เสียงนอก)
-        // =========================================================
+        // เสียงลมค่ำคืน (Web Audio API)
         let audioCtx = null;
         let isPlayingBreeze = false;
         let breezeNodes = null;
