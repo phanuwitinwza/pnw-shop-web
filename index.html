@@ -613,6 +613,24 @@
                 </div>
 
                 <div class="bg-slate-950/70 rounded-2xl border border-sky-200/20 overflow-hidden">
+                    <button type="button" onclick="toggleAdminBox('users')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
+                        <span class="font-bold text-xs text-purple-200 flex items-center gap-2">
+                            <i class="fa-solid fa-users"></i> รายชื่อยูสลูกค้า (<span id="adminUsersCountBadge">0</span>)
+                        </span>
+                        <i id="admin-arrow-users" class="fa-solid fa-chevron-down text-xs text-purple-200 transition-transform"></i>
+                    </button>
+                    <div id="admin-box-users" class="hidden p-3.5 border-t border-sky-200/15 space-y-2.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-[11px] text-sky-200/75">ตรวจสอบชื่อยูสและยอดเงินคงเหลือ</span>
+                            <input type="text" id="adminUserSearch" oninput="filterAdminUsers()" class="bg-slate-900/90 border border-sky-200/25 rounded-lg px-2.5 py-1 text-[11px] text-sky-50 w-full sm:w-48" placeholder="ค้นหายูส / อีเมล...">
+                        </div>
+                        <div id="adminUsersList" class="space-y-2 max-h-60 overflow-y-auto">
+                            <p class="text-[11px] text-sky-200/65 text-center py-3">กำลังโหลดรายชื่อลูกค้า...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/70 rounded-2xl border border-sky-200/20 overflow-hidden">
                     <button type="button" onclick="toggleAdminBox('products')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
                         <span class="font-bold text-xs text-sky-50 flex items-center gap-2">
                             <i class="fa-solid fa-boxes-stacked text-sky-300"></i> รายการสินค้าที่กำลังวางขาย
@@ -1164,6 +1182,7 @@
     <!-- Script ระบบ Firebase & API -->
     <script>
         const API_BASE_URL = "https://pnw-shop-api.vercel.app";
+        const TEST_ACCOUNT_USERNAME = "pnw_inwza100";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBKM5mtvwCpQskz84ul-W-K2xXL6fJ-sJI",
@@ -1186,7 +1205,9 @@
         let allGachaPools = [];
         let allPromoCodes = [];
         let allAdminOrders = [];
+        let allAdminUsers = [];
         let salesStatsMap = {};
+        let legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
         let currentFilter = 'all';
         let isRegisterMode = false;
         let authType = 'user';
@@ -1200,6 +1221,55 @@
         function isCurrentUserAdmin() {
             const u = auth.currentUser;
             return !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        }
+
+        function isTestAccountUser(user = auth.currentUser) {
+            if (!user) return false;
+            const uname = String(user.displayName || '').trim().toLowerCase();
+            const email = String(user.email || '').trim().toLowerCase();
+            return (
+                uname === TEST_ACCOUNT_USERNAME.toLowerCase() ||
+                email === `${TEST_ACCOUNT_USERNAME.toLowerCase()}@pnwshop.internal` ||
+                email.startsWith(`${TEST_ACCOUNT_USERNAME.toLowerCase()}@`)
+            );
+        }
+
+        function isTestOrderRecord(orderData) {
+            if (!orderData) return false;
+            const buyer = String(orderData.buyerName || '').trim().toLowerCase();
+            const email = String(orderData.userEmail || '').trim().toLowerCase();
+            return (
+                buyer === TEST_ACCOUNT_USERNAME.toLowerCase() ||
+                email.startsWith(`${TEST_ACCOUNT_USERNAME.toLowerCase()}@`)
+            );
+        }
+
+        // ดึงยอดการซื้อ/สุ่มเก่าจากคอลเลกชัน orders มาคำนวณผสานอัตโนมัติ (ไม่นับบัญชีเทส)
+        function initLegacyOrdersCounter() {
+            db.collection("orders").onSnapshot((snapshot) => {
+                let buyTotal = 0;
+                let gachaTotal = 0;
+                const byTitle = {};
+
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (isTestOrderRecord(data)) return;
+
+                    const key = makeStatDocId(data.title);
+                    byTitle[key] = (byTitle[key] || 0) + 1;
+
+                    if (data.type === 'gacha') {
+                        gachaTotal += 1;
+                    } else {
+                        buyTotal += 1;
+                    }
+                });
+
+                legacyOrdersCountMap = { buyTotal, gachaTotal, byTitle };
+                filterCategory(currentFilter);
+            }, () => {
+                // หากกฎ Firestore ไม่อนุญาตให้อ่าน orders ทั้งหมด ให้ใช้เฉพาะ sales_stats ตามปกติ
+            });
         }
 
         // ย้ายรหัสลับเก่าที่ยังค้างอยู่ใน products / gacha_pools เข้าห้องลับอัตโนมัติ (ทำงานเฉพาะแอดมิน)
@@ -1299,8 +1369,57 @@
                 if (countEl) {
                     countEl.innerText = `${snapshot.size.toLocaleString('th-TH')} คน`;
                 }
+
+                allAdminUsers = [];
+                snapshot.forEach((doc) => {
+                    allAdminUsers.push({ id: doc.id, ...doc.data() });
+                });
+                const badge = document.getElementById('adminUsersCountBadge');
+                if (badge) badge.innerText = allAdminUsers.length;
+                filterAdminUsers();
             }, () => {});
         }
+
+        window.filterAdminUsers = function() {
+            const searchEl = document.getElementById('adminUserSearch');
+            const keyword = searchEl ? searchEl.value.toLowerCase().trim() : '';
+            const filtered = !keyword
+                ? allAdminUsers
+                : allAdminUsers.filter(u =>
+                    (u.username && String(u.username).toLowerCase().includes(keyword)) ||
+                    (u.email && String(u.email).toLowerCase().includes(keyword)) ||
+                    (u.id && String(u.id).toLowerCase().includes(keyword))
+                );
+            renderAdminUsers(filtered);
+        };
+
+        window.renderAdminUsers = function(list) {
+            const container = document.getElementById('adminUsersList');
+            if (!container) return;
+            if (!list || list.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-3">ไม่พบรายชื่อลูกค้า</p>`;
+                return;
+            }
+            container.innerHTML = list.map(u => {
+                const uname = u.username || (u.email ? u.email.split('@')[0] : 'ไม่ระบุยูส');
+                const bal = Number(u.balance || 0).toFixed(2);
+                const isTest = uname.toLowerCase() === TEST_ACCOUNT_USERNAME.toLowerCase();
+                return `
+                    <div class="bg-slate-900/90 p-2.5 rounded-xl border border-sky-200/20 text-xs flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-purple-200 truncate">
+                                <i class="fa-solid fa-user mr-1"></i>${uname}
+                                ${isTest ? '<span class="ml-1.5 bg-amber-300/20 text-amber-200 border border-amber-300/40 px-1.5 py-0.5 rounded text-[10px]">ยูสเทส</span>' : ''}
+                            </p>
+                            <p class="text-[10px] text-sky-100/65 truncate">${u.email || '-'}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="font-bold text-emerald-300">${bal} ฿</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
 
         window.toggleAdminBox = function(boxKey) {
             const box = document.getElementById(`admin-box-${boxKey}`);
@@ -1329,7 +1448,9 @@
 
         function getSoldCount(title) {
             const key = makeStatDocId(title);
-            return Number(salesStatsMap[key]?.soldCount || 0);
+            const fromStats = Number(salesStatsMap[key]?.soldCount || 0);
+            const fromOrders = Number(legacyOrdersCountMap.byTitle[key] || 0);
+            return Math.max(fromStats, fromOrders);
         }
 
         function updateSummaryCounters() {
@@ -1358,11 +1479,14 @@
                 }
             });
 
+            const mergedBuyCount = Math.max(statsBuyCount, Number(legacyOrdersCountMap.buyTotal || 0));
+            const mergedGachaCount = Math.max(statsGachaCount, Number(legacyOrdersCountMap.gachaTotal || 0));
+
             if (totalSoldEl) {
-                totalSoldEl.innerText = `${statsBuyCount} ชิ้น`;
+                totalSoldEl.innerText = `${mergedBuyCount} ชิ้น`;
             }
             if (totalGachaEl) {
-                totalGachaEl.innerText = `${statsGachaCount} ครั้ง`;
+                totalGachaEl.innerText = `${mergedGachaCount} ครั้ง`;
             }
         }
 
@@ -1448,6 +1572,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             trackSiteVisitOncePerSession();
             loadRegisteredUsersCount();
+            initLegacyOrdersCounter();
 
             db.collection("sales_stats").onSnapshot((snapshot) => {
                 salesStatsMap = {};
@@ -1516,10 +1641,11 @@
 
                 if (user) {
                     const displayName = user.displayName || user.email.split('@')[0];
+                    const isTestAcc = isTestAccountUser(user);
 
                     if (settingsInfo) {
                         settingsInfo.innerHTML = `
-                            <p class="font-bold text-sky-50 text-sm">${displayName}</p>
+                            <p class="font-bold text-sky-50 text-sm">${displayName} ${isTestAcc ? '<span class="ml-1 text-[10px] bg-amber-300/20 text-amber-200 px-1.5 py-0.5 rounded border border-amber-300/40">โหมดเทส (ไม่บันทึกประวัติ)</span>' : ''}</p>
                             <p class="text-[11px] text-sky-200/70 truncate">${user.email}</p>
                         `;
                     }
@@ -1534,7 +1660,7 @@
                     const userRef = db.collection("users").doc(user.uid);
                     unsubscribeUserDoc = userRef.onSnapshot((doc) => {
                         if (doc.exists) {
-                            currentUserBalance = doc.data().balance || 0;
+                            currentUserBalance = Number(doc.data().balance) || 0;
                         } else {
                             userRef.set({
                                 email: user.email,
@@ -1555,7 +1681,15 @@
                     } else {
                         adminNavBtn.classList.add('hidden');
                     }
-                    loadUserOrders(user.uid);
+
+                    if (isTestAcc) {
+                        document.getElementById('myOrdersList').innerHTML = `<p class="text-amber-200/80 text-xs text-center py-6">บัญชีเทส (${TEST_ACCOUNT_USERNAME}) ไม่บันทึกประวัติการซื้อ</p>`;
+                        document.getElementById('myGachaList').innerHTML = `<p class="text-amber-200/80 text-xs text-center py-6">บัญชีเทส (${TEST_ACCOUNT_USERNAME}) ไม่บันทึกประวัติการสุ่ม</p>`;
+                        document.getElementById('buyCountBadge').innerText = '0';
+                        document.getElementById('gachaCountBadge').innerText = '0';
+                    } else {
+                        loadUserOrders(user.uid);
+                    }
                 } else {
                     currentUserBalance = 0;
                     document.getElementById('navBalance').innerText = '0.00 ฿';
@@ -1616,6 +1750,33 @@
             }).join('');
         };
 
+        // โหมดจำลองทดสอบสำหรับบัญชีเทส pnw_inwza100: หักเงินและแสดงผลได้ แต่ไม่เขียน orders / sales_stats / used_vouchers
+        async function executeTestAccountGacha(user, pool) {
+            const cost = Number(pool.price) || 0;
+            const userRef = db.collection("users").doc(user.uid);
+            let rewardText = `TEST-REWARD-${pool.title} (${Date.now().toString().slice(-4)})`;
+
+            try {
+                const secretDoc = await db.collection("gacha_secrets").doc(pool.id).get();
+                if (secretDoc.exists && Array.isArray(secretDoc.data().rewards) && secretDoc.data().rewards.length > 0) {
+                    const poolRewards = secretDoc.data().rewards;
+                    rewardText = `[เทส] ${poolRewards[Math.floor(Math.random() * poolRewards.length)]}`;
+                }
+            } catch (_) {}
+
+            await db.runTransaction(async (t) => {
+                const uSnap = await t.get(userRef);
+                const bal = uSnap.exists ? (Number(uSnap.data().balance) || 0) : 0;
+                if (bal < cost) throw new Error('ยอดเงินคงเหลือไม่พอ');
+                t.set(userRef, { balance: bal - cost }, { merge: true });
+            });
+
+            document.getElementById('receiptHeading').innerText = 'สุ่มรางวัลสำเร็จ! (โหมดเทส)';
+            document.getElementById('receiptTitle').innerText = `${pool.title} (${cost} ฿ • ไม่บันทึกประวัติ/สถิติ)`;
+            document.getElementById('receiptSecret').innerText = rewardText;
+            document.getElementById('receiptModal').classList.remove('hidden');
+        }
+
         window.spinGachaPool = async function(poolId) {
             const user = auth.currentUser;
             if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสุ่มรางวัล!'); openAuthModal(); return; }
@@ -1630,6 +1791,15 @@
             }
 
             if (!confirm(`ยืนยันการสุ่ม "${pool.title}" ราคา ${pool.price} บาท?`)) return;
+
+            if (isTestAccountUser(user)) {
+                try {
+                    await executeTestAccountGacha(user, pool);
+                } catch (err) {
+                    alert('ไม่สามารถสุ่มได้: ' + err.message);
+                }
+                return;
+            }
 
             try {
                 const token = await user.getIdToken();
@@ -1839,7 +2009,7 @@
                 const usedCount = Number(data.usedCount) || 0;
                 const maxUses = data.maxUses ? Number(data.maxUses) : null;
 
-                if (maxUses !== null && usedCount >= maxUses) {
+                if (!isTestAccountUser() && maxUses !== null && usedCount >= maxUses) {
                     appliedPromo = null;
                     feedback.innerText = 'โค้ดส่วนลดนี้ถูกใช้ครบจำนวนสิทธิ์แล้ว';
                     feedback.className = 'text-[11px] mt-1 text-rose-300';
@@ -1849,7 +2019,9 @@
 
                 appliedPromo = { id: doc.id, ...data };
                 const disc = calculateDiscount(pendingCheckoutItem.price, appliedPromo);
-                feedback.innerText = `ใช้โค้ด ${doc.id} สำเร็จ ลด ${disc.toFixed(2)} บาท`;
+                feedback.innerText = isTestAccountUser()
+                    ? `ใช้โค้ด ${doc.id} (โหมดเทส) ลด ${disc.toFixed(2)} บาท`
+                    : `ใช้โค้ด ${doc.id} สำเร็จ ลด ${disc.toFixed(2)} บาท`;
                 feedback.className = 'text-[11px] mt-1 text-emerald-300 font-semibold';
                 updateCheckoutSummary();
             } catch (err) {
@@ -1898,6 +2070,34 @@
             btn.innerText = 'กำลังดำเนินการ...';
 
             try {
+                // บัญชีเทส pnw_inwza100: หักเงินและแสดงรหัสลับได้ตามปกติ แต่ไม่เขียน orders / used_vouchers / sales_stats
+                if (isTestAccountUser(user)) {
+                    let testSecret = `TEST-ACCOUNT-${productId} (${Date.now().toString().slice(-4)})`;
+                    try {
+                        const secDoc = await db.collection("product_secrets").doc(productId).get();
+                        if (secDoc.exists && secDoc.data().secret) {
+                            testSecret = `[เทส] ${secDoc.data().secret}`;
+                        }
+                    } catch (_) {}
+
+                    const userRef = db.collection("users").doc(user.uid);
+                    await db.runTransaction(async (t) => {
+                        const uSnap = await t.get(userRef);
+                        const bal = uSnap.exists ? (Number(uSnap.data().balance) || 0) : 0;
+                        if (bal < finalPrice) throw new Error('ยอดเงินคงเหลือไม่พอ');
+                        t.set(userRef, { balance: bal - finalPrice }, { merge: true });
+                    });
+
+                    closeCheckoutModal();
+                    document.getElementById('receiptHeading').innerText = 'สั่งซื้อสำเร็จ! (โหมดเทส)';
+                    document.getElementById('receiptTitle').innerText = discount > 0
+                        ? `${title} (จ่าย ${finalPrice.toFixed(2)} ฿ • ลด ${discount.toFixed(2)} ฿ • ไม่บันทึกประวัติ)`
+                        : `${title} (${finalPrice.toFixed(2)} ฿ • ไม่บันทึกประวัติ)`;
+                    document.getElementById('receiptSecret').innerText = testSecret;
+                    document.getElementById('receiptModal').classList.remove('hidden');
+                    return;
+                }
+
                 const token = await user.getIdToken();
                 const res = await fetch(`${API_BASE_URL}/api/buy`, {
                     method: 'POST',
@@ -1934,6 +2134,14 @@
         };
 
         window.loadUserOrders = function(userId) {
+            if (isTestAccountUser()) {
+                document.getElementById('myOrdersList').innerHTML = `<p class="text-amber-200/80 text-xs text-center py-6">บัญชีเทสไม่บันทึกประวัติการซื้อ</p>`;
+                document.getElementById('myGachaList').innerHTML = `<p class="text-amber-200/80 text-xs text-center py-6">บัญชีเทสไม่บันทึกประวัติการสุ่ม</p>`;
+                document.getElementById('buyCountBadge').innerText = '0';
+                document.getElementById('gachaCountBadge').innerText = '0';
+                return;
+            }
+
             db.collection("orders").where("userId", "==", userId).onSnapshot((snapshot) => {
                 const buyContainer = document.getElementById('myOrdersList');
                 const gachaContainer = document.getElementById('myGachaList');
@@ -2031,6 +2239,7 @@
             }).join('');
         };
 
+        // เติมเงินทำงานได้ปกติสำหรับทุกยูส รวมถึง pnw_inwza100
         window.submitTrueGift = async function() {
             const user = auth.currentUser;
             if (!user) { alert('กรุณาเข้าสู่ระบบก่อนเติมเงิน!'); openAuthModal(); return; }
