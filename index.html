@@ -66,7 +66,6 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        /* แบนเนอร์นิ่งเต็มใบปกติ ไม่แยกซ้าย-ขวา ไม่หั่นกลาง และไม่มีตัวละครลอยทับ */
         .pnw-hero-stage {
             position: relative;
             width: 100%;
@@ -156,7 +155,7 @@
         </div>
     </header>
 
-    <!-- Hero Banner (นิ่งเต็มใบปกติ ไม่หั่นกลาง ไม่มีตัวละครลอย) -->
+    <!-- Hero Banner -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
             <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
@@ -620,7 +619,16 @@
                         </span>
                         <i id="admin-arrow-products" class="fa-solid fa-chevron-down text-xs text-sky-200 transition-transform"></i>
                     </button>
-                    <div id="admin-box-products" class="hidden p-3.5 border-t border-sky-200/15">
+                    <div id="admin-box-products" class="hidden p-3.5 border-t border-sky-200/15 space-y-2.5">
+                        <div class="flex items-center justify-between bg-slate-900/90 border border-sky-200/20 rounded-xl p-2.5">
+                            <div>
+                                <p class="text-[11px] font-bold text-sky-100"><i class="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> ห้องเก็บรหัสลับ (Vault)</p>
+                                <p id="vaultMigrationStatus" class="text-[10px] text-sky-200/70">ซิงก์ความปลอดภัยอัตโนมัติแล้ว</p>
+                            </div>
+                            <button type="button" onclick="migrateLegacySecretsToVault(true)" class="bg-sky-200/15 hover:bg-sky-200/25 border border-sky-200/30 text-sky-100 font-bold px-2.5 py-1.5 rounded-lg text-[10px] transition shrink-0">
+                                ย้ายรหัสเก่าเข้าห้องลับ
+                            </button>
+                        </div>
                         <div id="adminProductTableList" class="space-y-2 max-h-56 overflow-y-auto"></div>
                     </div>
                 </div>
@@ -1184,9 +1192,81 @@
         let authType = 'user';
         let currentUserBalance = 0;
         let unsubscribeUserDoc = null;
+        let isMigratingSecrets = false;
 
         let pendingCheckoutItem = null;
         let appliedPromo = null;
+
+        function isCurrentUserAdmin() {
+            const u = auth.currentUser;
+            return !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        }
+
+        // ย้ายรหัสลับเก่าที่ยังค้างอยู่ใน products / gacha_pools เข้าห้องลับอัตโนมัติ (ทำงานเฉพาะแอดมิน)
+        window.migrateLegacySecretsToVault = async function(showAlert = false) {
+            if (!isCurrentUserAdmin() || isMigratingSecrets) return;
+            isMigratingSecrets = true;
+            const statusEl = document.getElementById('vaultMigrationStatus');
+
+            try {
+                let movedProducts = 0;
+                let movedPools = 0;
+
+                const prodSnap = await db.collection("products").get();
+                for (const doc of prodSnap.docs) {
+                    const data = doc.data();
+                    if (Object.prototype.hasOwnProperty.call(data, 'secret')) {
+                        const legacySecret = String(data.secret || '').trim();
+                        if (legacySecret) {
+                            await db.collection("product_secrets").doc(doc.id).set({
+                                secret: legacySecret,
+                                migratedAt: firebase.firestore.FieldValue.serverTimestamp()
+                            }, { merge: true });
+                        }
+                        await db.collection("products").doc(doc.id).update({
+                            secret: firebase.firestore.FieldValue.delete()
+                        });
+                        movedProducts++;
+                    }
+                }
+
+                const poolSnap = await db.collection("gacha_pools").get();
+                for (const doc of poolSnap.docs) {
+                    const data = doc.data();
+                    if (Object.prototype.hasOwnProperty.call(data, 'rewards')) {
+                        const legacyRewards = Array.isArray(data.rewards) ? data.rewards : [];
+                        await db.collection("gacha_secrets").doc(doc.id).set({
+                            rewards: legacyRewards,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                        await db.collection("gacha_pools").doc(doc.id).update({
+                            remainingCount: legacyRewards.length,
+                            rewards: firebase.firestore.FieldValue.delete()
+                        });
+                        movedPools++;
+                    }
+                }
+
+                if (statusEl) {
+                    statusEl.innerText = (movedProducts > 0 || movedPools > 0)
+                        ? `ย้ายเข้าห้องลับแล้ว (สินค้า ${movedProducts}, ตู้สุ่ม ${movedPools})`
+                        : 'รายการทั้งหมดอยู่ในห้องลับเรียบร้อยแล้ว';
+                }
+
+                if (showAlert) {
+                    if (movedProducts > 0 || movedPools > 0) {
+                        alert(`ย้ายรหัสลับเข้าห้องลับสำเร็จ! (สินค้า ${movedProducts} รายการ, ตู้สุ่ม ${movedPools} ตู้)`);
+                    } else {
+                        alert('ข้อมูลทั้งหมดอยู่ในห้องลับปลอดภัยเรียบร้อยแล้วครับ');
+                    }
+                }
+            } catch (err) {
+                console.error('Migration error:', err);
+                if (showAlert) alert('ย้ายรหัสลับไม่สำเร็จ: ' + err.message);
+            } finally {
+                isMigratingSecrets = false;
+            }
+        };
 
         function trackSiteVisitOncePerSession() {
             const visitRef = db.collection("site_stats").doc("visitors");
@@ -1379,23 +1459,41 @@
 
             db.collection("products").onSnapshot((snapshot) => {
                 allProducts = [];
+                let hasLegacyProductSecret = false;
                 snapshot.forEach((doc) => {
-                    allProducts.push({ id: doc.id, ...doc.data() });
+                    const data = doc.data();
+                    if (Object.prototype.hasOwnProperty.call(data, 'secret')) {
+                        hasLegacyProductSecret = true;
+                    }
+                    allProducts.push({ id: doc.id, ...data });
                 });
                 allProducts.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
                 filterCategory(currentFilter);
                 renderAdminTable(allProducts);
+
+                if (hasLegacyProductSecret && isCurrentUserAdmin()) {
+                    migrateLegacySecretsToVault(false);
+                }
             });
 
             db.collection("gacha_pools").onSnapshot((snapshot) => {
                 allGachaPools = [];
+                let hasLegacyPoolRewards = false;
                 snapshot.forEach((doc) => {
-                    allGachaPools.push({ id: doc.id, ...doc.data() });
+                    const data = doc.data();
+                    if (Object.prototype.hasOwnProperty.call(data, 'rewards')) {
+                        hasLegacyPoolRewards = true;
+                    }
+                    allGachaPools.push({ id: doc.id, ...data });
                 });
                 allGachaPools.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
                 renderGachaPools(currentFilter === 'all' ? allGachaPools : allGachaPools.filter(g => g.game === currentFilter));
                 renderAdminGachaList(allGachaPools);
                 updateSummaryCounters();
+
+                if (hasLegacyPoolRewards && isCurrentUserAdmin()) {
+                    migrateLegacySecretsToVault(false);
+                }
             });
 
             db.collection("promo_codes").onSnapshot((snapshot) => {
@@ -1453,6 +1551,7 @@
                         adminNavBtn.classList.remove('hidden');
                         loadPendingTopups();
                         loadAllOrdersForAdmin();
+                        migrateLegacySecretsToVault(false);
                     } else {
                         adminNavBtn.classList.add('hidden');
                     }
@@ -1479,6 +1578,12 @@
             });
         });
 
+        function getGachaRemainingCount(g) {
+            if (typeof g.remainingCount === 'number') return g.remainingCount;
+            if (Array.isArray(g.rewards)) return g.rewards.length;
+            return 0;
+        }
+
         window.renderGachaPools = function(list) {
             const container = document.getElementById('gachaList');
             document.getElementById('gachaPoolCount').innerText = list.length + ' ตู้';
@@ -1487,7 +1592,7 @@
                 return;
             }
             container.innerHTML = list.map(g => {
-                const remaining = Array.isArray(g.rewards) ? g.rewards.length : 0;
+                const remaining = getGachaRemainingCount(g);
                 const soldCount = getSoldCount(g.title);
                 return `
                 <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
@@ -2146,20 +2251,25 @@
                     imageUrl = await processImageFile(fileInput.files[0], 1280, 0.85);
                 }
 
-                await db.collection("gacha_pools").add({
+                const poolDocRef = await db.collection("gacha_pools").add({
                     title,
                     game,
                     price,
                     image: imageUrl,
-                    rewards,
+                    remainingCount: rewards.length,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                await db.collection("gacha_secrets").doc(poolDocRef.id).set({
+                    rewards,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
                 document.getElementById('gachaTitleInput').value = '';
                 document.getElementById('gachaPriceInput').value = '';
                 document.getElementById('gachaRewardsInput').value = '';
                 document.getElementById('gachaImageFile').value = '';
-                alert(`เพิ่มตู้สุ่ม "${title}" สำเร็จ (${rewards.length} รางวัล)`);
+                alert(`เพิ่มตู้สุ่ม "${title}" สำเร็จ (${rewards.length} รางวัล - เก็บในห้องลับแล้ว)`);
             } catch (err) {
                 alert('เพิ่มตู้สุ่มไม่สำเร็จ: ' + err.message);
             } finally {
@@ -2175,7 +2285,7 @@
                 return;
             }
             container.innerHTML = list.map(g => {
-                const rem = Array.isArray(g.rewards) ? g.rewards.length : 0;
+                const rem = getGachaRemainingCount(g);
                 return `
                     <div class="flex items-center justify-between bg-slate-900/85 px-2.5 py-1.5 rounded-xl border border-sky-200/20 text-xs">
                         <span class="text-sky-50 font-medium truncate max-w-[230px]">${g.title} (${g.price}฿ • เหลือ ${rem})</span>
@@ -2188,6 +2298,7 @@
         window.deleteGachaPool = function(poolId) {
             if (confirm('ยืนยันการลบตู้สุ่มนี้?')) {
                 db.collection("gacha_pools").doc(poolId).delete();
+                db.collection("gacha_secrets").doc(poolId).delete().catch(() => {});
             }
         };
 
@@ -2283,12 +2394,16 @@
                     }
                 }
 
-                await db.collection("products").add({
+                const prodDocRef = await db.collection("products").add({
                     title,
                     game,
                     price,
                     image: mainImage,
                     extraImages,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                await db.collection("product_secrets").doc(prodDocRef.id).set({
                     secret,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
@@ -2298,7 +2413,7 @@
                 document.getElementById('adminImageFile').value = '';
                 document.getElementById('adminExtraImagesFile').value = '';
                 document.getElementById('adminSecret').value = '';
-                alert('เพิ่มสินค้าสำเร็จ!');
+                alert('เพิ่มสินค้าสำเร็จ (รหัสลับถูกเก็บในห้องลับเรียบร้อยแล้ว)!');
             } catch (error) {
                 alert('Error: ' + error.message);
             } finally {
@@ -2309,7 +2424,9 @@
 
         window.deleteProduct = function(id) {
             if (confirm('ยืนยันการลบสินค้านี้?')) {
-                db.collection("products").doc(id).delete().then(() => alert('ลบสินค้าสำเร็จ!'));
+                db.collection("products").doc(id).delete();
+                db.collection("product_secrets").doc(id).delete().catch(() => {});
+                alert('ลบสินค้าสำเร็จ!');
             }
         };
 
