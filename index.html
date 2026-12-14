@@ -1453,6 +1453,16 @@
             return Math.max(fromStats, fromOrders);
         }
 
+        // สำหรับการ์ดสินค้าแต่ละชิ้น: ไอดีที่ยังอยู่บนหน้าร้านและไม่เคยถูกขายจริงให้ขึ้น 0 เพื่อไม่ให้ยอดรวมของชื่อเดียวกันปนกับการ์ดชิ้นอื่น
+        function getProductCardSoldCount(product) {
+            if (!product) return 0;
+            const explicitSold = Number(product.soldCount ?? product.sold ?? 0);
+            if (Number.isFinite(explicitSold) && explicitSold > 0) {
+                return explicitSold;
+            }
+            return 0;
+        }
+
         function updateSummaryCounters() {
             const filteredProducts = currentFilter === 'all'
                 ? allProducts
@@ -1919,7 +1929,7 @@
             container.innerHTML = list.map(p => {
                 const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
                 const totalPhotos = 1 + extraCount;
-                const soldCount = getSoldCount(p.title);
+                const soldCount = getProductCardSoldCount(p);
                 const itemQty = Math.max(1, Number(p.stock ?? p.quantity ?? 1) || 1);
                 const moreBtnHtml = extraCount > 0
                     ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูป (${totalPhotos})</button>`
