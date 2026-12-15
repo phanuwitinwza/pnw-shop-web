@@ -262,11 +262,10 @@
 
         <div class="mt-10 sm:mt-12 w-full glass-panel border border-sky-200/25 rounded-3xl p-3.5 sm:p-5 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 border-b border-sky-200/15 pb-3">
-                <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> ประวัติของฉัน &amp; ไอดีที่ขายไปแล้ว</h3>
-                <div class="grid grid-cols-3 sm:flex gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 w-full sm:w-auto">
+                <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> ประวัติของฉัน</h3>
+                <div class="grid grid-cols-2 sm:flex gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 w-full sm:w-auto">
                     <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center">ประวัติการซื้อ (<span id="buyCountBadge">0</span>)</button>
                     <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center">ประวัติการสุ่ม (<span id="gachaCountBadge">0</span>)</button>
-                    <button onclick="switchHistoryTab('sold')" id="tabHistSold" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center">ไอดีที่ขายแล้ว (<span id="soldArchiveCountBadge">0</span>)</button>
                 </div>
             </div>
             
@@ -275,9 +274,6 @@
             </div>
             <div id="myGachaList" class="hidden">
                 <p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>
-            </div>
-            <div id="mySoldArchivesList" class="hidden">
-                <p class="text-sky-200/65 text-xs text-center py-6">กำลังโหลดรายการไอดีที่ขายไปแล้ว...</p>
             </div>
         </div>
     </main>
@@ -643,20 +639,6 @@
                         </div>
                         <div id="adminAllOrdersList" class="space-y-2 max-h-72 overflow-y-auto">
                             <p class="text-[11px] text-sky-200/65 text-center py-3">กำลังโหลดประวัติการสั่งซื้อ...</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-slate-950/70 rounded-2xl border border-emerald-300/25 overflow-hidden">
-                    <button type="button" onclick="toggleAdminBox('sold-archives')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
-                        <span class="font-bold text-xs text-emerald-200 flex items-center gap-2">
-                            <i class="fa-solid fa-box-archive"></i> คลังไอดีที่ขายไปแล้ว (<span id="adminSoldArchiveBadge">0</span>)
-                        </span>
-                        <i id="admin-arrow-sold-archives" class="fa-solid fa-chevron-down text-xs text-emerald-200 transition-transform"></i>
-                    </button>
-                    <div id="admin-box-sold-archives" class="hidden p-3.5 border-t border-emerald-300/15">
-                        <div id="adminSoldArchivesList" class="space-y-2 max-h-64 overflow-y-auto">
-                            <p class="text-[11px] text-sky-200/65 text-center py-3">กำลังโหลดไอดีที่ขายไปแล้ว...</p>
                         </div>
                     </div>
                 </div>
@@ -1251,7 +1233,6 @@
 
         const ADMIN_EMAIL = "phanuwithitachard1@gmail.com";
         let allProducts = [];
-        let archivedProducts = [];
         let allGachaPools = [];
         let allPromoCodes = [];
         let allAdminOrders = [];
@@ -1324,63 +1305,10 @@
                 order.extraImages.forEach(pushUnique);
             }
 
-            if (imgs.length === 0 && Array.isArray(archivedProducts) && archivedProducts.length > 0) {
-                const candidateIds = [order.productId, order.orderId, order.id].filter(Boolean);
-                const arch = candidateIds.length > 0
-                    ? archivedProducts.find(a =>
-                        candidateIds.includes(a.id) ||
-                        (a.productId && candidateIds.includes(a.productId)) ||
-                        (a.orderId && candidateIds.includes(a.orderId))
-                    )
-                    : null;
-
-                if (arch) {
-                    pushUnique(arch.image);
-                    pushUnique(arch.productImage);
-                    if (Array.isArray(arch.extraImages)) arch.extraImages.forEach(pushUnique);
-                    if (Array.isArray(arch.productExtraImages)) arch.productExtraImages.forEach(pushUnique);
-                }
-            }
-
             return imgs;
         }
 
-        async function resolveArchivedRecord(order) {
-            if (!order) return null;
-            const candidateIds = [order.productId, order.orderId, order.id].filter(Boolean);
-            if (candidateIds.length === 0) return null;
-
-            let arch = archivedProducts.find(a =>
-                candidateIds.includes(a.id) ||
-                (a.productId && candidateIds.includes(a.productId)) ||
-                (a.orderId && candidateIds.includes(a.orderId))
-            );
-            if (arch) return arch;
-
-            for (const docId of candidateIds) {
-                try {
-                    const docSnap = await db.collection("product_archives").doc(String(docId)).get();
-                    if (docSnap.exists) {
-                        arch = { id: docSnap.id, ...docSnap.data() };
-                        return arch;
-                    }
-                } catch (_) {}
-            }
-
-            if (order.id) {
-                try {
-                    const qSnap = await db.collection("product_archives").where("orderId", "==", String(order.id)).limit(1).get();
-                    if (!qSnap.empty) {
-                        const d = qSnap.docs[0];
-                        return { id: d.id, ...d.data() };
-                    }
-                } catch (_) {}
-            }
-
-            return null;
-        }
-
-        window.toggleOrderImageBox = async function(boxId, orderKey) {
+        window.toggleOrderImageBox = function(boxId, orderKey) {
             const box = document.getElementById(boxId);
             const labelEl = document.getElementById(`${boxId}-label`);
             if (!box) return;
@@ -1398,21 +1326,10 @@
             }
 
             box.classList.remove('hidden');
-            box.innerHTML = `<p class="text-[11px] text-sky-200/70 py-1">กำลังโหลดรูปไอดี...</p>`;
-
-            let imgs = getOrderImages(order);
-            if (imgs.length === 0 && order) {
-                const arch = await resolveArchivedRecord(order);
-                if (arch) {
-                    if (!archivedProducts.some(a => a.id === arch.id)) {
-                        archivedProducts.push(arch);
-                    }
-                    imgs = getOrderImages(order);
-                }
-            }
+            const imgs = getOrderImages(order);
 
             if (imgs.length === 0) {
-                box.innerHTML = `<p class="text-[11px] text-sky-200/65 py-1">รายการนี้ยังไม่มีรูปแนบไว้ในระบบ (หรือเป็นไอดีเก่าที่ขายไปแล้วก่อนเพิ่มระบบเก็บรูป)</p>`;
+                box.innerHTML = `<p class="text-[11px] text-sky-200/65 py-1">รายการนี้ยังไม่มีรูปแนบไว้ในระบบ</p>`;
             } else {
                 const safeTitle = escapeJsSingleQuote(order?.title || 'รูปไอดี');
                 box.innerHTML = `
@@ -1433,49 +1350,6 @@
             if (labelEl) {
                 labelEl.innerText = 'ซ่อนรูปไอดี';
             }
-        };
-
-        window.attachPastOrderImages = function(orderId) {
-            if (!isCurrentUserAdmin() || !orderId) return;
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.multiple = true;
-            input.onchange = async (e) => {
-                const files = Array.from(e.target.files || []);
-                if (files.length === 0) return;
-
-                try {
-                    const compressed = [];
-                    for (const file of files.slice(0, 6)) {
-                        const b64 = await processImageFile(file, 960, 0.78);
-                        compressed.push(b64);
-                    }
-                    const mainImg = compressed[0];
-                    const extraImgs = compressed.slice(1);
-
-                    await db.collection("orders").doc(orderId).update({
-                        productImage: mainImg,
-                        productExtraImages: extraImgs
-                    });
-
-                    const targetOrder = allAdminOrders.find(o => o.id === orderId);
-                    const archiveDocId = targetOrder?.productId || `order_${orderId}`;
-                    await db.collection("product_archives").doc(String(archiveDocId)).set({
-                        orderId: orderId,
-                        productId: targetOrder?.productId || null,
-                        title: targetOrder?.title || '',
-                        image: mainImg,
-                        extraImages: extraImgs,
-                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
-
-                    alert(`บันทึกรูปไอดี (${compressed.length} รูป) ให้รายการนี้เรียบร้อยแล้วครับ!`);
-                } catch (err) {
-                    alert('อัปโหลดรูปย้อนหลังไม่สำเร็จ: ' + err.message);
-                }
-            };
-            input.click();
         };
 
         window.openEditProductNameModal = function(productId) {
@@ -1887,116 +1761,10 @@
             if (wrapper) wrapper.classList.add('hidden');
         };
 
-        function renderSoldArchivesViews() {
-            const user = auth.currentUser;
-            const userSoldEl = document.getElementById('mySoldArchivesList');
-            const adminSoldEl = document.getElementById('adminSoldArchivesList');
-            const adminBadge = document.getElementById('adminSoldArchiveBadge');
-            const userBadge = document.getElementById('soldArchiveCountBadge');
-
-            const sorted = [...archivedProducts].sort((a, b) => {
-                const ta = a.soldAt?.toMillis ? a.soldAt.toMillis() : (a.updatedAt?.toMillis ? a.updatedAt.toMillis() : 0);
-                const tb = b.soldAt?.toMillis ? b.soldAt.toMillis() : (b.updatedAt?.toMillis ? b.updatedAt.toMillis() : 0);
-                return tb - ta;
-            });
-
-            if (adminBadge) adminBadge.innerText = sorted.length;
-
-            if (adminSoldEl) {
-                if (sorted.length === 0) {
-                    adminSoldEl.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-3">ยังไม่มีไอดีที่ขายไปแล้วในคลัง</p>`;
-                } else {
-                    adminSoldEl.innerHTML = sorted.map((item, idx) => {
-                        const key = `arch_admin_${item.id || idx}`;
-                        window.__orderImageRegistry[key] = item;
-                        const boxId = `order-img-box-${key}`;
-                        const imgs = getOrderImages(item);
-                        const soldDate = item.soldAt?.toMillis ? new Date(item.soldAt.toMillis()).toLocaleString('th-TH') : '';
-                        return `
-                            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-emerald-300/20 text-xs space-y-1">
-                                <div class="flex flex-wrap justify-between items-center gap-1">
-                                    <span class="font-bold text-emerald-200">${item.title || item.productId || 'ไอดีที่ขายแล้ว'}</span>
-                                    <span class="text-[10px] text-sky-100/60">${soldDate}</span>
-                                </div>
-                                <p class="text-[11px] text-sky-100/80">ราคา: <span class="font-bold text-sky-200">${Number(item.soldPrice ?? item.price ?? 0)} ฿</span> • หมวด: ${item.game || '-'}</p>
-                                <div class="pt-1">
-                                    <button type="button" onclick="toggleOrderImageBox('${boxId}', '${key}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                        <i class="fa-regular fa-image"></i>
-                                        <span id="${boxId}-label">${imgs.length > 0 ? `ดูรูปไอดี (${imgs.length} รูป)` : 'ดูรูปไอดี'}</span>
-                                    </button>
-                                    <div id="${boxId}" class="hidden mt-1.5 bg-slate-950/90 border border-sky-200/20 rounded-xl p-2"></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-
-            if (userSoldEl) {
-                if (!user) {
-                    if (userBadge) userBadge.innerText = '0';
-                    userSoldEl.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูรายการไอดีที่ขายไปแล้ว</p>`;
-                    return;
-                }
-
-                const visibleForUser = isCurrentUserAdmin()
-                    ? sorted
-                    : sorted.filter(item =>
-                        item.soldTo === user.uid ||
-                        (user.email && item.buyerEmail && item.buyerEmail.toLowerCase() === user.email.toLowerCase())
-                    );
-
-                if (userBadge) userBadge.innerText = visibleForUser.length;
-
-                if (visibleForUser.length === 0) {
-                    userSoldEl.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีรายการไอดีที่ขายไปแล้ว</p>`;
-                } else {
-                    userSoldEl.innerHTML = visibleForUser.map((item, idx) => {
-                        const key = `arch_user_${item.id || idx}`;
-                        window.__orderImageRegistry[key] = item;
-                        const boxId = `order-img-box-${key}`;
-                        const imgs = getOrderImages(item);
-                        const soldDate = item.soldAt?.toMillis ? new Date(item.soldAt.toMillis()).toLocaleString('th-TH') : '';
-                        return `
-                            <div class="bg-slate-950/75 p-3 rounded-xl border border-emerald-300/20 text-xs mb-2">
-                                <div class="flex flex-wrap justify-between items-center gap-1">
-                                    <p class="font-bold text-sky-50">${item.title || item.productId || 'ไอดีที่ขายแล้ว'} <span class="text-emerald-300 font-normal">(${Number(item.soldPrice ?? item.price ?? 0)} ฿)</span></p>
-                                    ${soldDate ? `<span class="text-[10px] text-sky-100/55">${soldDate}</span>` : ''}
-                                </div>
-                                <div class="pt-1.5">
-                                    <button type="button" onclick="toggleOrderImageBox('${boxId}', '${key}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                        <i class="fa-regular fa-image"></i>
-                                        <span id="${boxId}-label">${imgs.length > 0 ? `ดูรูปไอดี (${imgs.length} รูป)` : 'ดูรูปไอดี'}</span>
-                                    </button>
-                                    <div id="${boxId}" class="hidden mt-1.5 bg-slate-900/90 border border-sky-200/20 rounded-xl p-2"></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
             trackSiteVisitOncePerSession();
             loadRegisteredUsersCount();
             initLegacyOrdersCounter();
-
-            db.collection("product_archives").onSnapshot((snapshot) => {
-                archivedProducts = [];
-                snapshot.forEach((doc) => {
-                    archivedProducts.push({ id: doc.id, ...doc.data() });
-                });
-                renderSoldArchivesViews();
-                if (currentUserBuyOrders.length > 0) {
-                    renderUserBuyOrdersList(currentUserBuyOrders);
-                }
-                if (allAdminOrders.length > 0) {
-                    filterAdminOrders();
-                }
-            }, () => {
-                renderSoldArchivesViews();
-            });
 
             db.collection("sales_stats").onSnapshot((snapshot) => {
                 salesStatsMap = {};
@@ -2114,7 +1882,6 @@
                     } else {
                         loadUserOrders(user.uid);
                     }
-                    renderSoldArchivesViews();
                 } else {
                     currentUserBalance = 0;
                     currentUserBuyOrders = [];
@@ -2134,7 +1901,6 @@
                     document.getElementById('myGachaList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>`;
                     document.getElementById('buyCountBadge').innerText = '0';
                     document.getElementById('gachaCountBadge').innerText = '0';
-                    renderSoldArchivesViews();
                 }
             });
         });
@@ -2287,25 +2053,17 @@
         window.switchHistoryTab = function(tab) {
             const btnBuy = document.getElementById('tabHistBuy');
             const btnGacha = document.getElementById('tabHistGacha');
-            const btnSold = document.getElementById('tabHistSold');
             const listBuy = document.getElementById('myOrdersList');
             const listGacha = document.getElementById('myGachaList');
-            const listSold = document.getElementById('mySoldArchivesList');
 
             const inactiveClass = "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center";
             const activeClass = "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center";
 
             if (btnBuy) btnBuy.className = tab === 'buy' ? activeClass : inactiveClass;
             if (btnGacha) btnGacha.className = tab === 'gacha' ? activeClass : inactiveClass;
-            if (btnSold) btnSold.className = tab === 'sold' ? activeClass : inactiveClass;
 
             if (listBuy) listBuy.classList.toggle('hidden', tab !== 'buy');
             if (listGacha) listGacha.classList.toggle('hidden', tab !== 'gacha');
-            if (listSold) listSold.classList.toggle('hidden', tab !== 'sold');
-
-            if (tab === 'sold') {
-                renderSoldArchivesViews();
-            }
         };
 
         window.switchAuthType = function(type) {
@@ -2705,33 +2463,15 @@
 
                 let imageControlsHtml = '';
                 if (!isGacha) {
-                    if (imgs.length > 0) {
-                        imageControlsHtml = `
-                            <div class="pt-1">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <button type="button" onclick="toggleOrderImageBox('${boxId}', '${orderKey}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                        <i class="fa-regular fa-image"></i>
-                                        <span id="${boxId}-label">ดูรูปไอดี (${imgs.length} รูป)</span>
-                                    </button>
-                                    ${o.id ? `<button type="button" onclick="attachPastOrderImages('${o.id}')" class="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 text-sky-100/85 border border-sky-200/20 px-2 py-1 rounded-lg text-[10px] transition"><i class="fa-solid fa-pen"></i> แก้ไขรูป</button>` : ''}
-                                </div>
-                                <div id="${boxId}" class="hidden mt-1.5 bg-slate-950/90 border border-sky-200/20 rounded-xl p-2"></div>
-                            </div>
-                        `;
-                    } else if (o.id) {
-                        imageControlsHtml = `
-                            <div class="pt-1 flex flex-wrap items-center gap-1.5">
-                                <button type="button" onclick="toggleOrderImageBox('${boxId}', '${orderKey}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                    <i class="fa-regular fa-image"></i>
-                                    <span id="${boxId}-label">ดูรูปไอดี</span>
-                                </button>
-                                <button type="button" onclick="attachPastOrderImages('${o.id}')" class="inline-flex items-center gap-1.5 bg-amber-300/15 hover:bg-amber-300/25 text-amber-200 border border-amber-300/35 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> + แนบรูปย้อนหลัง
-                                </button>
-                                <div id="${boxId}" class="hidden w-full mt-1.5 bg-slate-950/90 border border-sky-200/20 rounded-xl p-2"></div>
-                            </div>
-                        `;
-                    }
+                    imageControlsHtml = `
+                        <div class="pt-1">
+                            <button type="button" onclick="toggleOrderImageBox('${boxId}', '${orderKey}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                <i class="fa-regular fa-image"></i>
+                                <span id="${boxId}-label">${imgs.length > 0 ? `ดูรูปไอดี (${imgs.length} รูป)` : 'ดูรูปไอดี'}</span>
+                            </button>
+                            <div id="${boxId}" class="hidden mt-1.5 bg-slate-950/90 border border-sky-200/20 rounded-xl p-2"></div>
+                        </div>
+                    `;
                 }
 
                 return `
@@ -3161,7 +2901,6 @@
         };
         window.openAdminModal = () => {
             resetAllAdminBoxes();
-            renderSoldArchivesViews();
             document.getElementById('adminModal').classList.remove('hidden');
         };
         window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
