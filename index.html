@@ -191,8 +191,8 @@
         </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
+    <!-- Main Content (หน้าหลัก) -->
+    <main id="mainStorefrontView" class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
         <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-5 divide-x divide-sky-200/15">
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
@@ -246,7 +246,7 @@
         </div>
 
         <!-- หมวดหมู่ + ค้นหา + เรียงลำดับ -->
-        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
+        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-4 sm:mb-5 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
@@ -271,14 +271,26 @@
             </div>
         </div>
 
-        <div class="mb-8 sm:mb-10 w-full">
-            <div class="flex items-center justify-between mb-3 sm:mb-4">
-                <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-dice text-amber-300 mr-2"></i> ตู้สุ่มลุ้นไอดี / รางวัล</h2>
-                <span id="gachaPoolCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-amber-200 border border-amber-200/25">0 ตู้</span>
-            </div>
-            <div id="gachaList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 w-full">
-                <p class="text-sky-100/75 col-span-full text-center py-6 text-xs">กำลังโหลดตู้สุ่ม...</p>
-            </div>
+        <!-- กล่องข้อความสำหรับกดเข้าหน้าตู้สุ่มแยก -->
+        <div class="mb-6 sm:mb-8 w-full">
+            <button type="button" onclick="openGachaPageView()" class="w-full text-left glass-panel hover:bg-slate-900/85 border border-amber-200/35 hover:border-amber-200/65 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-xl transition flex items-center justify-between gap-3 group">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-300/15 border border-amber-200/35 flex items-center justify-center text-amber-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs sm:text-base font-extrabold text-amber-200">หน้าตู้สุ่มลุ้นไอดี / รางวัล</span>
+                            <span id="gachaPoolCountBadge" class="text-[10px] sm:text-xs font-bold bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full">0 ตู้</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-sky-100/80 mt-0.5 truncate">แตะกล่องนี้เพื่อเปิดหน้าตู้สุ่มแยกต่างหาก</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 text-amber-200 font-bold text-xs shrink-0 bg-slate-950/75 border border-amber-200/25 px-3 py-2 rounded-xl">
+                    <span>เปิดหน้าตู้สุ่ม</span>
+                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </div>
+            </button>
         </div>
 
         <div class="flex items-center justify-between mb-3 sm:mb-4 w-full">
@@ -307,6 +319,63 @@
             </div>
         </div>
     </main>
+
+    <!-- หน้าตู้สุ่มแยกต่างหาก (Gacha Dedicated Page View) -->
+    <section id="gachaPageView" class="hidden desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-3 sm:py-5 flex-grow w-full pb-24">
+        <div class="w-full glass-panel border border-amber-200/30 rounded-2xl sm:rounded-3xl p-3 sm:p-4 mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" onclick="backToMainStorefront()" class="bg-sky-200 hover:bg-white text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs transition shadow flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-house"></i>
+                    <span>กลับหน้าหลัก</span>
+                </button>
+                <div class="min-w-0">
+                    <h2 class="text-sm sm:text-lg font-extrabold text-amber-200 flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-dice text-amber-300"></i>
+                        <span>หน้าตู้สุ่มลุ้นไอดี / รางวัล</span>
+                    </h2>
+                    <p class="text-[10px] sm:text-xs text-sky-200/75 truncate">เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที</p>
+                </div>
+            </div>
+            <span id="gachaPoolCount" class="text-xs font-bold glass-panel px-3 py-1.5 rounded-full text-amber-200 border border-amber-200/30 shrink-0">0 ตู้</span>
+        </div>
+
+        <!-- หมวดหมู่ + ค้นหา + เรียงลำดับ ในหน้าตู้สุ่ม -->
+        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
+            <div class="grid grid-cols-4 gap-1.5 w-full">
+                <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
+                <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
+                <button onclick="filterCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 w-full">
+                <div class="relative flex-1 min-w-0">
+                    <i class="fa-solid fa-magnifying-glass text-sky-300/75 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="gachaSearchInput" oninput="syncSearchFromGacha(this.value)" placeholder="ค้นหาชื่อตู้สุ่ม, เกม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
+                    <button type="button" id="clearGachaSearchBtn" onclick="clearStoreSearch()" aria-label="ล้างคำค้นหา" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-200 flex items-center justify-center text-[10px] transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <button type="button" onclick="openSortSheetModal()" class="bg-slate-950/85 hover:bg-slate-900 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shrink-0 transition shadow">
+                    <i class="fa-solid fa-arrow-down-wide-short text-sky-300"></i>
+                    <span id="gachaActiveSortLabel" class="max-w-[115px] sm:max-w-none truncate">รายการไอดีล่าสุด</span>
+                    <i class="fa-solid fa-chevron-down text-[9px] text-sky-200/70"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="gachaList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 w-full">
+            <p class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดตู้สุ่ม...</p>
+        </div>
+
+        <div class="mt-8 flex justify-center">
+            <button type="button" onclick="backToMainStorefront()" class="bg-sky-200 hover:bg-white text-slate-950 font-extrabold px-6 py-2.5 rounded-2xl text-xs shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-house"></i>
+                <span>กลับหน้าหลัก</span>
+            </button>
+        </div>
+    </section>
 
     <!-- MODAL: เมนูเรียงลำดับ (Bottom Sheet) -->
     <div id="sortSheetModal" onclick="closeSortSheetModal()" class="fixed inset-0 z-50 flex items-end justify-center bg-black/75 hidden">
@@ -1337,6 +1406,7 @@
         let currentFilter = 'all';
         let currentSearchKeyword = '';
         let currentSortMode = 'newest';
+        let isGachaPageOpen = false;
         let isRegisterMode = false;
         let authType = 'user';
         let currentUserBalance = 0;
@@ -1402,6 +1472,64 @@
             return Number(item.createdAt) || 0;
         }
 
+        window.openGachaPageView = function() {
+            isGachaPageOpen = true;
+            const mainEl = document.getElementById('mainStorefrontView');
+            const gachaEl = document.getElementById('gachaPageView');
+            if (mainEl) mainEl.classList.add('hidden');
+            if (gachaEl) gachaEl.classList.remove('hidden');
+            syncCategoryButtonsUI();
+            syncSearchInputsUI();
+            updateSortSheetRadioUI();
+            refreshStoreDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.backToMainStorefront = function() {
+            isGachaPageOpen = false;
+            const mainEl = document.getElementById('mainStorefrontView');
+            const gachaEl = document.getElementById('gachaPageView');
+            if (gachaEl) gachaEl.classList.add('hidden');
+            if (mainEl) mainEl.classList.remove('hidden');
+            syncCategoryButtonsUI();
+            syncSearchInputsUI();
+            updateSortSheetRadioUI();
+            refreshStoreDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function syncCategoryButtonsUI() {
+            const cats = ['all', 'rov', 'ranger', 'opbr'];
+            cats.forEach((c) => {
+                const isSelected = c === currentFilter;
+                const mainBtn = document.getElementById(`btn-cat-${c}`);
+                const gachaBtn = document.getElementById(`gacha-btn-cat-${c}`);
+                const cls = isSelected
+                    ? "w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow"
+                    : "w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate";
+                if (mainBtn) mainBtn.className = `cat-btn ${cls}`;
+                if (gachaBtn) gachaBtn.className = `gacha-cat-btn ${cls}`;
+            });
+        }
+
+        function syncSearchInputsUI() {
+            const storeInput = document.getElementById('storeSearchInput');
+            const gachaInput = document.getElementById('gachaSearchInput');
+            const clearStoreBtn = document.getElementById('clearStoreSearchBtn');
+            const clearGachaBtn = document.getElementById('clearGachaSearchBtn');
+
+            if (storeInput && storeInput.value !== currentSearchKeyword) {
+                storeInput.value = currentSearchKeyword;
+            }
+            if (gachaInput && gachaInput.value !== currentSearchKeyword) {
+                gachaInput.value = currentSearchKeyword;
+            }
+
+            const hasText = currentSearchKeyword.trim().length > 0;
+            if (clearStoreBtn) clearStoreBtn.classList.toggle('hidden', !hasText);
+            if (clearGachaBtn) clearGachaBtn.classList.toggle('hidden', !hasText);
+        }
+
         function applyStoreFiltersAndSort(items) {
             let list = Array.isArray(items) ? [...items] : [];
 
@@ -1447,23 +1575,24 @@
 
         window.handleStoreSearchInput = function() {
             const input = document.getElementById('storeSearchInput');
-            const clearBtn = document.getElementById('clearStoreSearchBtn');
             currentSearchKeyword = input ? input.value : '';
-            if (clearBtn) {
-                clearBtn.classList.toggle('hidden', currentSearchKeyword.trim().length === 0);
-            }
+            syncSearchInputsUI();
+            refreshStoreDisplay();
+        };
+
+        window.syncSearchFromGacha = function(val) {
+            currentSearchKeyword = val || '';
+            syncSearchInputsUI();
             refreshStoreDisplay();
         };
 
         window.clearStoreSearch = function() {
-            const input = document.getElementById('storeSearchInput');
-            const clearBtn = document.getElementById('clearStoreSearchBtn');
             currentSearchKeyword = '';
-            if (input) {
-                input.value = '';
-                input.focus();
-            }
-            if (clearBtn) clearBtn.classList.add('hidden');
+            syncSearchInputsUI();
+            const activeInput = isGachaPageOpen
+                ? document.getElementById('gachaSearchInput')
+                : document.getElementById('storeSearchInput');
+            if (activeInput) activeInput.focus();
             refreshStoreDisplay();
         };
 
@@ -1491,10 +1620,11 @@
                 }
             });
 
+            const text = SORT_OPTION_LABELS[currentSortMode] || 'รายการไอดีล่าสุด';
             const labelEl = document.getElementById('activeSortLabel');
-            if (labelEl) {
-                labelEl.innerText = SORT_OPTION_LABELS[currentSortMode] || 'รายการไอดีล่าสุด';
-            }
+            const gachaLabelEl = document.getElementById('gachaActiveSortLabel');
+            if (labelEl) labelEl.innerText = text;
+            if (gachaLabelEl) gachaLabelEl.innerText = text;
         }
 
         window.selectSortOption = function(mode) {
@@ -2323,7 +2453,12 @@
 
         window.renderGachaPools = function(list) {
             const container = document.getElementById('gachaList');
-            document.getElementById('gachaPoolCount').innerText = list.length + ' ตู้';
+            const countEl = document.getElementById('gachaPoolCount');
+            const badgeEl = document.getElementById('gachaPoolCountBadge');
+            if (countEl) countEl.innerText = list.length + ' ตู้';
+            if (badgeEl) badgeEl.innerText = list.length + ' ตู้';
+            if (!container) return;
+
             if (list.length === 0) {
                 const emptyText = currentSearchKeyword.trim()
                     ? 'ไม่พบตู้สุ่มที่ตรงกับคำค้นหา'
@@ -2558,8 +2693,7 @@
 
         window.filterCategory = function(cat) {
             currentFilter = cat;
-            document.querySelectorAll('.cat-btn').forEach(b => b.className = "cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate");
-            document.getElementById(`btn-cat-${cat}`).className = "cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow";
+            syncCategoryButtonsUI();
             if (typeof window.syncHeroBannerByCategory === 'function') {
                 window.syncHeroBannerByCategory(cat);
             }
