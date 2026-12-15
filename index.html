@@ -246,7 +246,7 @@
         </div>
 
         <!-- หมวดหมู่ + ค้นหา + เรียงลำดับ -->
-        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-4 sm:mb-5 space-y-2">
+        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
@@ -271,25 +271,14 @@
             </div>
         </div>
 
-        <!-- กล่องข้อความสำหรับกดเข้าหน้าตู้สุ่มแยก -->
-        <div class="mb-6 sm:mb-8 w-full">
-            <button type="button" onclick="openGachaPageView()" class="w-full text-left glass-panel hover:bg-slate-900/85 border border-amber-200/35 hover:border-amber-200/65 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-xl transition flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-300/15 border border-amber-200/35 flex items-center justify-center text-amber-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition">
-                        <i class="fa-solid fa-comment-dots"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-xs sm:text-base font-extrabold text-amber-200">หน้าตู้สุ่มลุ้นไอดี / รางวัล</span>
-                            <span id="gachaPoolCountBadge" class="text-[10px] sm:text-xs font-bold bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full">0 ตู้</span>
-                        </div>
-                        <p class="text-[11px] sm:text-xs text-sky-100/80 mt-0.5 truncate">แตะกล่องนี้เพื่อเปิดหน้าตู้สุ่มแยกต่างหาก</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1.5 text-amber-200 font-bold text-xs shrink-0 bg-slate-950/75 border border-amber-200/25 px-3 py-2 rounded-xl">
-                    <span>เปิดหน้าตู้สุ่ม</span>
-                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                </div>
+        <!-- แถบกดเข้าหน้าตู้สุ่มขนาดกะทัดรัด -->
+        <div class="mb-5 sm:mb-6 w-full">
+            <button type="button" onclick="openGachaPageView()" class="w-full glass-panel hover:bg-slate-900/85 border border-amber-200/30 hover:border-amber-200/60 rounded-xl px-3 py-2 shadow transition flex items-center justify-between gap-2 text-left">
+                <span class="text-xs sm:text-sm font-bold text-amber-200 truncate">ตู้สุ่มลุ้นไอดี / รางวัล</span>
+                <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-amber-200 shrink-0">
+                    <span id="gachaPoolCountBadge" class="bg-amber-300/20 text-amber-200 border border-amber-200/30 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px]">0 ตู้</span>
+                    <span>เข้าหน้าตู้สุ่ม &gt;</span>
+                </span>
             </button>
         </div>
 
