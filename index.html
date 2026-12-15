@@ -1304,29 +1304,41 @@
             }
         });
 
-        // ดึงรูปภาพของไอดีในประวัติการซื้อ / ไอดีที่ขายไปแล้ว
+        // ดึงรูปภาพของไอดี "เฉพาะของรายการนั้นจริง ๆ" (ไม่หยิบรูปข้ามรายการมั่ว)
         function getOrderImages(order) {
             const imgs = [];
             const pushUnique = (src) => {
-                if (src && typeof src === 'string' && !imgs.includes(src)) {
-                    imgs.push(src);
+                if (typeof src === 'string') {
+                    const trimmed = src.trim();
+                    if (trimmed && !imgs.includes(trimmed)) {
+                        imgs.push(trimmed);
+                    }
                 }
             };
 
-            if (order?.productImage) pushUnique(order.productImage);
-            if (order?.image) pushUnique(order.image);
-            if (Array.isArray(order?.productExtraImages)) {
+            if (!order) return imgs;
+
+            // 1. รูปที่บันทึกไว้ในตัว order หรือ archive โดยตรง
+            pushUnique(order.productImage);
+            pushUnique(order.image);
+            if (Array.isArray(order.productExtraImages)) {
                 order.productExtraImages.forEach(pushUnique);
             }
-            if (Array.isArray(order?.extraImages)) {
+            if (Array.isArray(order.extraImages)) {
                 order.extraImages.forEach(pushUnique);
             }
 
-            if (imgs.length === 0 && archivedProducts.length > 0) {
-                const arch = archivedProducts.find(a =>
-                    (order?.productId && (a.productId === order.productId || a.id === order.productId)) ||
-                    (order?.title && a.title === order.title)
-                );
+            // 2. ค้นหาเฉพาะใน product_archives ที่ตรงกับ productId, orderId หรือ id ของรายการนี้เท่านั้น
+            if (imgs.length === 0 && Array.isArray(archivedProducts) && archivedProducts.length > 0) {
+                const candidateIds = [order.productId, order.orderId, order.id].filter(Boolean);
+                const arch = candidateIds.length > 0
+                    ? archivedProducts.find(a =>
+                        candidateIds.includes(a.id) ||
+                        (a.productId && candidateIds.includes(a.productId)) ||
+                        (a.orderId && candidateIds.includes(a.orderId))
+                    )
+                    : null;
+
                 if (arch) {
                     pushUnique(arch.image);
                     pushUnique(arch.productImage);
@@ -1335,57 +1347,42 @@
                 }
             }
 
-            if (imgs.length === 0 && Array.isArray(allProducts) && order?.title) {
-                const matched = allProducts.find(p => p.title === order.title);
-                if (matched) {
-                    pushUnique(matched.image);
-                    if (Array.isArray(matched.extraImages)) matched.extraImages.forEach(pushUnique);
-                }
-            }
-
-            if (imgs.length === 0 && order?.title) {
-                const poolOrders = [...allAdminOrders, ...currentUserBuyOrders];
-                const sameTitleOrder = poolOrders.find(o =>
-                    o.title === order.title &&
-                    (o.productImage || o.image || (Array.isArray(o.productExtraImages) && o.productExtraImages.length > 0))
-                );
-                if (sameTitleOrder) {
-                    pushUnique(sameTitleOrder.productImage || sameTitleOrder.image);
-                    if (Array.isArray(sameTitleOrder.productExtraImages)) {
-                        sameTitleOrder.productExtraImages.forEach(pushUnique);
-                    }
-                }
-            }
-
             return imgs;
         }
 
-        // ค้นหาข้อมูลไอดีที่ขายไปแล้วจาก product_archives (พร้อม fallback ดึงตรงจาก Firestore)
+        // ค้นหาข้อมูลไอดีที่ขายไปแล้วจาก product_archives เฉพาะ id ที่ตรงกัน (ไม่ค้นหาปนด้วยชื่อซ้ำ)
         async function resolveArchivedRecord(order) {
             if (!order) return null;
+            const candidateIds = [order.productId, order.orderId, order.id].filter(Boolean);
+            if (candidateIds.length === 0) return null;
+
             let arch = archivedProducts.find(a =>
-                (order.productId && (a.productId === order.productId || a.id === order.productId)) ||
-                (order.title && a.title === order.title)
+                candidateIds.includes(a.id) ||
+                (a.productId && candidateIds.includes(a.productId)) ||
+                (a.orderId && candidateIds.includes(a.orderId))
             );
             if (arch) return arch;
 
-            try {
-                if (order.productId) {
-                    const docSnap = await db.collection("product_archives").doc(String(order.productId)).get();
+            for (const docId of candidateIds) {
+                try {
+                    const docSnap = await db.collection("product_archives").doc(String(docId)).get();
                     if (docSnap.exists) {
                         arch = { id: docSnap.id, ...docSnap.data() };
                         return arch;
                     }
-                }
-                if (order.title) {
-                    const qSnap = await db.collection("product_archives").where("title", "==", order.title).limit(1).get();
+                } catch (_) {}
+            }
+
+            if (order.id) {
+                try {
+                    const qSnap = await db.collection("product_archives").where("orderId", "==", String(order.id)).limit(1).get();
                     if (!qSnap.empty) {
                         const d = qSnap.docs[0];
-                        arch = { id: d.id, ...d.data() };
-                        return arch;
+                        return { id: d.id, ...d.data() };
                     }
-                }
-            } catch (_) {}
+                } catch (_) {}
+            }
+
             return null;
         }
 
@@ -1445,7 +1442,7 @@
             }
         };
 
-        // แอดมินอัปโหลดรูปย้อนหลังให้ไอดีที่ขายออกไปแล้ว
+        // แอดมินอัปโหลดรูปย้อนหลังให้ไอดีที่ขายออกไปแล้ว (ผูกเฉพาะ orderId / productId ของรายการนั้น)
         window.attachPastOrderImages = function(orderId) {
             if (!isCurrentUserAdmin() || !orderId) return;
             const input = document.createElement('input');
@@ -1471,18 +1468,17 @@
                     });
 
                     const targetOrder = allAdminOrders.find(o => o.id === orderId);
-                    if (targetOrder && targetOrder.title) {
-                        const archId = targetOrder.productId || makeStatDocId(targetOrder.title);
-                        await db.collection("product_archives").doc(archId).set({
-                            productId: targetOrder.productId || archId,
-                            title: targetOrder.title,
-                            image: mainImg,
-                            extraImages: extraImgs,
-                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                        }, { merge: true });
-                    }
+                    const archiveDocId = targetOrder?.productId || `order_${orderId}`;
+                    await db.collection("product_archives").doc(String(archiveDocId)).set({
+                        orderId: orderId,
+                        productId: targetOrder?.productId || null,
+                        title: targetOrder?.title || '',
+                        image: mainImg,
+                        extraImages: extraImgs,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
 
-                    alert(`บันทึกรูปไอดี (${compressed.length} รูป) ให้รายการนี้เรียบร้อยแล้ว!`);
+                    alert(`บันทึกรูปไอดี (${compressed.length} รูป) ให้รายการนี้เรียบร้อยแล้วครับ!`);
                 } catch (err) {
                     alert('อัปโหลดรูปย้อนหลังไม่สำเร็จ: ' + err.message);
                 }
@@ -1955,7 +1951,6 @@
                 const visibleForUser = isCurrentUserAdmin()
                     ? sorted
                     : sorted.filter(item =>
-                        !item.soldTo ||
                         item.soldTo === user.uid ||
                         (user.email && item.buyerEmail && item.buyerEmail.toLowerCase() === user.email.toLowerCase())
                     );
