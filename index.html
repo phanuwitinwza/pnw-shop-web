@@ -1245,6 +1245,39 @@
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
 
+        function formatMoney(num) {
+            const val = Number(num) || 0;
+            return val.toLocaleString('th-TH', {
+                minimumFractionDigits: Number.isInteger(val) ? 0 : 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function getOrderPricingDetails(order) {
+            const rawFinal = Number(order?.finalPrice ?? order?.netPrice ?? order?.price ?? 0) || 0;
+            const rawDiscount = Number(order?.discount ?? order?.actualDiscount ?? 0) || 0;
+            const promoCode = String(order?.promoCode || '').trim();
+            const hasExplicitOriginal = order?.originalPrice !== undefined && order?.originalPrice !== null && order?.originalPrice !== '';
+            const rawOriginal = hasExplicitOriginal ? (Number(order.originalPrice) || 0) : 0;
+
+            let discount = Math.max(0, rawDiscount);
+            let finalPrice = Math.max(0, rawFinal);
+            let originalPrice = rawOriginal > 0 ? rawOriginal : (finalPrice + discount);
+
+            if (discount <= 0 && originalPrice > finalPrice) {
+                discount = originalPrice - finalPrice;
+            }
+
+            const hasPromoUsed = Boolean(promoCode) || discount > 0;
+            return {
+                hasPromoUsed,
+                promoCode,
+                originalPrice,
+                discount,
+                finalPrice
+            };
+        }
+
         window.openImageLightbox = function(src, caption = '') {
             if (!src) return;
             const modal = document.getElementById('imageLightboxModal');
@@ -2386,7 +2419,14 @@
                 const imgs = getOrderImages(o);
                 const dateStr = o.createdAt ? new Date(o.createdAt.toMillis()).toLocaleString('th-TH') : '';
                 const orderTitle = o.productTitle || o.title || 'สินค้า';
-                const orderPrice = o.finalPrice ?? o.price ?? 0;
+                const pricing = getOrderPricingDetails(o);
+
+                const promoBreakdownHtml = pricing.hasPromoUsed ? `
+                    <p class="text-[11px] text-sky-200/85 mt-1">
+                        ราคาไอดี: <span class="font-semibold text-sky-50">${formatMoney(pricing.originalPrice)} ฿</span>
+                        • ใช้โค้ด${pricing.promoCode ? ` <span class="font-mono font-bold text-amber-200">${pricing.promoCode}</span>` : ''} ลด <span class="font-bold text-emerald-300">-${formatMoney(pricing.discount)} ฿</span>
+                    </p>
+                ` : '';
 
                 const imageToggleHtml = `
                     <div class="pt-1.5">
@@ -2401,9 +2441,10 @@
                 return `
                     <div class="bg-slate-950/75 p-3 rounded-xl border border-sky-200/20 text-xs mb-2">
                         <div class="flex flex-wrap justify-between items-center gap-1">
-                            <p class="font-bold text-sky-50">${orderTitle} (${orderPrice} ฿)${o.promoCode ? ` <span class="text-emerald-300 font-normal">[โค้ด ${o.promoCode}]</span>` : ''}</p>
+                            <p class="font-bold text-sky-50">${orderTitle} (${formatMoney(pricing.finalPrice)} ฿)${pricing.promoCode ? ` <span class="text-emerald-300 font-normal">[โค้ด ${pricing.promoCode}]</span>` : ''}</p>
                             ${dateStr ? `<span class="text-[10px] text-sky-100/55">${dateStr}</span>` : ''}
                         </div>
+                        ${promoBreakdownHtml}
                         <p class="font-mono text-emerald-300 font-semibold text-[11px] select-all mt-1">รหัสลับ: ${o.secret}</p>
                         ${imageToggleHtml}
                     </div>
@@ -2496,12 +2537,19 @@
                 const emailText = o.buyerEmail || o.userEmail || '-';
                 const buyerDisplay = o.buyerName || (emailText !== '-' ? emailText.split('@')[0] : 'ไม่ระบุชื่อ');
                 const orderTitle = o.productTitle || o.title || 'รายการ';
-                const orderPrice = o.finalPrice ?? o.price ?? 0;
+                const pricing = getOrderPricingDetails(o);
                 const isGacha = o.type === 'gacha';
                 const orderKey = `admin_order_${o.id || idx}`;
                 window.__orderImageRegistry[orderKey] = o;
                 const boxId = `order-img-box-${orderKey}`;
                 const imgs = getOrderImages(o);
+
+                const promoBreakdownHtml = (!isGacha && pricing.hasPromoUsed) ? `
+                    <p class="text-[11px] text-sky-200/85">
+                        ราคาไอดี: <span class="font-semibold text-sky-50">${formatMoney(pricing.originalPrice)} ฿</span>
+                        • ใช้โค้ด${pricing.promoCode ? ` <span class="font-mono font-bold text-amber-200">${pricing.promoCode}</span>` : ''} ลด <span class="font-bold text-emerald-300">-${formatMoney(pricing.discount)} ฿</span>
+                    </p>
+                ` : '';
 
                 let imageControlsHtml = '';
                 if (!isGacha) {
@@ -2525,7 +2573,8 @@
                             </div>
                             <span class="text-[10px] text-sky-100/60">${dateStr}</span>
                         </div>
-                        <p class="text-sky-50">รายการ: <span class="font-bold">${orderTitle}</span> (${orderPrice} ฿)${o.promoCode ? ` <span class="text-emerald-300">[โค้ด ${o.promoCode}]</span>` : ''}</p>
+                        <p class="text-sky-50">รายการ: <span class="font-bold">${orderTitle}</span> (${formatMoney(pricing.finalPrice)} ฿)${pricing.promoCode ? ` <span class="text-emerald-300">[โค้ด ${pricing.promoCode}]</span>` : ''}</p>
+                        ${promoBreakdownHtml}
                         <p class="font-mono text-[11px] text-emerald-300 font-semibold bg-slate-950/80 px-2 py-1 rounded border border-sky-200/15 break-all select-all">รหัสลับ: ${o.secret}</p>
                         ${imageControlsHtml}
                     </div>
