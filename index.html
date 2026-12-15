@@ -117,6 +117,20 @@
         body.force-desktop-view .desktop-hero-title {
             font-size: 2.25rem !important;
         }
+
+        @keyframes slideUpSheet {
+            from {
+                transform: translateY(100%);
+                opacity: 0.6;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .bottom-sheet-enter {
+            animation: slideUpSheet 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
     </style>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -231,12 +245,29 @@
             </div>
         </div>
 
-        <div class="w-full glass-panel p-1.5 sm:p-2 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6">
+        <!-- หมวดหมู่ + ค้นหา + เรียงลำดับ -->
+        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
                 <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
                 <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 w-full">
+                <div class="relative flex-1 min-w-0">
+                    <i class="fa-solid fa-magnifying-glass text-sky-300/75 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="storeSearchInput" oninput="handleStoreSearchInput()" placeholder="ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
+                    <button type="button" id="clearStoreSearchBtn" onclick="clearStoreSearch()" aria-label="ล้างคำค้นหา" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-200 flex items-center justify-center text-[10px] transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <button type="button" onclick="openSortSheetModal()" class="bg-slate-950/85 hover:bg-slate-900 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shrink-0 transition shadow">
+                    <i class="fa-solid fa-arrow-down-wide-short text-sky-300"></i>
+                    <span id="activeSortLabel" class="max-w-[115px] sm:max-w-none truncate">รายการไอดีล่าสุด</span>
+                    <i class="fa-solid fa-chevron-down text-[9px] text-sky-200/70"></i>
+                </button>
             </div>
         </div>
 
@@ -276,6 +307,56 @@
             </div>
         </div>
     </main>
+
+    <!-- MODAL: เมนูเรียงลำดับ (Bottom Sheet) -->
+    <div id="sortSheetModal" onclick="closeSortSheetModal()" class="fixed inset-0 z-50 flex items-end justify-center bg-black/75 hidden">
+        <div onclick="event.stopPropagation()" class="bottom-sheet-enter glass-modal border-t border-x border-sky-200/30 w-full max-w-lg rounded-t-3xl p-5 pb-7 shadow-2xl space-y-2">
+            <div class="w-10 h-1 bg-sky-200/35 rounded-full mx-auto mb-2"></div>
+            <div class="flex items-center justify-between pb-2 border-b border-sky-200/15">
+                <h3 class="text-base font-extrabold text-sky-50 mx-auto">เรียงลำดับ</h3>
+            </div>
+
+            <button type="button" onclick="selectSortOption('newest')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-sky-50">รายการไอดีล่าสุด</p>
+                    <p class="text-[11px] text-sky-200/70">แสดงรายการที่ลงขายล่าสุดก่อน</p>
+                </div>
+                <span id="sort-radio-newest" class="w-5 h-5 rounded-full border-2 border-sky-200 flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-200"></span>
+                </span>
+            </button>
+
+            <button type="button" onclick="selectSortOption('oldest')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-sky-50">รายการไอดีเก่าสุด</p>
+                    <p class="text-[11px] text-sky-200/70">แสดงรายการที่ลงขายไว้นานที่สุดก่อน</p>
+                </div>
+                <span id="sort-radio-oldest" class="w-5 h-5 rounded-full border-2 border-sky-200/45 flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-200 hidden"></span>
+                </span>
+            </button>
+
+            <button type="button" onclick="selectSortOption('price_desc')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-sky-50">ราคา: สูงไปต่ำ</p>
+                    <p class="text-[11px] text-sky-200/70">เรียงตามราคาไอดีและตู้สุ่มจากมากไปน้อย</p>
+                </div>
+                <span id="sort-radio-price_desc" class="w-5 h-5 rounded-full border-2 border-sky-200/45 flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-200 hidden"></span>
+                </span>
+            </button>
+
+            <button type="button" onclick="selectSortOption('price_asc')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-sky-50">ราคา: ต่ำไปสูง</p>
+                    <p class="text-[11px] text-sky-200/70">เรียงตามราคาไอดีและตู้สุ่มจากน้อยไปมาก</p>
+                </div>
+                <span id="sort-radio-price_asc" class="w-5 h-5 rounded-full border-2 border-sky-200/45 flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-200 hidden"></span>
+                </span>
+            </button>
+        </div>
+    </div>
 
     <!-- MODAL: ฟันเฟืองตั้งค่า -->
     <div id="settingsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
@@ -427,20 +508,47 @@
         </div>
     </div>
 
-    <!-- MODAL: แก้ไขชื่อไอดีที่ลงขายไปแล้ว -->
-    <div id="editProductNameModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 hidden p-4">
-        <div class="glass-modal border border-sky-200/35 w-full max-w-md rounded-3xl p-5 relative shadow-2xl space-y-4">
-            <button type="button" onclick="closeEditProductNameModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-            <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2">
-                <i class="fa-solid fa-pen-to-square text-sky-300"></i> แก้ไขชื่อไอดีที่ลงขาย
+    <!-- MODAL: แก้ไขข้อมูลและรูปภาพของไอดีที่ลงขายไปแล้ว -->
+    <div id="editProductModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 hidden p-4">
+        <div class="glass-modal border border-sky-200/35 w-full max-w-md rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl space-y-3.5">
+            <button type="button" onclick="closeEditProductModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2 pr-6">
+                <i class="fa-solid fa-pen-to-square text-sky-300"></i> แก้ไขชื่อและรูปไอดีที่ลงขาย
             </h3>
+
             <div>
-                <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ชื่อไอดี / ชื่อสินค้าใหม่</label>
+                <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ชื่อไอดี / ชื่อสินค้า</label>
                 <input type="text" id="editProductNameInput" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2.5 text-xs text-sky-50" placeholder="กรอกชื่อไอดีใหม่...">
             </div>
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeEditProductNameModal()" class="bg-slate-800 hover:bg-slate-700 text-sky-100 font-bold px-4 py-2 rounded-xl text-xs transition">ยกเลิก</button>
-                <button type="button" id="saveEditProductNameBtn" onclick="saveEditedProductName()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition shadow">บันทึกชื่อใหม่</button>
+
+            <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] text-sky-200 font-semibold">รูปปกหลัก (ถ้าไม่เลือกจะใช้รูปเดิม)</label>
+                    <span class="text-[10px] text-sky-200/60">1 รูป</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <img id="editProductCoverPreview" src="1797070975816.jpg" alt="รูปปกปัจจุบัน" class="w-16 h-16 rounded-xl object-contain bg-black/60 border border-sky-200/25 shrink-0">
+                    <input type="file" id="editProductCoverFile" accept="image/*" onchange="previewEditProductCover(this)" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1.5 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-200 file:text-slate-950">
+                </div>
+            </div>
+
+            <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] text-sky-200 font-semibold">รูปภาพเพิ่มเติมของไอดี</label>
+                    <span id="editProductExtraCountLabel" class="text-[10px] text-sky-200/75">ปัจจุบัน 0 รูป</span>
+                </div>
+                <div id="editProductExtraPreviewGrid" class="grid grid-cols-4 gap-1.5"></div>
+                <input type="file" id="editProductExtraFiles" accept="image/*" multiple onchange="handleEditExtraFilesChange(this)" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1.5 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-300 file:text-slate-950">
+                <p class="text-[10px] text-sky-200/65">หากเลือกไฟล์ใหม่ ระบบจะนำรูปชุดใหม่ไปแทนที่รูปเพิ่มเติมชุดเดิม</p>
+                <label class="inline-flex items-center gap-2 text-[11px] text-rose-300 cursor-pointer pt-0.5">
+                    <input type="checkbox" id="editClearExtraImagesCheck" onchange="toggleClearExtraImagesCheck()" class="rounded border-sky-200/30 bg-slate-900 text-rose-400">
+                    <span>ลบรูปเพิ่มเติมทั้งหมด (เหลือเฉพาะรูปปกหลัก)</span>
+                </label>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" onclick="closeEditProductModal()" class="bg-slate-800 hover:bg-slate-700 text-sky-100 font-bold px-4 py-2 rounded-xl text-xs transition">ยกเลิก</button>
+                <button type="button" id="saveEditProductBtn" onclick="saveEditedProduct()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition shadow">บันทึกการแก้ไข</button>
             </div>
         </div>
     </div>
@@ -1227,6 +1335,8 @@
         let publicStatsData = { totalVisits: 0, totalSold: 0, totalMembers: 0, totalGacha: 0 };
         let legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
         let currentFilter = 'all';
+        let currentSearchKeyword = '';
+        let currentSortMode = 'newest';
         let isRegisterMode = false;
         let authType = 'user';
         let currentUserBalance = 0;
@@ -1238,6 +1348,13 @@
         let pendingCheckoutItem = null;
         let appliedPromo = null;
         let editingProductId = null;
+
+        const SORT_OPTION_LABELS = {
+            newest: 'รายการไอดีล่าสุด',
+            oldest: 'รายการไอดีเก่าสุด',
+            price_desc: 'ราคา: สูงไปต่ำ',
+            price_asc: 'ราคา: ต่ำไปสูง'
+        };
 
         window.__orderImageRegistry = {};
 
@@ -1278,6 +1395,115 @@
             };
         }
 
+        function getItemCreatedMillis(item) {
+            if (!item || !item.createdAt) return 0;
+            if (typeof item.createdAt.toMillis === 'function') return item.createdAt.toMillis();
+            if (typeof item.createdAt.seconds === 'number') return item.createdAt.seconds * 1000;
+            return Number(item.createdAt) || 0;
+        }
+
+        function applyStoreFiltersAndSort(items) {
+            let list = Array.isArray(items) ? [...items] : [];
+
+            if (currentFilter !== 'all') {
+                list = list.filter(item => item.game === currentFilter);
+            }
+
+            const kw = currentSearchKeyword.trim().toLowerCase();
+            if (kw) {
+                list = list.filter(item => {
+                    const titleMatch = String(item.title || '').toLowerCase().includes(kw);
+                    const gameMatch = String(item.game || '').toLowerCase().includes(kw);
+                    const priceMatch = String(item.price || '').toLowerCase().includes(kw);
+                    return titleMatch || gameMatch || priceMatch;
+                });
+            }
+
+            list.sort((a, b) => {
+                if (currentSortMode === 'price_desc') {
+                    const diff = (Number(b.price) || 0) - (Number(a.price) || 0);
+                    return diff !== 0 ? diff : getItemCreatedMillis(b) - getItemCreatedMillis(a);
+                }
+                if (currentSortMode === 'price_asc') {
+                    const diff = (Number(a.price) || 0) - (Number(b.price) || 0);
+                    return diff !== 0 ? diff : getItemCreatedMillis(b) - getItemCreatedMillis(a);
+                }
+                if (currentSortMode === 'oldest') {
+                    return getItemCreatedMillis(a) - getItemCreatedMillis(b);
+                }
+                return getItemCreatedMillis(b) - getItemCreatedMillis(a);
+            });
+
+            return list;
+        }
+
+        function refreshStoreDisplay() {
+            const visibleProducts = applyStoreFiltersAndSort(allProducts);
+            const visibleGachas = applyStoreFiltersAndSort(allGachaPools);
+            renderProducts(visibleProducts);
+            renderGachaPools(visibleGachas);
+            updateSummaryCounters();
+        }
+
+        window.handleStoreSearchInput = function() {
+            const input = document.getElementById('storeSearchInput');
+            const clearBtn = document.getElementById('clearStoreSearchBtn');
+            currentSearchKeyword = input ? input.value : '';
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', currentSearchKeyword.trim().length === 0);
+            }
+            refreshStoreDisplay();
+        };
+
+        window.clearStoreSearch = function() {
+            const input = document.getElementById('storeSearchInput');
+            const clearBtn = document.getElementById('clearStoreSearchBtn');
+            currentSearchKeyword = '';
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            refreshStoreDisplay();
+        };
+
+        window.openSortSheetModal = function() {
+            updateSortSheetRadioUI();
+            const modal = document.getElementById('sortSheetModal');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeSortSheetModal = function() {
+            const modal = document.getElementById('sortSheetModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        function updateSortSheetRadioUI() {
+            ['newest', 'oldest', 'price_desc', 'price_asc'].forEach((mode) => {
+                const outer = document.getElementById(`sort-radio-${mode}`);
+                if (!outer) return;
+                const inner = outer.querySelector('span');
+                const isSelected = mode === currentSortMode;
+                outer.classList.toggle('border-sky-200', isSelected);
+                outer.classList.toggle('border-sky-200/45', !isSelected);
+                if (inner) {
+                    inner.classList.toggle('hidden', !isSelected);
+                }
+            });
+
+            const labelEl = document.getElementById('activeSortLabel');
+            if (labelEl) {
+                labelEl.innerText = SORT_OPTION_LABELS[currentSortMode] || 'รายการไอดีล่าสุด';
+            }
+        }
+
+        window.selectSortOption = function(mode) {
+            currentSortMode = SORT_OPTION_LABELS[mode] ? mode : 'newest';
+            updateSortSheetRadioUI();
+            closeSortSheetModal();
+            refreshStoreDisplay();
+        };
+
         window.openImageLightbox = function(src, caption = '') {
             if (!src) return;
             const modal = document.getElementById('imageLightboxModal');
@@ -1300,7 +1526,8 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeImageLightbox();
-                closeEditProductNameModal();
+                closeEditProductModal();
+                closeSortSheetModal();
             }
         });
 
@@ -1377,34 +1604,125 @@
             }
         };
 
-        window.openEditProductNameModal = function(productId) {
+        function renderEditExtraImagesPreview(imgList) {
+            const grid = document.getElementById('editProductExtraPreviewGrid');
+            const countLabel = document.getElementById('editProductExtraCountLabel');
+            const safeList = Array.isArray(imgList) ? imgList : [];
+
+            if (countLabel) {
+                countLabel.innerText = `ปัจจุบัน ${safeList.length} รูป`;
+            }
+            if (!grid) return;
+
+            if (safeList.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-[10px] text-sky-200/55 py-1">ไม่มีรูปเพิ่มเติม</p>`;
+                return;
+            }
+
+            grid.innerHTML = safeList.map((src, idx) => `
+                <div class="bg-slate-900/90 border border-sky-200/20 rounded-lg p-1 flex items-center justify-center">
+                    <img src="${src}" alt="รูปเสริม ${idx + 1}" class="w-full h-12 object-contain rounded">
+                </div>
+            `).join('');
+        }
+
+        window.previewEditProductCover = function(input) {
+            const preview = document.getElementById('editProductCoverPreview');
+            if (!preview) return;
+            if (input && input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    preview.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else if (editingProductId) {
+                const prod = allProducts.find(p => p.id === editingProductId);
+                preview.src = (prod && prod.image) ? prod.image : '1797070975816.jpg';
+            }
+        };
+
+        window.handleEditExtraFilesChange = function(input) {
+            const clearCheck = document.getElementById('editClearExtraImagesCheck');
+            if (input && input.files && input.files.length > 0) {
+                if (clearCheck) clearCheck.checked = false;
+                const files = Array.from(input.files);
+                Promise.all(files.map(file => new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = () => resolve(null);
+                    reader.readAsDataURL(file);
+                }))).then(urls => {
+                    const valid = urls.filter(Boolean);
+                    renderEditExtraImagesPreview(valid);
+                    const countLabel = document.getElementById('editProductExtraCountLabel');
+                    if (countLabel) countLabel.innerText = `เลือกใหม่ ${valid.length} รูป`;
+                });
+            } else if (editingProductId) {
+                const prod = allProducts.find(p => p.id === editingProductId);
+                renderEditExtraImagesPreview(prod?.extraImages || []);
+            }
+        };
+
+        window.toggleClearExtraImagesCheck = function() {
+            const clearCheck = document.getElementById('editClearExtraImagesCheck');
+            const extraInput = document.getElementById('editProductExtraFiles');
+            if (clearCheck && clearCheck.checked) {
+                if (extraInput) extraInput.value = '';
+                renderEditExtraImagesPreview([]);
+                const countLabel = document.getElementById('editProductExtraCountLabel');
+                if (countLabel) countLabel.innerText = 'จะลบรูปเพิ่มเติมทั้งหมด';
+            } else if (editingProductId) {
+                const prod = allProducts.find(p => p.id === editingProductId);
+                renderEditExtraImagesPreview(prod?.extraImages || []);
+            }
+        };
+
+        window.openEditProductModal = function(productId) {
             const prod = allProducts.find(p => p.id === productId);
             if (!prod) return;
             editingProductId = productId;
-            const input = document.getElementById('editProductNameInput');
-            if (input) {
-                input.value = prod.title || '';
+
+            const nameInput = document.getElementById('editProductNameInput');
+            const coverPreview = document.getElementById('editProductCoverPreview');
+            const coverFileInput = document.getElementById('editProductCoverFile');
+            const extraFileInput = document.getElementById('editProductExtraFiles');
+            const clearCheck = document.getElementById('editClearExtraImagesCheck');
+
+            if (nameInput) nameInput.value = prod.title || '';
+            if (coverPreview) coverPreview.src = prod.image || '1797070975816.jpg';
+            if (coverFileInput) coverFileInput.value = '';
+            if (extraFileInput) extraFileInput.value = '';
+            if (clearCheck) clearCheck.checked = false;
+
+            renderEditExtraImagesPreview(prod.extraImages || []);
+
+            document.getElementById('editProductModal').classList.remove('hidden');
+            if (nameInput) {
                 setTimeout(() => {
-                    input.focus();
-                    input.select();
+                    nameInput.focus();
                 }, 50);
             }
-            document.getElementById('editProductNameModal').classList.remove('hidden');
         };
 
-        window.closeEditProductNameModal = function() {
+        window.closeEditProductModal = function() {
             editingProductId = null;
-            document.getElementById('editProductNameModal').classList.add('hidden');
+            document.getElementById('editProductModal').classList.add('hidden');
         };
 
-        window.saveEditedProductName = async function() {
+        window.saveEditedProduct = async function() {
             if (!editingProductId) return;
-            const input = document.getElementById('editProductNameInput');
-            const btn = document.getElementById('saveEditProductNameBtn');
-            const newTitle = input ? input.value.trim() : '';
+            const prod = allProducts.find(p => p.id === editingProductId);
+            if (!prod) return;
 
+            const nameInput = document.getElementById('editProductNameInput');
+            const coverFileInput = document.getElementById('editProductCoverFile');
+            const extraFileInput = document.getElementById('editProductExtraFiles');
+            const clearCheck = document.getElementById('editClearExtraImagesCheck');
+            const btn = document.getElementById('saveEditProductBtn');
+
+            const newTitle = nameInput ? nameInput.value.trim() : '';
             if (!newTitle) {
-                alert('กรุณากรอกชื่อไอดีใหม่ให้เรียบร้อยครับ');
+                alert('กรุณากรอกชื่อไอดีให้เรียบร้อยครับ');
                 return;
             }
 
@@ -1414,17 +1732,36 @@
             }
 
             try {
-                await db.collection("products").doc(editingProductId).update({
+                const updatePayload = {
                     title: newTitle
-                });
-                closeEditProductNameModal();
-                alert('แก้ไขชื่อไอดีเรียบร้อยแล้วครับ!');
+                };
+
+                if (coverFileInput && coverFileInput.files && coverFileInput.files[0]) {
+                    updatePayload.image = await processImageFile(coverFileInput.files[0], 1280, 0.85);
+                }
+
+                if (clearCheck && clearCheck.checked) {
+                    updatePayload.extraImages = [];
+                } else if (extraFileInput && extraFileInput.files && extraFileInput.files.length > 0) {
+                    const newExtraImages = [];
+                    const maxDim = extraFileInput.files.length >= 4 ? 960 : 1200;
+                    const imgQuality = extraFileInput.files.length >= 4 ? 0.72 : 0.8;
+                    for (let i = 0; i < extraFileInput.files.length; i++) {
+                        const processed = await processImageFile(extraFileInput.files[i], maxDim, imgQuality);
+                        newExtraImages.push(processed);
+                    }
+                    updatePayload.extraImages = newExtraImages;
+                }
+
+                await db.collection("products").doc(editingProductId).update(updatePayload);
+                closeEditProductModal();
+                alert('บันทึกการแก้ไขไอดีเรียบร้อยแล้วครับ!');
             } catch (err) {
-                alert('แก้ไขชื่อไม่สำเร็จ: ' + err.message);
+                alert('แก้ไขข้อมูลไม่สำเร็จ (หากรูปเยอะเกินไปลองลดจำนวนรูปเพิ่มเติม): ' + err.message);
             } finally {
                 if (btn) {
                     btn.disabled = false;
-                    btn.innerText = 'บันทึกชื่อใหม่';
+                    btn.innerText = 'บันทึกการแก้ไข';
                 }
             }
         };
@@ -1487,7 +1824,7 @@
                 });
 
                 legacyOrdersCountMap = { buyTotal, gachaTotal, byTitle };
-                filterCategory(currentFilter);
+                refreshStoreDisplay();
             }, () => {});
         }
 
@@ -1830,6 +2167,7 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            updateSortSheetRadioUI();
             trackSiteVisitOncePerSession();
 
             db.collection("sales_stats").onSnapshot((snapshot) => {
@@ -1837,7 +2175,7 @@
                 snapshot.forEach((doc) => {
                     salesStatsMap[doc.id] = doc.data();
                 });
-                filterCategory(currentFilter);
+                refreshStoreDisplay();
             }, () => {});
 
             db.collection("products").onSnapshot((snapshot) => {
@@ -1850,8 +2188,8 @@
                     }
                     allProducts.push({ id: doc.id, ...data });
                 });
-                allProducts.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-                filterCategory(currentFilter);
+                allProducts.sort((a, b) => getItemCreatedMillis(b) - getItemCreatedMillis(a));
+                refreshStoreDisplay();
                 renderAdminTable(allProducts);
 
                 if (hasLegacyProductSecret && isCurrentUserAdmin()) {
@@ -1869,10 +2207,9 @@
                     }
                     allGachaPools.push({ id: doc.id, ...data });
                 });
-                allGachaPools.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-                renderGachaPools(currentFilter === 'all' ? allGachaPools : allGachaPools.filter(g => g.game === currentFilter));
+                allGachaPools.sort((a, b) => getItemCreatedMillis(b) - getItemCreatedMillis(a));
+                refreshStoreDisplay();
                 renderAdminGachaList(allGachaPools);
-                updateSummaryCounters();
 
                 if (hasLegacyPoolRewards && isCurrentUserAdmin()) {
                     migrateLegacySecretsToVault(false);
@@ -1988,7 +2325,10 @@
             const container = document.getElementById('gachaList');
             document.getElementById('gachaPoolCount').innerText = list.length + ' ตู้';
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-6 text-xs">ยังไม่มีตู้สุ่มในหมวดหมู่นี้</p>`;
+                const emptyText = currentSearchKeyword.trim()
+                    ? 'ไม่พบตู้สุ่มที่ตรงกับคำค้นหา'
+                    : 'ยังไม่มีตู้สุ่มในหมวดหมู่นี้';
+                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-6 text-xs">${emptyText}</p>`;
                 return;
             }
             container.innerHTML = list.map(g => {
@@ -2175,7 +2515,10 @@
             const container = document.getElementById('productList');
             document.getElementById('productCount').innerText = list.length + ' รายการ';
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">ยังไม่มีสินค้าในหมวดหมู่นี้</p>`;
+                const emptyText = currentSearchKeyword.trim()
+                    ? 'ไม่พบไอดีที่ตรงกับคำค้นหา'
+                    : 'ยังไม่มีสินค้าในหมวดหมู่นี้';
+                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">${emptyText}</p>`;
                 return;
             }
             container.innerHTML = list.map(p => {
@@ -2220,14 +2563,7 @@
             if (typeof window.syncHeroBannerByCategory === 'function') {
                 window.syncHeroBannerByCategory(cat);
             }
-            if (cat === 'all') {
-                renderProducts(allProducts);
-                renderGachaPools(allGachaPools);
-            } else {
-                renderProducts(allProducts.filter(p => p.game === cat));
-                renderGachaPools(allGachaPools.filter(g => g.game === cat));
-            }
-            updateSummaryCounters();
+            refreshStoreDisplay();
         };
 
         function updateCheckoutSummary() {
@@ -2863,9 +3199,12 @@
                 const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
                 return `
                 <div class="flex items-center justify-between gap-2 bg-slate-900/85 p-2 rounded-xl border border-sky-200/20 text-xs">
-                    <span class="text-sky-50 font-medium truncate flex-1 min-w-0">${p.title} (${p.price}฿)${extraCount > 0 ? ` [+${extraCount} รูป]` : ''}</span>
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <img src="${p.image || '1797070975816.jpg'}" alt="" class="w-8 h-8 rounded-lg object-contain bg-black/50 border border-sky-200/20 shrink-0" onerror="this.src='1797070975816.jpg'">
+                        <span class="text-sky-50 font-medium truncate">${p.title} (${p.price}฿)${extraCount > 0 ? ` [+${extraCount} รูป]` : ''}</span>
+                    </div>
                     <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="openEditProductNameModal('${p.id}')" class="bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">แก้ไขชื่อ</button>
+                        <button type="button" onclick="openEditProductModal('${p.id}')" class="bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">แก้ไข</button>
                         <button type="button" onclick="deleteProduct('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">ลบ</button>
                     </div>
                 </div>
