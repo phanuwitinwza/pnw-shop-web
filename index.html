@@ -1239,12 +1239,15 @@
         let currentUserBuyOrders = [];
         let allAdminUsers = [];
         let salesStatsMap = {};
+        let publicStatsData = { totalVisits: 0, totalSold: 0, totalMembers: 0, totalGacha: 0 };
         let legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
         let currentFilter = 'all';
         let isRegisterMode = false;
         let authType = 'user';
         let currentUserBalance = 0;
         let unsubscribeUserDoc = null;
+        let unsubscribeAdminOrders = null;
+        let unsubscribeAdminUsers = null;
         let isMigratingSecrets = false;
 
         let pendingCheckoutItem = null;
@@ -1430,8 +1433,18 @@
             );
         }
 
-        function initLegacyOrdersCounter() {
-            db.collection("orders").onSnapshot((snapshot) => {
+        // โหลด orders ทั้งหมดเฉพาะตอนแอดมินล็อกอิน (ป้องกัน permission-denied สำหรับลูกค้าทั่วไป)
+        function initAdminOrdersCounter() {
+            if (unsubscribeAdminOrders) {
+                unsubscribeAdminOrders();
+                unsubscribeAdminOrders = null;
+            }
+            if (!isCurrentUserAdmin()) {
+                legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
+                return;
+            }
+
+            unsubscribeAdminOrders = db.collection("orders").onSnapshot((snapshot) => {
                 let buyTotal = 0;
                 let gachaTotal = 0;
                 const byTitle = {};
@@ -1520,14 +1533,26 @@
             }
         };
 
+        // อ่านสถิติสาธารณะทั้งหมดจาก site_stats/visitors เพียงจุดเดียว (ปลอดภัยสูงสุดและตรงกันทุกเครื่อง)
         function trackSiteVisitOncePerSession() {
             const visitRef = db.collection("site_stats").doc("visitors");
             const sessionKey = "pnw_visit_counted_v1";
 
             visitRef.onSnapshot((doc) => {
-                const count = doc.exists ? (Number(doc.data().totalVisits) || 0) : 0;
-                const el = document.getElementById('statSiteVisits');
-                if (el) el.innerText = `${count.toLocaleString('th-TH')} ครั้ง`;
+                const data = doc.exists ? (doc.data() || {}) : {};
+                publicStatsData = {
+                    totalVisits: Number(data.totalVisits) || 0,
+                    totalSold: Number(data.totalSold) || 0,
+                    totalMembers: Number(data.totalMembers) || 0,
+                    totalGacha: Number(data.totalGacha) || 0
+                };
+
+                const visitsEl = document.getElementById('statSiteVisits');
+                if (visitsEl) {
+                    visitsEl.innerText = `${publicStatsData.totalVisits.toLocaleString('th-TH')} ครั้ง`;
+                }
+
+                updateSummaryCounters();
             }, () => {});
 
             if (sessionStorage.getItem(sessionKey)) return;
@@ -1546,13 +1571,18 @@
                 });
         }
 
-        function loadRegisteredUsersCount() {
-            db.collection("users").onSnapshot((snapshot) => {
-                const countEl = document.getElementById('statRegisteredUsers');
-                if (countEl) {
-                    countEl.innerText = `${snapshot.size.toLocaleString('th-TH')} คน`;
-                }
+        // โหลดรายชื่อยูสลูกค้าทั้งตารางเฉพาะตอนแอดมินล็อกอิน (ป้องกัน permission-denied สำหรับลูกค้าทั่วไป)
+        function loadAdminUsersList() {
+            if (unsubscribeAdminUsers) {
+                unsubscribeAdminUsers();
+                unsubscribeAdminUsers = null;
+            }
+            if (!isCurrentUserAdmin()) {
+                allAdminUsers = [];
+                return;
+            }
 
+            unsubscribeAdminUsers = db.collection("users").onSnapshot((snapshot) => {
                 allAdminUsers = [];
                 snapshot.forEach((doc) => {
                     allAdminUsers.push({ id: doc.id, ...doc.data() });
@@ -1560,6 +1590,7 @@
                 const badge = document.getElementById('adminUsersCountBadge');
                 if (badge) badge.innerText = allAdminUsers.length;
                 filterAdminUsers();
+                updateSummaryCounters();
             }, () => {});
         }
 
@@ -1653,9 +1684,10 @@
             const availableEl = document.getElementById('statAvailableProducts');
             const totalSoldEl = document.getElementById('statTotalSold');
             const totalGachaEl = document.getElementById('statTotalGacha');
+            const membersEl = document.getElementById('statRegisteredUsers');
 
             if (availableEl) {
-                availableEl.innerText = `${filteredProducts.length} ชิ้น`;
+                availableEl.innerText = `${filteredProducts.length.toLocaleString('th-TH')} ชิ้น`;
             }
 
             let statsBuyCount = 0;
@@ -1671,14 +1703,30 @@
                 }
             });
 
-            const mergedBuyCount = Math.max(statsBuyCount, Number(legacyOrdersCountMap.buyTotal || 0));
-            const mergedGachaCount = Math.max(statsGachaCount, Number(legacyOrdersCountMap.gachaTotal || 0));
+            // รวมยอดจาก site_stats/visitors เป็นค่าหลัก เพื่อให้แอดมินและคนทั่วไปเห็นเลขตรงกัน 100%
+            const mergedBuyCount = Math.max(
+                Number(publicStatsData.totalSold || 0),
+                statsBuyCount,
+                Number(legacyOrdersCountMap.buyTotal || 0)
+            );
+            const mergedGachaCount = Math.max(
+                Number(publicStatsData.totalGacha || 0),
+                statsGachaCount,
+                Number(legacyOrdersCountMap.gachaTotal || 0)
+            );
+            const mergedMembersCount = Math.max(
+                Number(publicStatsData.totalMembers || 0),
+                allAdminUsers.length
+            );
 
             if (totalSoldEl) {
-                totalSoldEl.innerText = `${mergedBuyCount} ชิ้น`;
+                totalSoldEl.innerText = `${mergedBuyCount.toLocaleString('th-TH')} ชิ้น`;
             }
             if (totalGachaEl) {
-                totalGachaEl.innerText = `${mergedGachaCount} ครั้ง`;
+                totalGachaEl.innerText = `${mergedGachaCount.toLocaleString('th-TH')} ครั้ง`;
+            }
+            if (membersEl) {
+                membersEl.innerText = `${mergedMembersCount.toLocaleString('th-TH')} คน`;
             }
         }
 
@@ -1763,8 +1811,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             trackSiteVisitOncePerSession();
-            loadRegisteredUsersCount();
-            initLegacyOrdersCounter();
 
             db.collection("sales_stats").onSnapshot((snapshot) => {
                 salesStatsMap = {};
@@ -1772,7 +1818,7 @@
                     salesStatsMap[doc.id] = doc.data();
                 });
                 filterCategory(currentFilter);
-            });
+            }, () => {});
 
             db.collection("products").onSnapshot((snapshot) => {
                 allProducts = [];
@@ -1791,7 +1837,7 @@
                 if (hasLegacyProductSecret && isCurrentUserAdmin()) {
                     migrateLegacySecretsToVault(false);
                 }
-            });
+            }, () => {});
 
             db.collection("gacha_pools").onSnapshot((snapshot) => {
                 allGachaPools = [];
@@ -1811,7 +1857,7 @@
                 if (hasLegacyPoolRewards && isCurrentUserAdmin()) {
                     migrateLegacySecretsToVault(false);
                 }
-            });
+            }, () => {});
 
             db.collection("promo_codes").onSnapshot((snapshot) => {
                 allPromoCodes = [];
@@ -1819,7 +1865,7 @@
                     allPromoCodes.push({ id: doc.id, ...doc.data() });
                 });
                 renderAdminPromoList(allPromoCodes);
-            });
+            }, () => {});
 
             auth.onAuthStateChanged((user) => {
                 const adminNavBtn = document.getElementById('adminNavBtn');
@@ -1863,15 +1909,19 @@
                             currentUserBalance = 0;
                         }
                         document.getElementById('navBalance').innerText = currentUserBalance.toFixed(2) + ' ฿';
-                    });
+                    }, () => {});
 
                     if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
                         adminNavBtn.classList.remove('hidden');
+                        initAdminOrdersCounter();
+                        loadAdminUsersList();
                         loadPendingTopups();
                         loadAllOrdersForAdmin();
                         migrateLegacySecretsToVault(false);
                     } else {
                         adminNavBtn.classList.add('hidden');
+                        initAdminOrdersCounter();
+                        loadAdminUsersList();
                     }
 
                     if (isTestAcc) {
@@ -1885,6 +1935,9 @@
                 } else {
                     currentUserBalance = 0;
                     currentUserBuyOrders = [];
+                    initAdminOrdersCounter();
+                    loadAdminUsersList();
+                    updateSummaryCounters();
                     document.getElementById('navBalance').innerText = '0.00 ฿';
                     if (settingsInfo) {
                         settingsInfo.innerHTML = `<p class="text-sky-200/75">ยังไม่ได้เข้าสู่ระบบ</p>`;
@@ -2415,7 +2468,7 @@
                         </div>
                     `).join('');
                 }
-            });
+            }, () => {});
         };
 
         window.loadAllOrdersForAdmin = function() {
@@ -2426,7 +2479,7 @@
                 });
                 allAdminOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
                 filterAdminOrders();
-            });
+            }, () => {});
         };
 
         window.filterAdminOrders = function() {
@@ -2608,7 +2661,7 @@
                     `;
                 });
                 container.innerHTML = html;
-            });
+            }, () => {});
         };
 
         window.approveTopup = function(topupId, targetUserId, amount) {
