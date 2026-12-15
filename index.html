@@ -1230,8 +1230,8 @@
 
     <!-- Script ระบบ Firebase & API -->
     <script>
-        const API_BASE_URL = "https://pnw-shop-api.vercel.app";
-        const TEST_ACCOUNT_USERNAME = "pnw_inwza100";
+        const API_BASE_URL = "https://pnw-shop-api.vercel.app";[span_1](start_span)[span_1](end_span)
+        const TEST_ACCOUNT_USERNAME = "pnw_inwza100";[span_2](start_span)[span_2](end_span)
 
         const firebaseConfig = {
             apiKey: "AIzaSyBKM5mtvwCpQskz84ul-W-K2xXL6fJ-sJI",
@@ -1655,6 +1655,7 @@
             }
         };
 
+        // นับยอดเข้าชมผ่าน Backend API (/api/visit) เพื่อความปลอดภัยสูงสุด
         function trackSiteVisitOncePerSession() {
             const visitRef = db.collection("site_stats").doc("visitors");
             const sessionKey = "pnw_visit_counted_v1";
@@ -1668,16 +1669,17 @@
             if (sessionStorage.getItem(sessionKey)) return;
             sessionStorage.setItem(sessionKey, "1");
 
-            db.runTransaction(async (t) => {
-                const snap = await t.get(visitRef);
-                const current = snap.exists ? (Number(snap.data().totalVisits) || 0) : 0;
-                t.set(visitRef, {
-                    totalVisits: current + 1,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
-            }).catch(() => {
-                sessionStorage.removeItem(sessionKey);
-            });
+            fetch(`${API_BASE_URL}/api/visit`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            })
+                .then((res) => {
+                    if (!res.ok) throw new Error("Visit request failed");
+                    return res.json();
+                })
+                .catch(() => {
+                    sessionStorage.removeItem(sessionKey);
+                });
         }
 
         function loadRegisteredUsersCount() {
@@ -3182,3 +3184,4 @@
     </script>
 </body>
 </html>
+
