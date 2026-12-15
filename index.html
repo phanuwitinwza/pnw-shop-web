@@ -634,10 +634,10 @@
                     </button>
                     <div id="admin-box-orders" class="hidden p-3.5 border-t border-sky-200/15">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[11px] text-sky-200/75">ค้นหาและตรวจสอบรายการย้อนหลัง</span>
+                            <span class="text-[11px] text-sky-200/75">ค้นหาและตรวจสอบรายการย้อนหลัง (กดดูรูปไอดีได้)</span>
                             <input type="text" id="adminOrderSearch" oninput="filterAdminOrders()" class="bg-slate-900/90 border border-sky-200/25 rounded-lg px-2.5 py-1 text-[11px] text-sky-50 w-full sm:w-48" placeholder="ค้นหาคนซื้อ / ชื่อรายการ...">
                         </div>
-                        <div id="adminAllOrdersList" class="space-y-2 max-h-60 overflow-y-auto">
+                        <div id="adminAllOrdersList" class="space-y-2 max-h-72 overflow-y-auto">
                             <p class="text-[11px] text-sky-200/65 text-center py-3">กำลังโหลดประวัติการสั่งซื้อ...</p>
                         </div>
                     </div>
@@ -1233,9 +1233,11 @@
 
         const ADMIN_EMAIL = "phanuwithitachard1@gmail.com";
         let allProducts = [];
+        let archivedProducts = [];
         let allGachaPools = [];
         let allPromoCodes = [];
         let allAdminOrders = [];
+        let currentUserBuyOrders = [];
         let allAdminUsers = [];
         let salesStatsMap = {};
         let legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
@@ -1249,6 +1251,9 @@
         let pendingCheckoutItem = null;
         let appliedPromo = null;
         let editingProductId = null;
+
+        // เก็บข้อมูลออเดอร์ไว้สำหรับเปิดกล่องรูปไอดี
+        window.__orderImageRegistry = {};
 
         // ระบบเปิด/ปิดหน้าต่างดูรูปเต็ม (Lightbox)
         window.openImageLightbox = function(src, caption = '') {
@@ -1276,6 +1281,148 @@
                 closeEditProductNameModal();
             }
         });
+
+        // ดึงรูปภาพของไอดีในประวัติการซื้อ (รองรับทั้งออเดอร์ใหม่ และไอดีที่ขายไปแล้ว)
+        function getOrderImages(order) {
+            const imgs = [];
+            const pushUnique = (src) => {
+                if (src && typeof src === 'string' && !imgs.includes(src)) {
+                    imgs.push(src);
+                }
+            };
+
+            // 1. รูปที่บันทึกมากับออเดอร์โดยตรง
+            if (order?.productImage) pushUnique(order.productImage);
+            if (Array.isArray(order?.productExtraImages)) {
+                order.productExtraImages.forEach(pushUnique);
+            }
+
+            // 2. ค้นหาจากคลังสินค้าที่ขายไปแล้ว (product_archives)
+            if (imgs.length === 0 && archivedProducts.length > 0) {
+                const arch = archivedProducts.find(a =>
+                    (order?.productId && a.productId === order.productId) ||
+                    (order?.title && a.title === order.title)
+                );
+                if (arch) {
+                    pushUnique(arch.image);
+                    if (Array.isArray(arch.extraImages)) arch.extraImages.forEach(pushUnique);
+                }
+            }
+
+            // 3. ค้นหาจากสินค้าที่ยังวางขายอยู่ (เผื่อชื่อตรงกัน)
+            if (imgs.length === 0 && Array.isArray(allProducts) && order?.title) {
+                const matched = allProducts.find(p => p.title === order.title);
+                if (matched) {
+                    pushUnique(matched.image);
+                    if (Array.isArray(matched.extraImages)) matched.extraImages.forEach(pushUnique);
+                }
+            }
+
+            // 4. ค้นหาจากออเดอร์อื่นที่ชื่อรายการเดียวกันแล้วมีรูป
+            if (imgs.length === 0 && order?.title) {
+                const poolOrders = [...allAdminOrders, ...currentUserBuyOrders];
+                const sameTitleOrder = poolOrders.find(o =>
+                    o.title === order.title &&
+                    (o.productImage || (Array.isArray(o.productExtraImages) && o.productExtraImages.length > 0))
+                );
+                if (sameTitleOrder) {
+                    pushUnique(sameTitleOrder.productImage);
+                    if (Array.isArray(sameTitleOrder.productExtraImages)) {
+                        sameTitleOrder.productExtraImages.forEach(pushUnique);
+                    }
+                }
+            }
+
+            return imgs;
+        }
+
+        // เปิด/ปิดกล่องรูปไอดีในประวัติการซื้อ (พับซ่อนเพื่อประหยัดพื้นที่)
+        window.toggleOrderImageBox = function(boxId, orderKey) {
+            const box = document.getElementById(boxId);
+            const labelEl = document.getElementById(`${boxId}-label`);
+            if (!box) return;
+
+            const isHidden = box.classList.contains('hidden');
+            const order = window.__orderImageRegistry?.[orderKey];
+            const imgs = getOrderImages(order);
+
+            if (!isHidden) {
+                box.classList.add('hidden');
+                if (labelEl) {
+                    labelEl.innerText = imgs.length > 0 ? `ดูรูปไอดี (${imgs.length} รูป)` : 'ดูรูปไอดี';
+                }
+                return;
+            }
+
+            if (imgs.length === 0) {
+                box.innerHTML = `<p class="text-[11px] text-sky-200/65 py-1">รายการนี้เป็นไอดีเก่าที่ขายไปแล้วก่อนเพิ่มระบบเก็บรูป (ยังไม่มีรูปแนบไว้)</p>`;
+            } else {
+                const safeTitle = String(order?.title || 'รูปไอดี').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                box.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        ${imgs.map((src, idx) => `
+                            <div class="relative bg-slate-900/95 border border-sky-200/20 rounded-xl p-1.5 flex flex-col items-center">
+                                <button type="button" onclick="openImageLightbox('${src}', '${safeTitle} — รูปที่ ${idx + 1}')" title="ขยายรูปเต็ม" aria-label="ขยายรูปเต็ม" class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-slate-950/85 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-[10px] shadow transition">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </button>
+                                <img src="${src}" onclick="openImageLightbox('${src}', '${safeTitle} — รูปที่ ${idx + 1}')" class="w-full h-24 object-contain rounded-lg bg-black/50 cursor-pointer" alt="รูปไอดี ${idx + 1}" onerror="this.src='1797070975816.jpg'">
+                                <span class="text-[10px] text-sky-200/75 mt-1">รูปที่ ${idx + 1}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            box.classList.remove('hidden');
+            if (labelEl) {
+                labelEl.innerText = 'ซ่อนรูปไอดี';
+            }
+        };
+
+        // แอดมินอัปโหลดรูปย้อนหลังให้ไอดีที่ขายออกไปแล้ว
+        window.attachPastOrderImages = function(orderId) {
+            if (!isCurrentUserAdmin() || !orderId) return;
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.multiple = true;
+            input.onchange = async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (files.length === 0) return;
+
+                try {
+                    const compressed = [];
+                    for (const file of files.slice(0, 6)) {
+                        const b64 = await processImageFile(file, 960, 0.78);
+                        compressed.push(b64);
+                    }
+                    const mainImg = compressed[0];
+                    const extraImgs = compressed.slice(1);
+
+                    await db.collection("orders").doc(orderId).update({
+                        productImage: mainImg,
+                        productExtraImages: extraImgs
+                    });
+
+                    const targetOrder = allAdminOrders.find(o => o.id === orderId);
+                    if (targetOrder && targetOrder.title) {
+                        const archId = targetOrder.productId || makeStatDocId(targetOrder.title);
+                        await db.collection("product_archives").doc(archId).set({
+                            productId: targetOrder.productId || archId,
+                            title: targetOrder.title,
+                            image: mainImg,
+                            extraImages: extraImgs,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    }
+
+                    alert(`บันทึกรูปไอดี (${compressed.length} รูป) ให้รายการนี้เรียบร้อยแล้ว!`);
+                } catch (err) {
+                    alert('อัปโหลดรูปย้อนหลังไม่สำเร็จ: ' + err.message);
+                }
+            };
+            input.click();
+        };
 
         // ระบบแก้ไขชื่อไอดีที่ลงขายไปแล้ว
         window.openEditProductNameModal = function(productId) {
@@ -1691,6 +1838,20 @@
             loadRegisteredUsersCount();
             initLegacyOrdersCounter();
 
+            // โหลดคลังรูปสินค้าที่ขายออกไปแล้ว
+            db.collection("product_archives").onSnapshot((snapshot) => {
+                archivedProducts = [];
+                snapshot.forEach((doc) => {
+                    archivedProducts.push({ id: doc.id, ...doc.data() });
+                });
+                if (currentUserBuyOrders.length > 0) {
+                    renderUserBuyOrdersList(currentUserBuyOrders);
+                }
+                if (allAdminOrders.length > 0) {
+                    filterAdminOrders();
+                }
+            }, () => {});
+
             db.collection("sales_stats").onSnapshot((snapshot) => {
                 salesStatsMap = {};
                 snapshot.forEach((doc) => {
@@ -1809,6 +1970,7 @@
                     }
                 } else {
                     currentUserBalance = 0;
+                    currentUserBuyOrders = [];
                     document.getElementById('navBalance').innerText = '0.00 ฿';
                     if (settingsInfo) {
                         settingsInfo.innerHTML = `<p class="text-sky-200/75">ยังไม่ได้เข้าสู่ระบบ</p>`;
@@ -2260,6 +2422,45 @@
             }
         };
 
+        function renderUserBuyOrdersList(buyOrders) {
+            const buyContainer = document.getElementById('myOrdersList');
+            if (!buyContainer) return;
+
+            if (!buyOrders || buyOrders.length === 0) {
+                buyContainer.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการซื้อสินค้า</p>`;
+                return;
+            }
+
+            buyContainer.innerHTML = buyOrders.map((o, idx) => {
+                const orderKey = `user_buy_${o.id || idx}`;
+                window.__orderImageRegistry[orderKey] = o;
+                const boxId = `order-img-box-${orderKey}`;
+                const imgs = getOrderImages(o);
+                const dateStr = o.createdAt ? new Date(o.createdAt.toMillis()).toLocaleString('th-TH') : '';
+
+                const imageToggleHtml = imgs.length > 0 ? `
+                    <div class="pt-1.5">
+                        <button type="button" onclick="toggleOrderImageBox('${boxId}', '${orderKey}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
+                            <i class="fa-regular fa-image"></i>
+                            <span id="${boxId}-label">ดูรูปไอดี (${imgs.length} รูป)</span>
+                        </button>
+                        <div id="${boxId}" class="hidden mt-1.5 bg-slate-900/90 border border-sky-200/20 rounded-xl p-2"></div>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-slate-950/75 p-3 rounded-xl border border-sky-200/20 text-xs mb-2">
+                        <div class="flex flex-wrap justify-between items-center gap-1">
+                            <p class="font-bold text-sky-50">${o.title} (${o.price} ฿)${o.promoCode ? ` <span class="text-emerald-300 font-normal">[โค้ด ${o.promoCode}]</span>` : ''}</p>
+                            ${dateStr ? `<span class="text-[10px] text-sky-100/55">${dateStr}</span>` : ''}
+                        </div>
+                        <p class="font-mono text-emerald-300 font-semibold text-[11px] select-all mt-1">รหัสลับ: ${o.secret}</p>
+                        ${imageToggleHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
         window.loadUserOrders = function(userId) {
             if (isTestAccountUser()) {
                 document.getElementById('myOrdersList').innerHTML = `<p class="text-amber-200/80 text-xs text-center py-6">บัญชีเทสไม่บันทึกประวัติการซื้อ</p>`;
@@ -2270,14 +2471,13 @@
             }
 
             db.collection("orders").where("userId", "==", userId).onSnapshot((snapshot) => {
-                const buyContainer = document.getElementById('myOrdersList');
                 const gachaContainer = document.getElementById('myGachaList');
 
                 let buyOrders = [];
                 let gachaOrders = [];
 
                 snapshot.forEach((doc) => {
-                    const data = doc.data();
+                    const data = { id: doc.id, ...doc.data() };
                     if (data.type === 'gacha') {
                         gachaOrders.push(data);
                     } else {
@@ -2288,19 +2488,11 @@
                 buyOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
                 gachaOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
 
+                currentUserBuyOrders = buyOrders;
                 document.getElementById('buyCountBadge').innerText = buyOrders.length;
                 document.getElementById('gachaCountBadge').innerText = gachaOrders.length;
 
-                if (buyOrders.length === 0) {
-                    buyContainer.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการซื้อสินค้า</p>`;
-                } else {
-                    buyContainer.innerHTML = buyOrders.map(o => `
-                        <div class="bg-slate-950/75 p-3 rounded-xl border border-sky-200/20 text-xs mb-2">
-                            <p class="font-bold text-sky-50">${o.title} (${o.price} ฿)${o.promoCode ? ` <span class="text-emerald-300 font-normal">[โค้ด ${o.promoCode}]</span>` : ''}</p>
-                            <p class="font-mono text-emerald-300 font-semibold text-[11px] select-all mt-1">รหัสลับ: ${o.secret}</p>
-                        </div>
-                    `).join('');
-                }
+                renderUserBuyOrdersList(buyOrders);
 
                 if (gachaOrders.length === 0) {
                     gachaContainer.innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการสุ่ม</p>`;
@@ -2322,12 +2514,13 @@
                     allAdminOrders.push({ id: doc.id, ...doc.data() });
                 });
                 allAdminOrders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-                renderAdminAllOrders(allAdminOrders);
+                filterAdminOrders();
             });
         };
 
         window.filterAdminOrders = function() {
-            const keyword = document.getElementById('adminOrderSearch').value.toLowerCase().trim();
+            const searchEl = document.getElementById('adminOrderSearch');
+            const keyword = searchEl ? searchEl.value.toLowerCase().trim() : '';
             if (!keyword) {
                 renderAdminAllOrders(allAdminOrders);
                 return;
@@ -2343,13 +2536,46 @@
 
         window.renderAdminAllOrders = function(list) {
             const container = document.getElementById('adminAllOrdersList');
+            if (!container) return;
             if (list.length === 0) {
                 container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-3">ยังไม่มีประวัติการซื้อสินค้า</p>`;
                 return;
             }
-            container.innerHTML = list.map(o => {
+            container.innerHTML = list.map((o, idx) => {
                 const dateStr = o.createdAt ? new Date(o.createdAt.toMillis()).toLocaleString('th-TH') : 'เมื่อสักครู่';
                 const buyerDisplay = o.buyerName || (o.userEmail ? o.userEmail.split('@')[0] : 'ไม่ระบุชื่อ');
+                const isGacha = o.type === 'gacha';
+                const orderKey = `admin_order_${o.id || idx}`;
+                window.__orderImageRegistry[orderKey] = o;
+                const boxId = `order-img-box-${orderKey}`;
+                const imgs = getOrderImages(o);
+
+                let imageControlsHtml = '';
+                if (!isGacha) {
+                    if (imgs.length > 0) {
+                        imageControlsHtml = `
+                            <div class="pt-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="toggleOrderImageBox('${boxId}', '${orderKey}')" class="inline-flex items-center gap-1.5 bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                        <i class="fa-regular fa-image"></i>
+                                        <span id="${boxId}-label">ดูรูปไอดี (${imgs.length} รูป)</span>
+                                    </button>
+                                    ${o.id ? `<button type="button" onclick="attachPastOrderImages('${o.id}')" class="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 text-sky-100/85 border border-sky-200/20 px-2 py-1 rounded-lg text-[10px] transition"><i class="fa-solid fa-pen"></i> แก้ไขรูป</button>` : ''}
+                                </div>
+                                <div id="${boxId}" class="hidden mt-1.5 bg-slate-950/90 border border-sky-200/20 rounded-xl p-2"></div>
+                            </div>
+                        `;
+                    } else if (o.id) {
+                        imageControlsHtml = `
+                            <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="attachPastOrderImages('${o.id}')" class="inline-flex items-center gap-1.5 bg-amber-300/15 hover:bg-amber-300/25 text-amber-200 border border-amber-300/35 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> + แนบรูปย้อนหลัง (ไอดีที่ขายไปแล้ว)
+                                </button>
+                            </div>
+                        `;
+                    }
+                }
+
                 return `
                     <div class="bg-slate-900/90 p-2.5 rounded-xl border border-sky-200/20 text-xs space-y-1">
                         <div class="flex flex-wrap justify-between items-center gap-1">
@@ -2361,6 +2587,7 @@
                         </div>
                         <p class="text-sky-50">รายการ: <span class="font-bold">${o.title}</span> (${o.price} ฿)${o.promoCode ? ` <span class="text-emerald-300">[โค้ด ${o.promoCode}]</span>` : ''}</p>
                         <p class="font-mono text-[11px] text-emerald-300 font-semibold bg-slate-950/80 px-2 py-1 rounded border border-sky-200/15 break-all select-all">รหัสลับ: ${o.secret}</p>
+                        ${imageControlsHtml}
                     </div>
                 `;
             }).join('');
@@ -2785,4 +3012,4 @@
         window.closeTopupModal = () => document.getElementById('topupModal').classList.add('hidden');
     </script>
 </body>
-</html>
+    </html>
