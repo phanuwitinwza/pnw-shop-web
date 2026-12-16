@@ -1502,6 +1502,24 @@
             ranger: 2
         };
 
+        const GAME_SECTION_META = {
+            rov: {
+                title: 'หมวดเกม RoV',
+                badge: 'ROV',
+                icon: 'fa-solid fa-shield-halved'
+            },
+            opbr: {
+                title: 'หมวดเกม One Piece Bounty Rush',
+                badge: 'OPBR',
+                icon: 'fa-solid fa-anchor'
+            },
+            ranger: {
+                title: 'หมวดเกม LINE Rangers',
+                badge: 'RANGERS',
+                icon: 'fa-solid fa-rocket'
+            }
+        };
+
         const SORT_OPTION_LABELS = {
             newest: 'รายการไอดีล่าสุด',
             oldest: 'รายการไอดีเก่าสุด',
@@ -1510,6 +1528,55 @@
         };
 
         window.__orderImageRegistry = {};
+
+        async function callAdminSaveApi(payload) {
+            const user = auth.currentUser;
+            if (!user) throw new Error('กรุณาเข้าสู่ระบบบัญชีแอดมินก่อน');
+            const token = await user.getIdToken();
+            const res = await fetch(`${API_BASE_URL}/api/admin-save`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.message || 'บันทึกข้อมูลผ่านหลังบ้านไม่สำเร็จ');
+            }
+            return data;
+        }
+
+        function buildGameDividerHtml(gameKey, itemCount, isGacha = false) {
+            const key = String(gameKey || '').toLowerCase();
+            const meta = GAME_SECTION_META[key] || {
+                title: `หมวดเกม ${String(gameKey || 'ทั่วไป').toUpperCase()}`,
+                badge: String(gameKey || 'GAME').toUpperCase(),
+                icon: isGacha ? 'fa-solid fa-dice' : 'fa-solid fa-gamepad'
+            };
+            const unitText = isGacha ? 'ตู้' : 'รายการ';
+            const accentClass = isGacha
+                ? 'border-amber-200/35 text-amber-200'
+                : 'border-sky-200/30 text-sky-100';
+            const pillClass = isGacha
+                ? 'bg-amber-300 text-slate-950'
+                : 'bg-sky-200 text-slate-950';
+
+            return `
+                <div class="col-span-full mt-2 first:mt-0 mb-0.5 glass-panel border ${accentClass} rounded-2xl px-3.5 py-2.5 shadow-lg flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="${pillClass} text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">${meta.badge}</span>
+                        <p class="text-xs sm:text-sm font-extrabold truncate">
+                            <i class="${meta.icon} mr-1.5 opacity-90"></i>${meta.title}
+                        </p>
+                    </div>
+                    <span class="text-[11px] font-bold bg-slate-950/80 border border-sky-200/20 text-sky-200 px-2.5 py-0.5 rounded-full shrink-0">
+                        ${itemCount} ${unitText}
+                    </span>
+                </div>
+            `;
+        }
 
         function escapeJsSingleQuote(str) {
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
@@ -2148,10 +2215,11 @@
                     if (Object.prototype.hasOwnProperty.call(data, 'secret')) {
                         const legacySecret = String(data.secret || '').trim();
                         if (legacySecret) {
-                            await db.collection("product_secrets").doc(doc.id).set({
-                                secret: legacySecret,
-                                migratedAt: firebase.firestore.FieldValue.serverTimestamp()
-                            }, { merge: true });
+                            await callAdminSaveApi({
+                                action: 'migrate_product_secret',
+                                productId: doc.id,
+                                secret: legacySecret
+                            });
                         }
                         await db.collection("products").doc(doc.id).update({
                             secret: firebase.firestore.FieldValue.delete()
@@ -2165,10 +2233,11 @@
                     const data = doc.data();
                     if (Object.prototype.hasOwnProperty.call(data, 'rewards')) {
                         const legacyRewards = Array.isArray(data.rewards) ? data.rewards : [];
-                        await db.collection("gacha_secrets").doc(doc.id).set({
-                            rewards: legacyRewards,
-                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                        }, { merge: true });
+                        await callAdminSaveApi({
+                            action: 'save_gacha_secret',
+                            poolId: doc.id,
+                            rewards: legacyRewards
+                        });
                         await db.collection("gacha_pools").doc(doc.id).update({
                             remainingCount: legacyRewards.length,
                             rewards: firebase.firestore.FieldValue.delete()
@@ -2643,13 +2712,31 @@
                 container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-6 text-xs">${emptyText}</p>`;
                 return;
             }
+
+            const gameCounts = {};
+            list.forEach(item => {
+                const gKey = String(item.game || 'other').toLowerCase();
+                gameCounts[gKey] = (gameCounts[gKey] || 0) + 1;
+            });
+
+            let lastGameKey = null;
+            const showDividers = currentFilter === 'all';
+
             container.innerHTML = list.map(g => {
+                const gKey = String(g.game || 'other').toLowerCase();
+                let dividerHtml = '';
+                if (showDividers && gKey !== lastGameKey) {
+                    dividerHtml = buildGameDividerHtml(gKey, gameCounts[gKey] || 1, true);
+                    lastGameKey = gKey;
+                }
+
                 const remaining = getGachaRemainingCount(g);
                 const soldCount = getSoldCount(g.title);
                 const imgSrc = g.image || '1797070975816.jpg';
                 const safeTitle = escapeJsSingleQuote(g.title || '');
                 const subLabel = getSubCategoryLabel(g.game, inferSubCategory(g));
                 return `
+                ${dividerHtml}
                 <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
                     <div class="h-32 sm:h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
                         <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
@@ -2835,7 +2922,24 @@
                 container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">${emptyText}</p>`;
                 return;
             }
+
+            const gameCounts = {};
+            list.forEach(item => {
+                const gKey = String(item.game || 'other').toLowerCase();
+                gameCounts[gKey] = (gameCounts[gKey] || 0) + 1;
+            });
+
+            let lastGameKey = null;
+            const showDividers = currentFilter === 'all';
+
             container.innerHTML = list.map(p => {
+                const gKey = String(p.game || 'other').toLowerCase();
+                let dividerHtml = '';
+                if (showDividers && gKey !== lastGameKey) {
+                    dividerHtml = buildGameDividerHtml(gKey, gameCounts[gKey] || 1, false);
+                    lastGameKey = gKey;
+                }
+
                 const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
                 const totalPhotos = 1 + extraCount;
                 const soldCount = getProductCardSoldCount(p);
@@ -2848,6 +2952,7 @@
                     : '';
 
                 return `
+                ${dividerHtml}
                 <div class="glass-panel border border-sky-200/25 hover:border-sky-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
                     <div class="h-32 sm:h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
                         <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
@@ -3419,9 +3524,10 @@
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
-                await db.collection("gacha_secrets").doc(poolDocRef.id).set({
-                    rewards,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                await callAdminSaveApi({
+                    action: 'save_gacha_secret',
+                    poolId: poolDocRef.id,
+                    rewards
                 });
 
                 document.getElementById('gachaTitleInput').value = '';
@@ -3454,10 +3560,13 @@
             }).join('');
         };
 
-        window.deleteGachaPool = function(poolId) {
-            if (confirm('ยืนยันการลบตู้สุ่มนี้?')) {
-                db.collection("gacha_pools").doc(poolId).delete();
-                db.collection("gacha_secrets").doc(poolId).delete().catch(() => {});
+        window.deleteGachaPool = async function(poolId) {
+            if (!confirm('ยืนยันการลบตู้สุ่มนี้?')) return;
+            try {
+                await db.collection("gacha_pools").doc(poolId).delete();
+                await callAdminSaveApi({ action: 'delete_gacha_secret', poolId }).catch(() => {});
+            } catch (err) {
+                alert('ลบตู้สุ่มไม่สำเร็จ: ' + err.message);
             }
         };
 
@@ -3554,25 +3663,24 @@
 
                 const extraImages = [];
                 if (extraInput.files && extraInput.files.length > 0) {
+                    const maxDim = extraInput.files.length >= 4 ? 960 : 1200;
+                    const imgQuality = extraInput.files.length >= 4 ? 0.72 : 0.8;
                     for (let i = 0; i < extraInput.files.length; i++) {
-                        const processed = await processImageFile(extraInput.files[i], 1280, 0.82);
+                        const processed = await processImageFile(extraInput.files[i], maxDim, imgQuality);
                         extraImages.push(processed);
                     }
                 }
 
-                const prodDocRef = await db.collection("products").add({
+                await callAdminSaveApi({
+                    action: 'add_product',
                     title,
                     game,
                     subCategory,
                     price,
                     image: mainImage,
+                    images: extraImages,
                     extraImages,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
-
-                await db.collection("product_secrets").doc(prodDocRef.id).set({
-                    secret,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    secret
                 });
 
                 document.getElementById('adminTitle').value = '';
@@ -3589,11 +3697,14 @@
             }
         };
 
-        window.deleteProduct = function(id) {
-            if (confirm('ยืนยันการลบสินค้านี้?')) {
-                db.collection("products").doc(id).delete();
-                db.collection("product_secrets").doc(id).delete().catch(() => {});
+        window.deleteProduct = async function(id) {
+            if (!confirm('ยืนยันการลบสินค้านี้?')) return;
+            try {
+                await db.collection("products").doc(id).delete();
+                await callAdminSaveApi({ action: 'delete_product_secret', productId: id }).catch(() => {});
                 alert('ลบสินค้าสำเร็จ!');
+            } catch (err) {
+                alert('ลบสินค้าไม่สำเร็จ: ' + err.message);
             }
         };
 
