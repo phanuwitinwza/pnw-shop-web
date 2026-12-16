@@ -7,7 +7,7 @@
     
     <link rel="icon" type="image/jpeg" href="1797070975816.jpg">
     <meta property="og:title" content="PNW Shop - ร้านค้าไอดีเกมอัตโนมัติ 24 ชม." />
-    <meta property="og:description" content="จำหน่ายไอดีเกม RoV, LINE Rangers และ One Piece Bounty Rush ระบบเติมเงินและรับรหัสอัตโนมัติ" />
+    <meta property="og:description" content="จำหน่ายไอดีเกม RoV, One Piece Bounty Rush และ LINE Rangers ระบบเติมเงินและรับรหัสอัตโนมัติ" />
     <meta property="og:image" content="https://pnw-shop.vercel.app/1797070975816.jpg" />
     <meta property="og:url" content="https://pnw-shop.vercel.app/" />
     <meta property="og:type" content="website" />
@@ -168,27 +168,38 @@
         </div>
     </header>
 
-    <!-- Hero Banner -->
+    <!-- Hero Banner: เรียง RoV -> Opbr -> Lrg -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
             <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
+                <!-- สไลด์ 0: RoV -->
                 <div class="pnw-hero-slide is-active" data-slide-index="0">
-                    <img class="pnw-hero-base" src="1797070817690.jpg" alt="PNW Shop LRG Overlord" onerror="this.onerror=null;this.src='1797070975816.jpg';">
-                </div>
-                <div class="pnw-hero-slide" data-slide-index="1">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_layered_poster.png">
                         <source src="pnw_shop_banner_layered.webm" type="video/webm">
                         <source src="pnw_shop_banner_layered.mp4" type="video/mp4">
                         <img class="pnw-hero-base" src="pnw_shop_banner_layered_poster.png" alt="PNW Shop RoV">
                     </video>
                 </div>
-                <div class="pnw-hero-slide" data-slide-index="2">
+                <!-- สไลด์ 1: Opbr (One Piece BR) -->
+                <div class="pnw-hero-slide" data-slide-index="1">
                     <img class="pnw-hero-base" src="pnw_shop_banner_shanks2.jpg" alt="PNW Shop One Piece BR" onerror="this.onerror=null;this.src='1797070975816.jpg';">
                 </div>
+                <!-- สไลด์ 2: Lrg (LINE Rangers Overlord) -->
+                <div class="pnw-hero-slide" data-slide-index="2">
+                    <img class="pnw-hero-base" src="1797070817690.jpg" alt="PNW Shop LRG Overlord" onerror="this.onerror=null;this.src='1797070975816.jpg';">
+                </div>
+
+                <!-- ปุ่มลูกศรกดเลื่อนแบนเนอร์ -->
+                <button type="button" onclick="stepHeroBanner(-1)" aria-label="แบนเนอร์ก่อนหน้า" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-xs sm:text-sm shadow-lg backdrop-blur transition active:scale-95">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="stepHeroBanner(1)" aria-label="แบนเนอร์ถัดไป" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-xs sm:text-sm shadow-lg backdrop-blur transition active:scale-95">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
 
                 <div id="bannerModeBadge" class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 z-10 bg-slate-950/80 backdrop-blur border border-sky-200/25 text-sky-100 text-[10px] font-bold px-2.5 py-1 rounded-full">
                     <i id="bannerModeIcon" class="fa-solid fa-rotate text-sky-300"></i>
-                    <span id="bannerModeText">ออโต้ 3 แบนเนอร์</span>
+                    <span id="bannerModeText">ออโต้ 3 แบนเนอร์ (15 วิ)</span>
                 </div>
             </div>
             <div id="bannerDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
@@ -249,13 +260,13 @@
             </div>
         </div>
 
-        <!-- หมวดหมู่ + ค้นหา + เรียงลำดับ -->
+        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + ค้นหา + เรียงลำดับ -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
-                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
                 <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
+                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
             </div>
 
             <div class="flex items-center gap-1.5 w-full">
@@ -332,13 +343,13 @@
             <span id="gachaPoolCount" class="text-xs font-bold glass-panel px-3 py-1.5 rounded-full text-amber-200 border border-amber-200/30 shrink-0">0 ตู้</span>
         </div>
 
-        <!-- หมวดหมู่ + ค้นหา + เรียงลำดับ ในหน้าตู้สุ่ม -->
+        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + ค้นหา + เรียงลำดับ ในหน้าตู้สุ่ม -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
-                <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
                 <button onclick="filterCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
+                <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
             </div>
 
             <div class="flex items-center gap-1.5 w-full">
@@ -735,8 +746,8 @@
                             <input type="text" id="gachaTitleInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อตู้สุ่ม เช่น กล่องสุ่มไอดี RoV">
                             <select id="gachaGameInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
                                 <option value="rov">RoV</option>
-                                <option value="ranger">LINE Rangers</option>
                                 <option value="opbr">One Piece BR</option>
+                                <option value="ranger">LINE Rangers</option>
                             </select>
                             <input type="number" id="gachaPriceInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคาต่อครั้ง (บาท)">
                             <div>
@@ -762,8 +773,8 @@
                             <input type="text" id="adminTitle" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อสินค้า เช่น RoV 50 สกิน">
                             <select id="adminGame" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
                                 <option value="rov">RoV</option>
-                                <option value="ranger">LINE Rangers</option>
                                 <option value="opbr">One Piece BR</option>
+                                <option value="ranger">LINE Rangers</option>
                             </select>
                             <input type="number" id="adminPrice" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคา (บาท)">
                             <div>
@@ -868,22 +879,22 @@
         </div>
     </div>
 
-    <!-- Script ระบบแบนเนอร์นิ่ง -->
+    <!-- Script ระบบแบนเนอร์นิ่ง: เรียง RoV -> Opbr -> Lrg, สลับทุก 15 วิ, มีปุ่มลูกศรเลื่อน -->
     <script>
         (function initHeroBannerController() {
             const AUTO_BANNERS = [
-                { index: 0, label: 'LRG Overlord' },
-                { index: 1, label: 'RoV' },
-                { index: 2, label: 'One Piece BR' }
+                { index: 0, label: 'RoV' },
+                { index: 1, label: 'One Piece BR' },
+                { index: 2, label: 'LRG Overlord' }
             ];
 
             const CATEGORY_LOCK_SLIDES = {
-                rov: { index: 1, label: 'ล็อคหมวด RoV' },
-                opbr: { index: 2, label: 'ล็อคหมวด One Piece' },
-                ranger: { index: 0, label: 'หมวด Rangers' }
+                rov: { index: 0, label: 'ล็อคหมวด RoV' },
+                opbr: { index: 1, label: 'ล็อคหมวด One Piece' },
+                ranger: { index: 2, label: 'ล็อคหมวด Rangers' }
             };
 
-            const AUTO_INTERVAL_MS = 4800;
+            const AUTO_INTERVAL_MS = 15000;
 
             let autoIndex = 0;
             let autoTimer = null;
@@ -951,8 +962,29 @@
             }
 
             window.selectAutoBanner = function(index) {
-                if (activeCategory !== 'all') return;
+                activeCategory = 'all';
+                if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
+                if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์ (15 วิ)';
                 autoIndex = ((index % AUTO_BANNERS.length) + AUTO_BANNERS.length) % AUTO_BANNERS.length;
+                showSlide(AUTO_BANNERS[autoIndex].index);
+                renderDots();
+                startAutoLoop();
+            };
+
+            window.stepHeroBanner = function(delta) {
+                if (activeCategory !== 'all') {
+                    const locked = CATEGORY_LOCK_SLIDES[activeCategory];
+                    const currentBannerIdx = locked
+                        ? AUTO_BANNERS.findIndex(b => b.index === locked.index)
+                        : autoIndex;
+                    const baseIdx = currentBannerIdx >= 0 ? currentBannerIdx : autoIndex;
+                    activeCategory = 'all';
+                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
+                    if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์ (15 วิ)';
+                    autoIndex = ((baseIdx + delta) % AUTO_BANNERS.length + AUTO_BANNERS.length) % AUTO_BANNERS.length;
+                } else {
+                    autoIndex = ((autoIndex + delta) % AUTO_BANNERS.length + AUTO_BANNERS.length) % AUTO_BANNERS.length;
+                }
                 showSlide(AUTO_BANNERS[autoIndex].index);
                 renderDots();
                 startAutoLoop();
@@ -963,7 +995,7 @@
 
                 if (activeCategory === 'all') {
                     if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
-                    if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์';
+                    if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์ (15 วิ)';
                     showSlide(AUTO_BANNERS[autoIndex].index);
                     renderDots();
                     startAutoLoop();
@@ -1428,6 +1460,12 @@
         let appliedPromo = null;
         let editingProductId = null;
 
+        const GAME_DISPLAY_ORDER = {
+            rov: 0,
+            opbr: 1,
+            ranger: 2
+        };
+
         const SORT_OPTION_LABELS = {
             newest: 'รายการไอดีล่าสุด',
             oldest: 'รายการไอดีเก่าสุด',
@@ -1508,7 +1546,7 @@
         };
 
         function syncCategoryButtonsUI() {
-            const cats = ['all', 'rov', 'ranger', 'opbr'];
+            const cats = ['all', 'rov', 'opbr', 'ranger'];
             cats.forEach((c) => {
                 const isSelected = c === currentFilter;
                 const mainBtn = document.getElementById(`btn-cat-${c}`);
@@ -1557,6 +1595,12 @@
             }
 
             list.sort((a, b) => {
+                if (currentFilter === 'all') {
+                    const rankA = Object.prototype.hasOwnProperty.call(GAME_DISPLAY_ORDER, a.game) ? GAME_DISPLAY_ORDER[a.game] : 99;
+                    const rankB = Object.prototype.hasOwnProperty.call(GAME_DISPLAY_ORDER, b.game) ? GAME_DISPLAY_ORDER[b.game] : 99;
+                    if (rankA !== rankB) return rankA - rankB;
+                }
+
                 if (currentSortMode === 'price_desc') {
                     const diff = (Number(b.price) || 0) - (Number(a.price) || 0);
                     return diff !== 0 ? diff : getItemCreatedMillis(b) - getItemCreatedMillis(a);
