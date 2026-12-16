@@ -172,7 +172,6 @@
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
             <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
-                <!-- สไลด์ 0: RoV -->
                 <div class="pnw-hero-slide is-active" data-slide-index="0">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_layered_poster.png">
                         <source src="pnw_shop_banner_layered.webm" type="video/webm">
@@ -180,14 +179,12 @@
                         <img class="pnw-hero-base" src="pnw_shop_banner_layered_poster.png" alt="PNW Shop RoV">
                     </video>
                 </div>
-                <!-- สไลด์ 1: Opbr (One Piece BR) -->
                 <div class="pnw-hero-slide" data-slide-index="1">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_shanks2.jpg">
                         <source src="pnw_shop_banner_shanks_animated.mp4" type="video/mp4">
                         <img class="pnw-hero-base" src="pnw_shop_banner_shanks2.jpg" alt="PNW Shop One Piece BR">
                     </video>
                 </div>
-                <!-- สไลด์ 2: Lrg (LINE Rangers Overlord) -->
                 <div class="pnw-hero-slide" data-slide-index="2">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="1797070817690.jpg">
                         <source src="pnw_shop_banner_chibi_animated.mp4" type="video/mp4">
@@ -195,7 +192,6 @@
                     </video>
                 </div>
 
-                <!-- ปุ่มลูกศรกดเลื่อนแบนเนอร์ -->
                 <button type="button" onclick="stepHeroBanner(-1)" aria-label="แบนเนอร์ก่อนหน้า" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-xs sm:text-sm shadow-lg backdrop-blur transition active:scale-95">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
@@ -275,7 +271,6 @@
                 <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
             </div>
 
-            <!-- กล่องหมวดย่อยที่โผล่เมื่อกดเลือก RoV / One Piece / Rangers -->
             <div id="mainSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15">
                 <div id="mainSubCategoryGrid" class="grid grid-cols-3 gap-1.5 w-full"></div>
             </div>
@@ -354,7 +349,6 @@
             <span id="gachaPoolCount" class="text-xs font-bold glass-panel px-3 py-1.5 rounded-full text-amber-200 border border-amber-200/30 shrink-0">0 ตู้</span>
         </div>
 
-        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + กล่องหมวดย่อยตามเกม + ค้นหา + เรียงลำดับ ในหน้าตู้สุ่ม -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
@@ -896,7 +890,7 @@
         </div>
     </div>
 
-    <!-- Script ระบบแบนเนอร์: เรียง RoV -> Opbr -> Lrg, สลับทุก 15 วิ, มีปุ่มลูกศรเลื่อน -->
+    <!-- Script ระบบแบนเนอร์ -->
     <script>
         (function initHeroBannerController() {
             const AUTO_BANNERS = [
@@ -1556,22 +1550,22 @@
                 icon: isGacha ? 'fa-solid fa-dice' : 'fa-solid fa-gamepad'
             };
             const unitText = isGacha ? 'ตู้' : 'รายการ';
-            const accentClass = isGacha
-                ? 'border-amber-200/35 text-amber-200'
-                : 'border-sky-200/30 text-sky-100';
+            const borderGlow = isGacha
+                ? 'border-amber-300/60 bg-gradient-to-r from-amber-400/20 via-slate-900/90 to-slate-950/90 text-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.18)]'
+                : 'border-sky-300/60 bg-gradient-to-r from-sky-400/20 via-slate-900/90 to-slate-950/90 text-sky-100 shadow-[0_0_20px_rgba(125,211,252,0.18)]';
             const pillClass = isGacha
-                ? 'bg-amber-300 text-slate-950'
-                : 'bg-sky-200 text-slate-950';
+                ? 'bg-amber-300 text-slate-950 shadow'
+                : 'bg-sky-200 text-slate-950 shadow';
 
             return `
-                <div class="col-span-full mt-2 first:mt-0 mb-0.5 glass-panel border ${accentClass} rounded-2xl px-3.5 py-2.5 shadow-lg flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="${pillClass} text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">${meta.badge}</span>
-                        <p class="text-xs sm:text-sm font-extrabold truncate">
-                            <i class="${meta.icon} mr-1.5 opacity-90"></i>${meta.title}
+                <div class="col-span-full mt-3 first:mt-0 mb-1 border-2 ${borderGlow} rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 backdrop-blur-md">
+                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                        <span class="${pillClass} text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase shrink-0">${meta.badge}</span>
+                        <p class="text-xs sm:text-base font-extrabold truncate tracking-wide">
+                            <i class="${meta.icon} mr-1.5 opacity-95"></i>${meta.title}
                         </p>
                     </div>
-                    <span class="text-[11px] font-bold bg-slate-950/80 border border-sky-200/20 text-sky-200 px-2.5 py-0.5 rounded-full shrink-0">
+                    <span class="text-[11px] sm:text-xs font-extrabold bg-slate-950/90 border border-sky-200/35 text-sky-100 px-3 py-1 rounded-full shrink-0">
                         ${itemCount} ${unitText}
                     </span>
                 </div>
