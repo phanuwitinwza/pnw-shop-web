@@ -266,13 +266,18 @@
             </div>
         </div>
 
-        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + ค้นหา + เรียงลำดับ -->
+        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + กล่องหมวดย่อยตามเกม + ค้นหา + เรียงลำดับ -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
                 <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
                 <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
+            </div>
+
+            <!-- กล่องหมวดย่อยที่โผล่เมื่อกดเลือก RoV / One Piece / Rangers -->
+            <div id="mainSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15">
+                <div id="mainSubCategoryGrid" class="grid grid-cols-3 gap-1.5 w-full"></div>
             </div>
 
             <div class="flex items-center gap-1.5 w-full">
@@ -349,13 +354,17 @@
             <span id="gachaPoolCount" class="text-xs font-bold glass-panel px-3 py-1.5 rounded-full text-amber-200 border border-amber-200/30 shrink-0">0 ตู้</span>
         </div>
 
-        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + ค้นหา + เรียงลำดับ ในหน้าตู้สุ่ม -->
+        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + กล่องหมวดย่อยตามเกม + ค้นหา + เรียงลำดับ ในหน้าตู้สุ่ม -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
             <div class="grid grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
                 <button onclick="filterCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
                 <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
+            </div>
+
+            <div id="gachaSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15">
+                <div id="gachaSubCategoryGrid" class="grid grid-cols-3 gap-1.5 w-full"></div>
             </div>
 
             <div class="flex items-center gap-1.5 w-full">
@@ -750,13 +759,14 @@
                     <div id="admin-box-gacha" class="hidden p-3.5 border-t border-sky-200/15 space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <input type="text" id="gachaTitleInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อตู้สุ่ม เช่น กล่องสุ่มไอดี RoV">
-                            <select id="gachaGameInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
+                            <select id="gachaGameInput" onchange="syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
                                 <option value="rov">RoV</option>
                                 <option value="opbr">One Piece BR</option>
                                 <option value="ranger">LINE Rangers</option>
                             </select>
+                            <select id="gachaSubCategoryInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50"></select>
                             <input type="number" id="gachaPriceInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคาต่อครั้ง (บาท)">
-                            <div>
+                            <div class="sm:col-span-2">
                                 <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปตู้สุ่ม (1 รูป)</label>
                                 <input type="file" id="gachaImageFile" accept="image/*" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-200 file:text-slate-950">
                             </div>
@@ -777,13 +787,14 @@
                     <div id="admin-box-add-product" class="hidden p-3.5 border-t border-sky-200/15 space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <input type="text" id="adminTitle" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อสินค้า เช่น RoV 50 สกิน">
-                            <select id="adminGame" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
+                            <select id="adminGame" onchange="syncAdminSubCategorySelect('adminGame', 'adminSubCategory')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
                                 <option value="rov">RoV</option>
                                 <option value="opbr">One Piece BR</option>
                                 <option value="ranger">LINE Rangers</option>
                             </select>
+                            <select id="adminSubCategory" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50"></select>
                             <input type="number" id="adminPrice" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคา (บาท)">
-                            <div>
+                            <div class="sm:col-span-2">
                                 <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปปกหลัก (1 รูป)</label>
                                 <input type="file" id="adminImageFile" accept="image/*" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-200 file:text-slate-950">
                             </div>
@@ -885,7 +896,7 @@
         </div>
     </div>
 
-    <!-- Script ระบบแบนเนอร์นิ่ง: เรียง RoV -> Opbr -> Lrg, สลับทุก 15 วิ, มีปุ่มลูกศรเลื่อน -->
+    <!-- Script ระบบแบนเนอร์: เรียง RoV -> Opbr -> Lrg, สลับทุก 15 วิ, มีปุ่มลูกศรเลื่อน -->
     <script>
         (function initHeroBannerController() {
             const AUTO_BANNERS = [
@@ -1451,6 +1462,7 @@
         let publicStatsData = { totalVisits: 0, totalSold: 0, totalMembers: 0, totalGacha: 0 };
         let legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
         let currentFilter = 'all';
+        let currentSubFilter = 'all';
         let currentSearchKeyword = '';
         let currentSortMode = 'newest';
         let isGachaPageOpen = false;
@@ -1465,6 +1477,24 @@
         let pendingCheckoutItem = null;
         let appliedPromo = null;
         let editingProductId = null;
+
+        const SUBCATEGORIES_BY_GAME = {
+            rov: [
+                { key: 'all', label: 'ทั้งหมด (RoV)' },
+                { key: 'ready', label: 'ไอดีพร้อมเล่น' },
+                { key: 'skin', label: 'ไอดีไก่สกิน' }
+            ],
+            opbr: [
+                { key: 'all', label: 'ทั้งหมด (One Piece)' },
+                { key: 'ready', label: 'ไอดีพร้อมเล่น' },
+                { key: 'gems', label: 'ดองเพชร' }
+            ],
+            ranger: [
+                { key: 'all', label: 'ทั้งหมด (Rangers)' },
+                { key: 'ready', label: 'ไอดีพร้อมเล่น' },
+                { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5 / ไอดีป้ายเหลือง' }
+            ]
+        };
 
         const GAME_DISPLAY_ORDER = {
             rov: 0,
@@ -1492,6 +1522,85 @@
                 maximumFractionDigits: 2
             });
         }
+
+        function inferSubCategory(item) {
+            if (!item) return 'ready';
+            if (item.subCategory && String(item.subCategory).trim()) {
+                return String(item.subCategory).trim();
+            }
+            const title = String(item.title || '').toLowerCase();
+            if (item.game === 'rov') {
+                if (title.includes('ไก่สกิน') || title.includes('สกิน')) return 'skin';
+                return 'ready';
+            }
+            if (item.game === 'opbr') {
+                if (title.includes('ดองเพชร') || title.includes('เพชร')) return 'gems';
+                return 'ready';
+            }
+            if (item.game === 'ranger') {
+                if (title.includes('ไก่ฐาน') || title.includes('ฐาน 5') || title.includes('ฐาน5') || title.includes('ป้ายเหลือง')) {
+                    return 'base5_yellow';
+                }
+                return 'ready';
+            }
+            return 'ready';
+        }
+
+        function getSubCategoryLabel(game, subKey) {
+            const list = SUBCATEGORIES_BY_GAME[game] || [];
+            const found = list.find(s => s.key === subKey);
+            return found ? found.label : '';
+        }
+
+        window.syncAdminSubCategorySelect = function(gameSelectId, subSelectId, selectedVal = '') {
+            const gameEl = document.getElementById(gameSelectId);
+            const subEl = document.getElementById(subSelectId);
+            if (!gameEl || !subEl) return;
+            const game = gameEl.value || 'rov';
+            const options = (SUBCATEGORIES_BY_GAME[game] || []).filter(o => o.key !== 'all');
+            subEl.innerHTML = options.map(opt => `<option value="${opt.key}">${opt.label}</option>`).join('');
+            if (selectedVal && options.some(o => o.key === selectedVal)) {
+                subEl.value = selectedVal;
+            }
+        };
+
+        function renderSubCategoryBars() {
+            const hasSub = currentFilter !== 'all' && Array.isArray(SUBCATEGORIES_BY_GAME[currentFilter]);
+            const mainBar = document.getElementById('mainSubCategoryBar');
+            const mainGrid = document.getElementById('mainSubCategoryGrid');
+            const gachaBar = document.getElementById('gachaSubCategoryBar');
+            const gachaGrid = document.getElementById('gachaSubCategoryGrid');
+
+            if (!hasSub) {
+                if (mainBar) mainBar.classList.add('hidden');
+                if (gachaBar) gachaBar.classList.add('hidden');
+                return;
+            }
+
+            const subs = SUBCATEGORIES_BY_GAME[currentFilter];
+            const html = subs.map((s) => {
+                const active = currentSubFilter === s.key;
+                const cls = active
+                    ? "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-amber-300 text-slate-950 text-center shadow transition leading-tight"
+                    : "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-950/75 hover:bg-slate-800 text-sky-100 border border-sky-200/25 text-center transition leading-tight";
+                return `<button type="button" onclick="selectSubCategory('${s.key}')" class="${cls}">${s.label}</button>`;
+            }).join('');
+
+            if (mainBar && mainGrid) {
+                mainGrid.innerHTML = html;
+                mainBar.classList.remove('hidden');
+            }
+            if (gachaBar && gachaGrid) {
+                gachaGrid.innerHTML = html;
+                gachaBar.classList.remove('hidden');
+            }
+        }
+
+        window.selectSubCategory = function(subKey) {
+            currentSubFilter = subKey || 'all';
+            renderSubCategoryBars();
+            refreshStoreDisplay();
+        };
 
         function getOrderPricingDetails(order) {
             const rawFinal = Number(order?.finalPrice ?? order?.netPrice ?? order?.price ?? 0) || 0;
@@ -1532,6 +1641,7 @@
             if (mainEl) mainEl.classList.add('hidden');
             if (gachaEl) gachaEl.classList.remove('hidden');
             syncCategoryButtonsUI();
+            renderSubCategoryBars();
             syncSearchInputsUI();
             updateSortSheetRadioUI();
             refreshStoreDisplay();
@@ -1545,6 +1655,7 @@
             if (gachaEl) gachaEl.classList.add('hidden');
             if (mainEl) mainEl.classList.remove('hidden');
             syncCategoryButtonsUI();
+            renderSubCategoryBars();
             syncSearchInputsUI();
             updateSortSheetRadioUI();
             refreshStoreDisplay();
@@ -1588,15 +1699,20 @@
 
             if (currentFilter !== 'all') {
                 list = list.filter(item => item.game === currentFilter);
+                if (currentSubFilter && currentSubFilter !== 'all') {
+                    list = list.filter(item => inferSubCategory(item) === currentSubFilter);
+                }
             }
 
             const kw = currentSearchKeyword.trim().toLowerCase();
             if (kw) {
                 list = list.filter(item => {
+                    const subLabel = getSubCategoryLabel(item.game, inferSubCategory(item));
                     const titleMatch = String(item.title || '').toLowerCase().includes(kw);
                     const gameMatch = String(item.game || '').toLowerCase().includes(kw);
+                    const subMatch = String(subLabel || '').toLowerCase().includes(kw);
                     const priceMatch = String(item.price || '').toLowerCase().includes(kw);
-                    return titleMatch || gameMatch || priceMatch;
+                    return titleMatch || gameMatch || subMatch || priceMatch;
                 });
             }
 
@@ -2356,6 +2472,8 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            syncAdminSubCategorySelect('adminGame', 'adminSubCategory');
+            syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput');
             updateSortSheetRadioUI();
             trackSiteVisitOncePerSession();
 
@@ -2530,6 +2648,7 @@
                 const soldCount = getSoldCount(g.title);
                 const imgSrc = g.image || '1797070975816.jpg';
                 const safeTitle = escapeJsSingleQuote(g.title || '');
+                const subLabel = getSubCategoryLabel(g.game, inferSubCategory(g));
                 return `
                 <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
                     <div class="h-32 sm:h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
@@ -2542,6 +2661,7 @@
                     </div>
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${g.title}</h3>
+                        ${subLabel ? `<p class="text-[10px] text-amber-200/85 font-semibold mb-1 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
                         <p class="text-[10px] sm:text-[11px] text-amber-200/90 mb-2 sm:mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> สุ่มไปแล้ว ${soldCount} ครั้ง</p>
                         <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
                             <span class="text-xs sm:text-base font-extrabold text-amber-300">${g.price} ฿ / ครั้ง</span>
@@ -2722,6 +2842,7 @@
                 const itemQty = Math.max(1, Number(p.stock ?? p.quantity ?? 1) || 1);
                 const imgSrc = p.image || '1797070975816.jpg';
                 const safeTitle = escapeJsSingleQuote(p.title || '');
+                const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p));
                 const moreBtnHtml = extraCount > 0
                     ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูป (${totalPhotos})</button>`
                     : '';
@@ -2737,6 +2858,7 @@
                     </div>
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${p.title}</h3>
+                        ${subLabel ? `<p class="text-[10px] text-sky-300/90 font-semibold mb-0.5 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
                         <p class="text-[10px] sm:text-[11px] text-sky-100/85 mb-0.5"><i class="fa-solid fa-box mr-1 text-sky-300"></i> จำนวนสินค้า ${itemQty}</p>
                         <p class="text-[10px] sm:text-[11px] text-sky-200/85 mb-2"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
                         ${moreBtnHtml}
@@ -2752,7 +2874,9 @@
 
         window.filterCategory = function(cat) {
             currentFilter = cat;
+            currentSubFilter = 'all';
             syncCategoryButtonsUI();
+            renderSubCategoryBars();
             if (typeof window.syncHeroBannerByCategory === 'function') {
                 window.syncHeroBannerByCategory(cat);
             }
@@ -3260,6 +3384,7 @@
         window.addNewGachaPool = async function() {
             const title = document.getElementById('gachaTitleInput').value.trim();
             const game = document.getElementById('gachaGameInput').value;
+            const subCategory = document.getElementById('gachaSubCategoryInput').value || 'ready';
             const price = parseFloat(document.getElementById('gachaPriceInput').value);
             const rewardsRaw = document.getElementById('gachaRewardsInput').value;
             const fileInput = document.getElementById('gachaImageFile');
@@ -3287,6 +3412,7 @@
                 const poolDocRef = await db.collection("gacha_pools").add({
                     title,
                     game,
+                    subCategory,
                     price,
                     image: imageUrl,
                     remainingCount: rewards.length,
@@ -3408,6 +3534,7 @@
         window.addNewProduct = async function() {
             const title = document.getElementById('adminTitle').value.trim();
             const game = document.getElementById('adminGame').value;
+            const subCategory = document.getElementById('adminSubCategory').value || 'ready';
             const price = parseFloat(document.getElementById('adminPrice').value);
             const secret = document.getElementById('adminSecret').value.trim();
             const fileInput = document.getElementById('adminImageFile');
@@ -3436,6 +3563,7 @@
                 const prodDocRef = await db.collection("products").add({
                     title,
                     game,
+                    subCategory,
                     price,
                     image: mainImage,
                     extraImages,
@@ -3477,6 +3605,8 @@
         };
         window.openAdminModal = () => {
             resetAllAdminBoxes();
+            syncAdminSubCategorySelect('adminGame', 'adminSubCategory');
+            syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput');
             document.getElementById('adminModal').classList.remove('hidden');
         };
         window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
