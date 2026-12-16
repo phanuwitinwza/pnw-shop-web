@@ -69,7 +69,7 @@
         .pnw-hero-stage {
             position: relative;
             width: 100%;
-            aspect-ratio: 1460 / 720;
+            aspect-ratio: 1430 / 672;
             overflow: hidden;
             background: #050a14;
         }
@@ -176,7 +176,11 @@
                     <img class="pnw-hero-base" src="1797070817690.jpg" alt="PNW Shop LRG Overlord" onerror="this.onerror=null;this.src='1797070975816.jpg';">
                 </div>
                 <div class="pnw-hero-slide" data-slide-index="1">
-                    <img class="pnw-hero-base" src="1797173548155.jpg" alt="PNW Shop RoV" onerror="this.onerror=null;this.src='1797070975816.jpg';">
+                    <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_layered_poster.png">
+                        <source src="pnw_shop_banner_layered.webm" type="video/webm">
+                        <source src="pnw_shop_banner_layered.mp4" type="video/mp4">
+                        <img class="pnw-hero-base" src="pnw_shop_banner_layered_poster.png" alt="PNW Shop RoV">
+                    </video>
                 </div>
                 <div class="pnw-hero-slide" data-slide-index="2">
                     <img class="pnw-hero-base" src="pnw_shop_banner_shanks2.jpg" alt="PNW Shop One Piece BR" onerror="this.onerror=null;this.src='1797070975816.jpg';">
@@ -890,11 +894,27 @@
             const badgeIcon = document.getElementById('bannerModeIcon');
             const badgeText = document.getElementById('bannerModeText');
 
+            function syncSlideVideos(safeIdx) {
+                slideEls.forEach((el, idx) => {
+                    const vid = el.querySelector('video');
+                    if (!vid) return;
+                    if (idx === safeIdx) {
+                        const playPromise = vid.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {});
+                        }
+                    } else {
+                        vid.pause();
+                    }
+                });
+            }
+
             function showSlide(targetIndex) {
                 const safeIdx = ((targetIndex % slideEls.length) + slideEls.length) % slideEls.length;
                 slideEls.forEach((el, idx) => {
                     el.classList.toggle('is-active', idx === safeIdx);
                 });
+                syncSlideVideos(safeIdx);
             }
 
             function renderDots() {
