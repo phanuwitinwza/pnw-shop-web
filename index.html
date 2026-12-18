@@ -140,14 +140,14 @@
 
     <canvas id="nightSkyCanvas"></canvas>
 
-    <!-- Header -->
+    <!-- Header (ลบปุ่มหลังบ้านข้างเติมเงินออกแล้ว) -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg w-full">
         <div class="desktop-container max-w-7xl mx-auto px-2 sm:px-4 h-14 sm:h-20 flex items-center justify-between gap-1 sm:gap-2 min-w-0">
             <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0 min-w-0">
                 <img src="1797070975816.jpg" alt="PNW Shop Logo" class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover border border-sky-200/40 shadow-[0_0_15px_rgba(186,230,253,0.25)] shrink-0" onerror="this.style.display='none'">
                 <div class="min-w-0">
                     <span class="text-xs sm:text-2xl font-extrabold tracking-tight sm:tracking-wide text-sky-100 drop-shadow whitespace-nowrap">PNW Shop</span>
-                    <p class="text-[10px] text-sky-200/75 font-medium hidden md:block">ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.</p>
+                    <p data-i18n="tagline" class="text-[10px] text-sky-200/75 font-medium hidden md:block">ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.</p>
                 </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
@@ -156,10 +156,7 @@
                     <span id="navBalance" class="font-bold text-sky-50">0.00 ฿</span>
                 </div>
                 <button onclick="openTopupModal()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs transition shadow-[0_0_15px_rgba(186,230,253,0.35)] whitespace-nowrap">
-                    <i class="fa-solid fa-bolt mr-0.5 sm:mr-1"></i> เติมเงิน
-                </button>
-                <button id="adminNavBtn" onclick="openAdminModal()" class="bg-amber-200 hover:bg-amber-100 text-slate-950 font-bold px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs transition hidden relative shadow whitespace-nowrap">
-                    <i class="fa-solid fa-screwdriver-wrench mr-0.5 sm:mr-1"></i> หลังบ้าน
+                    <i class="fa-solid fa-bolt mr-0.5 sm:mr-1"></i> <span data-i18n="topup">เติมเงิน</span>
                 </button>
                 <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-sky-200/30 text-sky-100 flex items-center justify-center text-xs sm:text-base transition shadow shrink-0">
                     <i class="fa-solid fa-gear"></i>
@@ -168,7 +165,7 @@
         </div>
     </header>
 
-    <!-- Hero Banner: เรียง RoV -> Opbr -> Lrg (วิดีโอเคลื่อนไหวทั้ง 3 สไลด์) -->
+    <!-- Hero Banner -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
             <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
@@ -213,7 +210,7 @@
         <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-5 divide-x divide-sky-200/15">
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[9px] sm:text-xs text-sky-200/75 font-medium truncate">พร้อมส่งคงเหลือ</p>
+                    <p data-i18n="statAvailable" class="text-[9px] sm:text-xs text-sky-200/75 font-medium truncate">พร้อมส่งคงเหลือ</p>
                     <p id="statAvailableProducts" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-sky-100 mt-0.5 truncate">0 ชิ้น</p>
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-sky-200/15 border border-sky-200/25 items-center justify-center text-sky-200 shrink-0">
@@ -223,7 +220,7 @@
 
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[9px] sm:text-xs text-emerald-200/80 font-medium truncate">ขายไปแล้ว</p>
+                    <p data-i18n="statSold" class="text-[9px] sm:text-xs text-emerald-200/80 font-medium truncate">ขายไปแล้ว</p>
                     <p id="statTotalSold" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-emerald-300 mt-0.5 truncate">0 ชิ้น</p>
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-emerald-400/15 border border-emerald-300/25 items-center justify-center text-emerald-300 shrink-0">
@@ -233,7 +230,7 @@
 
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[9px] sm:text-xs text-amber-200/80 font-medium truncate">ยอดสุ่มกาชา</p>
+                    <p data-i18n="statGacha" class="text-[9px] sm:text-xs text-amber-200/80 font-medium truncate">ยอดสุ่มกาชา</p>
                     <p id="statTotalGacha" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-amber-300 mt-0.5 truncate">0 ครั้ง</p>
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-amber-300/15 border border-amber-200/25 items-center justify-center text-amber-300 shrink-0">
@@ -243,7 +240,7 @@
 
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[9px] sm:text-xs text-sky-200/80 font-medium truncate">ยอดเข้าชม</p>
+                    <p data-i18n="statVisits" class="text-[9px] sm:text-xs text-sky-200/80 font-medium truncate">ยอดเข้าชม</p>
                     <p id="statSiteVisits" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-sky-300 mt-0.5 truncate">0 ครั้ง</p>
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-300/25 items-center justify-center text-sky-300 shrink-0">
@@ -253,7 +250,7 @@
 
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
-                    <p class="text-[9px] sm:text-xs text-purple-200/85 font-medium truncate">สมัครสมาชิกแล้ว</p>
+                    <p data-i18n="statMembers" class="text-[9px] sm:text-xs text-purple-200/85 font-medium truncate">สมัครสมาชิกแล้ว</p>
                     <p id="statRegisteredUsers" class="text-[11px] sm:text-base lg:text-lg font-extrabold text-purple-300 mt-0.5 truncate">0 คน</p>
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-purple-400/15 border border-purple-300/25 items-center justify-center text-purple-300 shrink-0">
@@ -262,17 +259,17 @@
             </div>
         </div>
 
-        <!-- หมวดหมู่ (ทั้งหมด | RoV | One Piece | Rangers) + กล่องหมวดย่อยตามเกม + ค้นหา + เรียงลำดับ -->
+        <!-- หมวดหมู่ (ทั้งหมด | Arena of Valor (Rov) | One Piece Bounty Rush (Opbr) | Line Ranger (Lrg)) -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
-            <div class="grid grid-cols-4 gap-1.5 w-full">
-                <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
-                <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
-                <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
-                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
+                <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
+                <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
+                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
             </div>
 
             <div id="mainSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15 space-y-1.5">
-                <div id="mainSubCategoryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 w-full"></div>
+                <div id="mainSubCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full"></div>
                 <div id="mainOsFilterBar" class="hidden pt-1"></div>
             </div>
 
@@ -296,16 +293,16 @@
         <!-- แถบกดเข้าหน้าตู้สุ่มขนาดกะทัดรัด -->
         <div class="mb-5 sm:mb-6 w-full">
             <button type="button" onclick="openGachaPageView()" class="w-full glass-panel hover:bg-slate-900/85 border border-amber-200/30 hover:border-amber-200/60 rounded-xl px-3 py-2 shadow transition flex items-center justify-between gap-2 text-left">
-                <span class="text-xs sm:text-sm font-bold text-amber-200 truncate">ตู้สุ่มลุ้นไอดี / รางวัล</span>
+                <span data-i18n="gachaBannerTitle" class="text-xs sm:text-sm font-bold text-amber-200 truncate">ตู้สุ่มลุ้นไอดี / รางวัล</span>
                 <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-amber-200 shrink-0">
                     <span id="gachaPoolCountBadge" class="bg-amber-300/20 text-amber-200 border border-amber-200/30 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px]">0 ตู้</span>
-                    <span>เข้าหน้าตู้สุ่ม &gt;</span>
+                    <span data-i18n="gachaBannerCta">เข้าหน้าตู้สุ่ม &gt;</span>
                 </span>
             </button>
         </div>
 
         <div class="flex items-center justify-between mb-3 sm:mb-4 w-full">
-            <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-store text-sky-200 mr-2"></i> สินค้าพร้อมส่ง</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-sky-50 drop-shadow"><i class="fa-solid fa-store text-sky-200 mr-2"></i> <span data-i18n="readyProducts">สินค้าพร้อมส่ง</span></h2>
             <span id="productCount" class="text-xs font-semibold glass-panel px-3 py-1 rounded-full text-sky-100 border border-sky-200/25">0 รายการ</span>
         </div>
 
@@ -315,7 +312,7 @@
 
         <div class="mt-10 sm:mt-12 w-full glass-panel border border-sky-200/25 rounded-3xl p-3.5 sm:p-5 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 border-b border-sky-200/15 pb-3">
-                <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> ประวัติของฉัน</h3>
+                <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> <span data-i18n="myHistory">ประวัติของฉัน</span></h3>
                 <div class="grid grid-cols-2 sm:flex gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 w-full sm:w-auto">
                     <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center">ประวัติการซื้อ (<span id="buyCountBadge">0</span>)</button>
                     <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center">ประวัติการสุ่ม (<span id="gachaCountBadge">0</span>)</button>
@@ -331,18 +328,18 @@
         </div>
     </main>
 
-    <!-- หน้าตู้สุ่มแยกต่างหาก (Gacha Dedicated Page View) -->
+    <!-- หน้าตู้สุ่มแยกต่างหาก -->
     <section id="gachaPageView" class="hidden desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-3 sm:py-5 flex-grow w-full pb-24">
         <div class="w-full glass-panel border border-amber-200/30 rounded-2xl sm:rounded-3xl p-3 sm:p-4 mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
             <div class="flex items-center gap-2.5 min-w-0">
                 <button type="button" onclick="backToMainStorefront()" class="bg-sky-200 hover:bg-white text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs transition shadow flex items-center gap-1.5 shrink-0">
                     <i class="fa-solid fa-house"></i>
-                    <span>กลับหน้าหลัก</span>
+                    <span data-i18n="backHome">กลับหน้าหลัก</span>
                 </button>
                 <div class="min-w-0">
                     <h2 class="text-sm sm:text-lg font-extrabold text-amber-200 flex items-center gap-2 truncate">
                         <i class="fa-solid fa-dice text-amber-300"></i>
-                        <span>หน้าตู้สุ่มลุ้นไอดี / รางวัล</span>
+                        <span data-i18n="gachaPageTitle">หน้าตู้สุ่มลุ้นไอดี / รางวัล</span>
                     </h2>
                     <p class="text-[10px] sm:text-xs text-sky-200/75 truncate">เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที</p>
                 </div>
@@ -351,15 +348,15 @@
         </div>
 
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
-            <div class="grid grid-cols-4 gap-1.5 w-full">
-                <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
-                <button onclick="filterCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">RoV</button>
-                <button onclick="filterCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece</button>
-                <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Rangers</button>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
+                <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
+                <button onclick="filterCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
+                <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
             </div>
 
             <div id="gachaSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15 space-y-1.5">
-                <div id="gachaSubCategoryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 w-full"></div>
+                <div id="gachaSubCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full"></div>
                 <div id="gachaOsFilterBar" class="hidden pt-1"></div>
             </div>
 
@@ -387,12 +384,12 @@
         <div class="mt-8 flex justify-center">
             <button type="button" onclick="backToMainStorefront()" class="bg-sky-200 hover:bg-white text-slate-950 font-extrabold px-6 py-2.5 rounded-2xl text-xs shadow-lg transition flex items-center gap-2">
                 <i class="fa-solid fa-house"></i>
-                <span>กลับหน้าหลัก</span>
+                <span data-i18n="backHome">กลับหน้าหลัก</span>
             </button>
         </div>
     </section>
 
-    <!-- MODAL: เมนูเรียงลำดับ (Bottom Sheet) -->
+    <!-- MODAL: เมนูเรียงลำดับ -->
     <div id="sortSheetModal" onclick="closeSortSheetModal()" class="fixed inset-0 z-50 flex items-end justify-center bg-black/75 hidden">
         <div onclick="event.stopPropagation()" class="bottom-sheet-enter glass-modal border-t border-x border-sky-200/30 w-full max-w-lg rounded-t-3xl p-5 pb-7 shadow-2xl space-y-2">
             <div class="w-10 h-1 bg-sky-200/35 rounded-full mx-auto mb-2"></div>
@@ -442,13 +439,19 @@
         </div>
     </div>
 
-    <!-- MODAL: ฟันเฟืองตั้งค่า -->
+    <!-- MODAL: ฟันเฟืองตั้งค่า (ย้ายปุ่มหลังบ้านมาไว้ที่นี่ + เพิ่มปุ่มเปลี่ยนภาษา 5 ภาษา) -->
     <div id="settingsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
-        <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl space-y-4">
+        <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
             <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2">
-                <i class="fa-solid fa-gear text-sky-300"></i> ตั้งค่าและการใช้งาน
+                <i class="fa-solid fa-gear text-sky-300"></i> <span data-i18n="settingsTitle">ตั้งค่าและการใช้งาน</span>
             </h3>
+
+            <!-- ปุ่มหลังบ้าน (แสดงเฉพาะแอดมิน) -->
+            <button id="adminNavBtn" onclick="closeSettingsModal(); openAdminModal();" class="w-full bg-amber-200 hover:bg-amber-100 text-slate-950 font-extrabold py-2.5 rounded-2xl text-xs transition hidden shadow flex items-center justify-center gap-2">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
+            </button>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2.5">
                 <p class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">บัญชีสมาชิก</p>
@@ -459,6 +462,21 @@
                     <button onclick="closeSettingsModal(); openAuthModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow">
                         <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบ / สมัครสมาชิก
                     </button>
+                </div>
+            </div>
+
+            <!-- ปุ่มเปลี่ยนภาษา 5 ภาษา -->
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
+                <p class="text-[11px] font-bold text-sky-200/80 flex items-center gap-1.5">
+                    <i class="fa-solid fa-language text-sky-300"></i>
+                    <span data-i18n="languageLabel">ภาษา / Language</span>
+                </p>
+                <div class="grid grid-cols-5 gap-1 bg-slate-900/90 p-1 rounded-xl border border-sky-200/15">
+                    <button type="button" data-lang-btn="th" onclick="setLanguage('th')" class="py-1.5 rounded-lg text-[11px] font-bold bg-sky-200 text-slate-950 transition">ไทย</button>
+                    <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="py-1.5 rounded-lg text-[11px] font-bold text-sky-100 hover:bg-slate-800/70 transition">EN</button>
+                    <button type="button" data-lang-btn="ja" onclick="setLanguage('ja')" class="py-1.5 rounded-lg text-[11px] font-bold text-sky-100 hover:bg-slate-800/70 transition">日本語</button>
+                    <button type="button" data-lang-btn="zh" onclick="setLanguage('zh')" class="py-1.5 rounded-lg text-[11px] font-bold text-sky-100 hover:bg-slate-800/70 transition">中文</button>
+                    <button type="button" data-lang-btn="ko" onclick="setLanguage('ko')" class="py-1.5 rounded-lg text-[11px] font-bold text-sky-100 hover:bg-slate-800/70 transition">한국어</button>
                 </div>
             </div>
 
@@ -579,7 +597,7 @@
         </div>
     </div>
 
-    <!-- MODAL: แสดงรูปขนาดเต็ม (Lightbox แว่นขยาย) -->
+    <!-- MODAL: แสดงรูปขนาดเต็ม -->
     <div id="imageLightboxModal" onclick="closeImageLightbox()" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 hidden p-4">
         <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full flex flex-col items-center">
             <button type="button" onclick="closeImageLightbox()" aria-label="ปิดรูปเต็ม" class="w-9 h-9 rounded-full bg-slate-900/90 hover:bg-slate-800 text-sky-100 border border-sky-200/35 flex items-center justify-center text-sm shadow-lg self-end mb-2 transition">
@@ -592,17 +610,49 @@
         </div>
     </div>
 
-    <!-- MODAL: แก้ไขข้อมูลและรูปภาพของไอดีที่ลงขายไปแล้ว -->
+    <!-- MODAL: แก้ไขข้อมูลและรูปภาพของไอดีที่ลงขายไปแล้ว (เพิ่ม หมวดเกม, หมวดย่อย, AD/iOS, ราคา, คำอธิบาย) -->
     <div id="editProductModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 hidden p-4">
-        <div class="glass-modal border border-sky-200/35 w-full max-w-md rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl space-y-3.5">
+        <div class="glass-modal border border-sky-200/35 w-full max-w-md rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl space-y-3">
             <button type="button" onclick="closeEditProductModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2 pr-6">
-                <i class="fa-solid fa-pen-to-square text-sky-300"></i> แก้ไขชื่อและรูปไอดีที่ลงขาย
+                <i class="fa-solid fa-pen-to-square text-sky-300"></i> แก้ไขข้อมูลไอดีที่ลงขาย
             </h3>
 
             <div>
                 <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ชื่อไอดี / ชื่อสินค้า</label>
                 <input type="text" id="editProductNameInput" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2.5 text-xs text-sky-50" placeholder="กรอกชื่อไอดีใหม่...">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">หมวดเกม</label>
+                    <select id="editProductGameInput" onchange="syncAdminSubCategorySelect('editProductGameInput', 'editProductSubCategoryInput', '', 'editProductOsInput')" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                        <option value="rov">Arena of Valor (Rov)</option>
+                        <option value="opbr">One Piece Bounty Rush (Opbr)</option>
+                        <option value="ranger">Line Ranger (Lrg)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">หมวดย่อย</label>
+                    <select id="editProductSubCategoryInput" onchange="syncAdminOsSelect('editProductGameInput', 'editProductSubCategoryInput', 'editProductOsInput')" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50"></select>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ราคา (บาท)</label>
+                    <input type="number" id="editProductPriceInput" min="1" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50" placeholder="ราคา...">
+                </div>
+                <div id="editProductOsWrapper">
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ระบบ (AD / iOS)</label>
+                    <select id="editProductOsInput" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                        <option value="">ไม่ระบุระบบ (AD / iOS)</option>
+                        <option value="ad">ระบบ AD</option>
+                        <option value="ios">ระบบ iOS</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] text-sky-100/85 font-medium mb-1">คำอธิบายไอดี</label>
+                <textarea id="editProductDescInput" rows="2" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50" placeholder="รายละเอียดสกิน, ตัวละคร, เพชร, แรงก์..."></textarea>
             </div>
 
             <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3 space-y-2">
@@ -756,9 +806,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <input type="text" id="gachaTitleInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อตู้สุ่ม เช่น กล่องสุ่มไอดี RoV">
                             <select id="gachaGameInput" onchange="syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput', '', 'gachaOsInput')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
-                                <option value="rov">RoV</option>
-                                <option value="opbr">One Piece BR</option>
-                                <option value="ranger">LINE Rangers</option>
+                                <option value="rov">Arena of Valor (Rov)</option>
+                                <option value="opbr">One Piece Bounty Rush (Opbr)</option>
+                                <option value="ranger">Line Ranger (Lrg)</option>
                             </select>
                             <select id="gachaSubCategoryInput" onchange="syncAdminOsSelect('gachaGameInput', 'gachaSubCategoryInput', 'gachaOsInput')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50"></select>
                             <select id="gachaOsInput" class="hidden bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
@@ -789,9 +839,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <input type="text" id="adminTitle" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อสินค้า เช่น RoV 50 สกิน">
                             <select id="adminGame" onchange="syncAdminSubCategorySelect('adminGame', 'adminSubCategory', '', 'adminOsSelect')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
-                                <option value="rov">RoV</option>
-                                <option value="opbr">One Piece BR</option>
-                                <option value="ranger">LINE Rangers</option>
+                                <option value="rov">Arena of Valor (Rov)</option>
+                                <option value="opbr">One Piece Bounty Rush (Opbr)</option>
+                                <option value="ranger">Line Ranger (Lrg)</option>
                             </select>
                             <select id="adminSubCategory" onchange="syncAdminOsSelect('adminGame', 'adminSubCategory', 'adminOsSelect')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50"></select>
                             <select id="adminOsSelect" class="hidden bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
@@ -804,6 +854,10 @@
                                 <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปปกหลัก (1 รูป)</label>
                                 <input type="file" id="adminImageFile" accept="image/*" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-200 file:text-slate-950">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">คำอธิบายไอดี (แสดงใต้การ์ดสินค้า)</label>
+                            <textarea id="adminDescription" rows="2" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="รายละเอียดไอดี เช่น สกินแรร์, ตัวละคร EX, เพชรคงเหลือ..."></textarea>
                         </div>
                         <div>
                             <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปภาพเพิ่มเติมของไอดี (เลือกได้หลายรูปพร้อมกัน)</label>
@@ -906,15 +960,15 @@
     <script>
         (function initHeroBannerController() {
             const AUTO_BANNERS = [
-                { index: 0, label: 'RoV' },
-                { index: 1, label: 'One Piece BR' },
-                { index: 2, label: 'LRG Overlord' }
+                { index: 0, label: 'Arena of Valor (Rov)' },
+                { index: 1, label: 'One Piece Bounty Rush (Opbr)' },
+                { index: 2, label: 'Line Ranger (Lrg)' }
             ];
 
             const CATEGORY_LOCK_SLIDES = {
-                rov: { index: 0, label: 'ล็อคหมวด RoV' },
-                opbr: { index: 1, label: 'ล็อคหมวด One Piece' },
-                ranger: { index: 2, label: 'ล็อคหมวด Rangers' }
+                rov: { index: 0, label: 'ล็อคหมวด Arena of Valor (Rov)' },
+                opbr: { index: 1, label: 'ล็อคหมวด One Piece Bounty Rush (Opbr)' },
+                ranger: { index: 2, label: 'ล็อคหมวด Line Ranger (Lrg)' }
             };
 
             const AUTO_INTERVAL_MS = 15000;
@@ -1040,7 +1094,7 @@
         })();
     </script>
 
-    <!-- Script ฉากท้องฟ้า ดวงจันทร์ ดวงดาว และละอองดาวเรืองแสง -->
+    <!-- Script ฉากท้องฟ้า -->
     <script>
         (function initNightSkyParticles() {
             const canvas = document.getElementById('nightSkyCanvas');
@@ -1194,8 +1248,122 @@
         })();
     </script>
 
-    <!-- Script สวิตช์มุมมอง มือถือ/เดสก์ท็อป และ โหมดมืด -->
+    <!-- Script สวิตช์มุมมอง โหมดมืด และ 5 ภาษา -->
     <script>
+        const UI_TRANSLATIONS = {
+            th: {
+                tagline: 'ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.',
+                topup: 'เติมเงิน',
+                settingsTitle: 'ตั้งค่าและการใช้งาน',
+                adminPanel: 'หลังบ้าน PNW Shop',
+                languageLabel: 'ภาษา / Language',
+                statAvailable: 'พร้อมส่งคงเหลือ',
+                statSold: 'ขายไปแล้ว',
+                statGacha: 'ยอดสุ่มกาชา',
+                statVisits: 'ยอดเข้าชม',
+                statMembers: 'สมัครสมาชิกแล้ว',
+                gachaBannerTitle: 'ตู้สุ่มลุ้นไอดี / รางวัล',
+                gachaBannerCta: 'เข้าหน้าตู้สุ่ม >',
+                readyProducts: 'สินค้าพร้อมส่ง',
+                myHistory: 'ประวัติของฉัน',
+                backHome: 'กลับหน้าหลัก',
+                gachaPageTitle: 'หน้าตู้สุ่มลุ้นไอดี / รางวัล'
+            },
+            en: {
+                tagline: 'Automated Game Account Store • 24/7 Instant Delivery',
+                topup: 'Top Up',
+                settingsTitle: 'Settings',
+                adminPanel: 'PNW Shop Admin',
+                languageLabel: 'Language',
+                statAvailable: 'In Stock',
+                statSold: 'Sold',
+                statGacha: 'Gacha Spins',
+                statVisits: 'Visits',
+                statMembers: 'Members',
+                gachaBannerTitle: 'Gacha / Mystery Boxes',
+                gachaBannerCta: 'Open Gacha >',
+                readyProducts: 'Ready Accounts',
+                myHistory: 'My History',
+                backHome: 'Back to Home',
+                gachaPageTitle: 'Gacha & Mystery Boxes'
+            },
+            ja: {
+                tagline: '自動ゲームアカウント販売 • 24時間即時納品',
+                topup: 'チャージ',
+                settingsTitle: '設定',
+                adminPanel: 'PNW Shop 管理画面',
+                languageLabel: '言語',
+                statAvailable: '在庫数',
+                statSold: '販売済み',
+                statGacha: 'ガチャ回数',
+                statVisits: '閲覧数',
+                statMembers: '会員数',
+                gachaBannerTitle: 'ガチャ・抽選ボックス',
+                gachaBannerCta: 'ガチャへ >',
+                readyProducts: '販売中アカウント',
+                myHistory: '購入・利用履歴',
+                backHome: 'ホームへ戻る',
+                gachaPageTitle: 'ガチャ・抽選ボックス'
+            },
+            zh: {
+                tagline: '全自动游戏账号商城 • 24小时秒发',
+                topup: '充值',
+                settingsTitle: '设置',
+                adminPanel: 'PNW Shop 后台',
+                languageLabel: '语言',
+                statAvailable: '库存现货',
+                statSold: '已售出',
+                statGacha: '抽奖次数',
+                statVisits: '访问量',
+                statMembers: '已注册用户',
+                gachaBannerTitle: '抽奖盲盒 / 账号池',
+                gachaBannerCta: '进入抽奖 >',
+                readyProducts: '现货商品',
+                myHistory: '我的记录',
+                backHome: '返回首页',
+                gachaPageTitle: '抽奖盲盒 / 账号池'
+            },
+            ko: {
+                tagline: '자동 게임 계정 스토어 • 24시간 즉시 발송',
+                topup: '충전',
+                settingsTitle: '설정',
+                adminPanel: 'PNW Shop 관리자',
+                languageLabel: '언어',
+                statAvailable: '재고 수량',
+                statSold: '판매 완료',
+                statGacha: '가챠 횟수',
+                statVisits: '방문자 수',
+                statMembers: '가입 회원',
+                gachaBannerTitle: '가챠 / 랜덤 박스',
+                gachaBannerCta: '가챠 이동 >',
+                readyProducts: '판매 중 상품',
+                myHistory: '내 기록',
+                backHome: '홈으로',
+                gachaPageTitle: '가챠 / 랜덤 박스'
+            }
+        };
+
+        window.setLanguage = function(lang) {
+            const code = UI_TRANSLATIONS[lang] ? lang : 'th';
+            localStorage.setItem('pnw_lang', code);
+            document.documentElement.lang = code;
+
+            const dict = UI_TRANSLATIONS[code];
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict && dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+                const isActive = btn.getAttribute('data-lang-btn') === code;
+                btn.className = isActive
+                    ? 'py-1.5 rounded-lg text-[11px] font-bold bg-sky-200 text-slate-950 transition'
+                    : 'py-1.5 rounded-lg text-[11px] font-bold text-sky-100 hover:bg-slate-800/70 transition';
+            });
+        };
+
         window.setViewMode = function(mode) {
             const btnMobile = document.getElementById('btnViewMobile');
             const btnDesktop = document.getElementById('btnViewDesktop');
@@ -1221,6 +1389,9 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('pnw_lang') || 'th';
+            setLanguage(savedLang);
+
             const savedView = localStorage.getItem('pnw_view_mode');
             if (savedView === 'desktop') {
                 setViewMode('desktop');
@@ -1487,22 +1658,22 @@
 
         const SUBCATEGORIES_BY_GAME = {
             rov: [
-                { key: 'all', label: 'ทั้งหมด (RoV)' },
+                { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'skin', label: 'ไก่สกิน' },
-                { key: 'pong', label: 'ไก่ปอง' }
+                { key: 'skin', label: 'ไอดีไก่สกิน' },
+                { key: 'pong', label: 'ไอดีไก่ปอง' }
             ],
             opbr: [
-                { key: 'all', label: 'ทั้งหมด (One Piece)' },
+                { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'gems', label: 'ดองเพชร', hasOsSelector: true },
-                { key: 'ex_le', label: 'ไก่ Ex/Le' }
+                { key: 'ex_le', label: 'ไอดีไก่Ex/Le' },
+                { key: 'gems', label: 'ไอดีดองเพชร', hasOsSelector: true }
             ],
             ranger: [
-                { key: 'all', label: 'ทั้งหมด (Rangers)' },
+                { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'bee', label: 'ไก่บี้' },
-                { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5 / ไอดีป้ายเหลือง' }
+                { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5/ฐาน 10' },
+                { key: 'bee', label: 'ไอดีไก่บี้' }
             ]
         };
 
@@ -1520,18 +1691,18 @@
 
         const GAME_SECTION_META = {
             rov: {
-                title: 'หมวดเกม RoV',
+                title: 'Arena of Valor (Rov)',
                 badge: 'ROV',
                 icon: 'fa-solid fa-shield-halved'
             },
             opbr: {
-                title: 'หมวดเกม One Piece Bounty Rush',
+                title: 'One Piece Bounty Rush (Opbr)',
                 badge: 'OPBR',
                 icon: 'fa-solid fa-anchor'
             },
             ranger: {
-                title: 'หมวดเกม LINE Rangers',
-                badge: 'RANGERS',
+                title: 'Line Ranger (Lrg)',
+                badge: 'LRG',
                 icon: 'fa-solid fa-rocket'
             }
         };
@@ -1624,7 +1795,7 @@
             }
             if (item.game === 'ranger') {
                 if (title.includes('ไก่บี้') || title.includes('บี้')) return 'bee';
-                if (title.includes('ไก่ฐาน') || title.includes('ฐาน 5') || title.includes('ฐาน5') || title.includes('ป้ายเหลือง')) {
+                if (title.includes('ไก่ฐาน') || title.includes('ฐาน 5') || title.includes('ฐาน5') || title.includes('ฐาน 10') || title.includes('ป้ายเหลือง')) {
                     return 'base5_yellow';
                 }
                 return 'ready';
@@ -1675,7 +1846,7 @@
             }
         };
 
-        window.syncAdminSubCategorySelect = function(gameSelectId, subSelectId, selectedVal = '', osSelectId = '') {
+        window.syncAdminSubCategorySelect = function(gameSelectId, subSelectId, selectedVal = '', osSelectId = '', selectedOs = '') {
             const gameEl = document.getElementById(gameSelectId);
             const subEl = document.getElementById(subSelectId);
             if (!gameEl || !subEl) return;
@@ -1686,7 +1857,7 @@
                 subEl.value = selectedVal;
             }
             if (osSelectId) {
-                syncAdminOsSelect(gameSelectId, subSelectId, osSelectId);
+                syncAdminOsSelect(gameSelectId, subSelectId, osSelectId, selectedOs);
             }
         };
 
@@ -1694,7 +1865,7 @@
             return `
                 <div class="bg-slate-950/85 border border-amber-200/30 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-bold text-amber-200">
-                        <i class="fa-solid fa-mobile-screen mr-1"></i> เลือกระบบดองเพชร:
+                        <i class="fa-solid fa-mobile-screen mr-1"></i> เลือกระบบไอดีดองเพชร:
                     </span>
                     <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
                         ${OS_OPTIONS.map(opt => {
@@ -1836,8 +2007,8 @@
                 const mainBtn = document.getElementById(`btn-cat-${c}`);
                 const gachaBtn = document.getElementById(`gacha-btn-cat-${c}`);
                 const cls = isSelected
-                    ? "w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow"
-                    : "w-full py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate";
+                    ? "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow"
+                    : "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate";
                 if (mainBtn) mainBtn.className = `cat-btn ${cls}`;
                 if (gachaBtn) gachaBtn.className = `gacha-cat-btn ${cls}`;
             });
@@ -1882,10 +2053,11 @@
                 list = list.filter(item => {
                     const subLabel = getSubCategoryLabel(item.game, inferSubCategory(item), item);
                     const titleMatch = String(item.title || '').toLowerCase().includes(kw);
+                    const descMatch = String(item.description || '').toLowerCase().includes(kw);
                     const gameMatch = String(item.game || '').toLowerCase().includes(kw);
                     const subMatch = String(subLabel || '').toLowerCase().includes(kw);
                     const priceMatch = String(item.price || '').toLowerCase().includes(kw);
-                    return titleMatch || gameMatch || subMatch || priceMatch;
+                    return titleMatch || descMatch || gameMatch || subMatch || priceMatch;
                 });
             }
 
@@ -2160,13 +2332,24 @@
             if (!prod) return;
             editingProductId = productId;
 
+            const gameVal = String(prod.game || 'rov').toLowerCase();
+            const subVal = inferSubCategory(prod);
+            const osVal = inferOsPlatform(prod);
+
             const nameInput = document.getElementById('editProductNameInput');
+            const gameInput = document.getElementById('editProductGameInput');
+            const priceInput = document.getElementById('editProductPriceInput');
+            const descInput = document.getElementById('editProductDescInput');
             const coverPreview = document.getElementById('editProductCoverPreview');
             const coverFileInput = document.getElementById('editProductCoverFile');
             const extraFileInput = document.getElementById('editProductExtraFiles');
             const clearCheck = document.getElementById('editClearExtraImagesCheck');
 
             if (nameInput) nameInput.value = prod.title || '';
+            if (gameInput) gameInput.value = ['rov', 'opbr', 'ranger'].includes(gameVal) ? gameVal : 'rov';
+            syncAdminSubCategorySelect('editProductGameInput', 'editProductSubCategoryInput', subVal, 'editProductOsInput', osVal);
+            if (priceInput) priceInput.value = Number(prod.price) || '';
+            if (descInput) descInput.value = prod.description || '';
             if (coverPreview) coverPreview.src = prod.image || '1797070975816.jpg';
             if (coverFileInput) coverFileInput.value = '';
             if (extraFileInput) extraFileInput.value = '';
@@ -2193,14 +2376,25 @@
             if (!prod) return;
 
             const nameInput = document.getElementById('editProductNameInput');
+            const gameInput = document.getElementById('editProductGameInput');
+            const subInput = document.getElementById('editProductSubCategoryInput');
+            const osInput = document.getElementById('editProductOsInput');
+            const priceInput = document.getElementById('editProductPriceInput');
+            const descInput = document.getElementById('editProductDescInput');
             const coverFileInput = document.getElementById('editProductCoverFile');
             const extraFileInput = document.getElementById('editProductExtraFiles');
             const clearCheck = document.getElementById('editClearExtraImagesCheck');
             const btn = document.getElementById('saveEditProductBtn');
 
             const newTitle = nameInput ? nameInput.value.trim() : '';
-            if (!newTitle) {
-                alert('กรุณากรอกชื่อไอดีให้เรียบร้อยครับ');
+            const newGame = gameInput ? gameInput.value : 'rov';
+            const newSub = subInput ? subInput.value : 'ready';
+            const newOs = (newGame === 'opbr' && newSub === 'gems' && osInput) ? osInput.value : '';
+            const newPrice = Number(priceInput ? priceInput.value : prod.price);
+            const newDesc = descInput ? descInput.value.trim() : '';
+
+            if (!newTitle || !newPrice || newPrice <= 0) {
+                alert('กรุณากรอกชื่อไอดีและราคาให้ถูกต้องครับ');
                 return;
             }
 
@@ -2211,7 +2405,12 @@
 
             try {
                 const updatePayload = {
-                    title: newTitle
+                    title: newTitle,
+                    game: newGame,
+                    subCategory: newSub,
+                    osPlatform: newOs,
+                    price: newPrice,
+                    description: newDesc
                 };
 
                 if (coverFileInput && coverFileInput.files && coverFileInput.files[0]) {
@@ -3053,6 +3252,7 @@
                 const imgSrc = p.image || '1797070975816.jpg';
                 const safeTitle = escapeJsSingleQuote(p.title || '');
                 const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
+                const descText = String(p.description || '').trim();
                 const moreBtnHtml = extraCount > 0
                     ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูป (${totalPhotos})</button>`
                     : '';
@@ -3069,9 +3269,12 @@
                     </div>
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${p.title}</h3>
-                        ${subLabel ? `<p class="text-[10px] text-sky-300/90 font-semibold mb-0.5 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
-                        <p class="text-[10px] sm:text-[11px] text-sky-100/85 mb-0.5"><i class="fa-solid fa-box mr-1 text-sky-300"></i> จำนวนสินค้า ${itemQty}</p>
-                        <p class="text-[10px] sm:text-[11px] text-sky-200/85 mb-2"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
+                        ${subLabel ? `<p class="text-[10px] text-sky-300/90 font-semibold mb-1 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
+                        <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] mb-1.5">
+                            <span class="text-sky-100/85 truncate"><i class="fa-solid fa-box mr-1 text-sky-300"></i>จำนวนสินค้า ${itemQty}</span>
+                            <span class="text-sky-200/85 truncate"><i class="fa-solid fa-fire mr-0.5 text-rose-400"></i>ขายไปแล้ว ${soldCount} ชิ้น</span>
+                        </div>
+                        ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/75 leading-snug mb-2 line-clamp-2">${descText}</p>` : ''}
                         ${moreBtnHtml}
                         <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
                             <span class="text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
@@ -3758,6 +3961,7 @@
             const osEl = document.getElementById('adminOsSelect');
             const osPlatform = (game === 'opbr' && subCategory === 'gems' && osEl) ? osEl.value : '';
             const price = parseFloat(document.getElementById('adminPrice').value);
+            const description = document.getElementById('adminDescription').value.trim();
             const secret = document.getElementById('adminSecret').value.trim();
             const fileInput = document.getElementById('adminImageFile');
             const extraInput = document.getElementById('adminExtraImagesFile');
@@ -3791,6 +3995,7 @@
                     subCategory,
                     osPlatform,
                     price,
+                    description,
                     image: mainImage,
                     images: extraImages,
                     extraImages,
@@ -3799,6 +4004,7 @@
 
                 document.getElementById('adminTitle').value = '';
                 document.getElementById('adminPrice').value = '';
+                document.getElementById('adminDescription').value = '';
                 if (osEl) osEl.value = '';
                 document.getElementById('adminImageFile').value = '';
                 document.getElementById('adminExtraImagesFile').value = '';
@@ -3842,4 +4048,4 @@
         window.closeTopupModal = () => document.getElementById('topupModal').classList.add('hidden');
     </script>
 </body>
-    </html>
+</html>
