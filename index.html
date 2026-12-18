@@ -447,8 +447,21 @@
         <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl space-y-4">
             <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2">
-                <i class="fa-solid fa-gear text-sky-300"></i> ตั้งค่าและการใช้งาน
+                <i class="fa-solid fa-gear text-sky-300"></i> <span data-i18n="settings">ตั้งค่าและการใช้งาน</span>
             </h3>
+
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3 space-y-2">
+                <p class="text-[11px] font-bold text-sky-200/80 flex items-center gap-1.5">
+                    <i class="fa-solid fa-language text-sky-300"></i> <span data-i18n="language">ภาษา / Language</span>
+                </p>
+                <div class="grid grid-cols-5 gap-1">
+                    <button type="button" data-lang="th" onclick="setSiteLanguage('th')" class="lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-sky-200 text-slate-950">ไทย</button>
+                    <button type="button" data-lang="en" onclick="setSiteLanguage('en')" class="lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-sky-100 border border-sky-200/20">EN</button>
+                    <button type="button" data-lang="ja" onclick="setSiteLanguage('ja')" class="lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-sky-100 border border-sky-200/20">日本語</button>
+                    <button type="button" data-lang="zh" onclick="setSiteLanguage('zh')" class="lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-sky-100 border border-sky-200/20">中文</button>
+                    <button type="button" data-lang="ko" onclick="setSiteLanguage('ko')" class="lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-sky-100 border border-sky-200/20">한국어</button>
+                </div>
+            </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2.5">
                 <p class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">บัญชีสมาชิก</p>
@@ -603,6 +616,38 @@
             <div>
                 <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ชื่อไอดี / ชื่อสินค้า</label>
                 <input type="text" id="editProductNameInput" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2.5 text-xs text-sky-50" placeholder="กรอกชื่อไอดีใหม่...">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">หมวดเกม</label>
+                    <select id="editProductGameInput" onchange="syncAdminSubCategorySelect('editProductGameInput', 'editProductSubCategoryInput', '', 'editProductOsInput')" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                        <option value="rov">RoV</option>
+                        <option value="opbr">Opbr</option>
+                        <option value="ranger">Lrg</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">หมวดย่อย</label>
+                    <select id="editProductSubCategoryInput" onchange="syncAdminOsSelect('editProductGameInput', 'editProductSubCategoryInput', 'editProductOsInput')" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50"></select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <select id="editProductOsInput" class="hidden col-span-2 bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                    <option value="">ไม่ระบุระบบ (AD / iOS)</option>
+                    <option value="ad">ระบบ AD</option>
+                    <option value="ios">ระบบ iOS</option>
+                </select>
+                <div class="col-span-2">
+                    <label class="block text-[11px] text-sky-100/85 font-medium mb-1">ราคา (บาท)</label>
+                    <input type="number" id="editProductPriceInput" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] text-sky-100/85 font-medium mb-1">คำอธิบายไอดี</label>
+                <textarea id="editProductDescInput" rows="2" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50" placeholder="เช่น ฮีโร่/สกินเด่น, ผูกอะไรไว้บ้าง..."></textarea>
             </div>
 
             <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3 space-y-2">
@@ -809,6 +854,7 @@
                             <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปภาพเพิ่มเติมของไอดี (เลือกได้หลายรูปพร้อมกัน)</label>
                             <input type="file" id="adminExtraImagesFile" accept="image/*" multiple class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1.5 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-300 file:text-slate-950">
                         </div>
+                        <textarea id="adminDescription" rows="2" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="คำอธิบายไอดี (แสดงด้านล่างการ์ดสินค้า)"></textarea>
                         <textarea id="adminSecret" rows="2" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50 font-mono" placeholder="ข้อมูลรหัสลับ (username:password)"></textarea>
                         <button onclick="addNewProduct()" id="addProductBtn" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold py-2 rounded-xl text-xs shadow">บันทึกสินค้าขึ้นหน้าร้าน</button>
                     </div>
@@ -1489,20 +1535,20 @@
             rov: [
                 { key: 'all', label: 'ทั้งหมด (RoV)' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'skin', label: 'ไก่สกิน' },
-                { key: 'pong', label: 'ไก่ปอง' }
+                { key: 'skin', label: 'ไอดีไก่สกิน' },
+                { key: 'pong', label: 'ไอดีไก่ปอง' }
             ],
             opbr: [
-                { key: 'all', label: 'ทั้งหมด (One Piece)' },
+                { key: 'all', label: 'ทั้งหมด (Opbr)' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'gems', label: 'ดองเพชร', hasOsSelector: true },
-                { key: 'ex_le', label: 'ไก่ Ex/Le' }
+                { key: 'ex_le', label: 'ไอดีไก่Ex/Le' },
+                { key: 'gems', label: 'ไอดีดองเพชร', hasOsSelector: true }
             ],
             ranger: [
-                { key: 'all', label: 'ทั้งหมด (Rangers)' },
+                { key: 'all', label: 'ทั้งหมด (Lrg)' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'bee', label: 'ไก่บี้' },
-                { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5 / ไอดีป้ายเหลือง' }
+                { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5/ฐาน 10' },
+                { key: 'bee', label: 'ไอดีไก่บี้' }
             ]
         };
 
@@ -3070,8 +3116,11 @@
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${p.title}</h3>
                         ${subLabel ? `<p class="text-[10px] text-sky-300/90 font-semibold mb-0.5 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
-                        <p class="text-[10px] sm:text-[11px] text-sky-100/85 mb-0.5"><i class="fa-solid fa-box mr-1 text-sky-300"></i> จำนวนสินค้า ${itemQty}</p>
-                        <p class="text-[10px] sm:text-[11px] text-sky-200/85 mb-2"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</p>
+                        <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-sky-100/85 mb-1.5">
+                            <span><i class="fa-solid fa-box mr-1 text-sky-300"></i> จำนวนสินค้า ${itemQty}</span>
+                            <span><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ขายไปแล้ว ${soldCount} ชิ้น</span>
+                        </div>
+                        ${p.description ? `<p class="text-[10px] sm:text-[11px] text-sky-200/75 bg-slate-950/60 border border-sky-200/15 rounded-xl px-2.5 py-1.5 mb-2 line-clamp-3">${p.description}</p>` : ''}
                         ${moreBtnHtml}
                         <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
                             <span class="text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
@@ -3841,5 +3890,33 @@
         window.openTopupModal = () => document.getElementById('topupModal').classList.remove('hidden');
         window.closeTopupModal = () => document.getElementById('topupModal').classList.add('hidden');
     </script>
+    <script>
+        (function initPnwI18n() {
+            const I18N = {
+                th: { settings: 'ตั้งค่าและการใช้งาน', language: 'ภาษา / Language' },
+                en: { settings: 'Settings', language: 'Language' },
+                ja: { settings: '設定', language: '言語' },
+                zh: { settings: '设置', language: '语言' },
+                ko: { settings: '설정', language: '언어' }
+            };
+            let currentLang = localStorage.getItem('pnw_lang') || 'th';
+            window.setSiteLanguage = function(lang) {
+                currentLang = I18N[lang] ? lang : 'th';
+                localStorage.setItem('pnw_lang', currentLang);
+                document.documentElement.lang = currentLang;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const k = el.getAttribute('data-i18n');
+                    if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+                });
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    const active = btn.dataset.lang === currentLang;
+                    btn.className = active
+                        ? 'lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-sky-200 text-slate-950'
+                        : 'lang-btn py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-sky-100 border border-sky-200/20';
+                });
+            };
+            window.addEventListener('DOMContentLoaded', () => setSiteLanguage(currentLang));
+        })();
+    </script>
 </body>
-</html>
+                        </html>
