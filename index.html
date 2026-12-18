@@ -3962,222 +3962,65 @@
     </script>
 
     <!-- Script แปลภาษา 5 ภาษาแบบใช้งานได้จริง -->
-    <script>
+        <script>
         (function initSiteTranslator() {
             const LANG_KEY = 'pnw_site_lang';
             const SUPPORTED = ['th', 'en', 'zh', 'ja', 'ko'];
 
+            const UNIT_LABELS = {
+                items: { th: 'รายการ', en: 'items', zh: '项', ja: '件', ko: '개' },
+                pcs:   { th: 'ชิ้น',   en: 'pcs',   zh: '件', ja: '点', ko: '개' },
+                spins: { th: 'ครั้ง', en: 'spins', zh: '次', ja: '回', ko: '회' },
+                visits:{ th: 'ครั้ง', en: 'visits',zh: '次', ja: '回', ko: '회' },
+                users: { th: 'คน',    en: 'users', zh: '人', ja: '人', ko: '명' },
+                pools: { th: 'ตู้',    en: 'pools', zh: '池', ja: '個', ko: '개' }
+            };
+
+            const GAME_TITLES = {
+                rov:    { th: 'หมวดเกม RoV', en: 'RoV Category', zh: 'RoV 专区', ja: 'RoV カテゴリ', ko: 'RoV 카테고리' },
+                opbr:   { th: 'หมวดเกม One Piece Bounty Rush', en: 'One Piece BR Category', zh: '海贼王 BR 专区', ja: 'ワンピバウンティ カテゴリ', ko: '원피스 BR 카테고리' },
+                ranger: { th: 'หมวดเกม LINE Rangers', en: 'LINE Rangers Category', zh: 'LINE Rangers 专区', ja: 'LINE レンジャー カテゴリ', ko: '라인 레인저스 카테고리' }
+            };
+
+            const TAG_TERMS = [
+                { th: 'ไอดีไก่ฐาน 5 / ไอดีป้ายเหลือง', en: 'Base 5 / Yellow Badge Acc', zh: '初始5星/黄牌号', ja: 'ベース5・黄バッジ垢', ko: '베이스5/노란배지 계정' },
+                { th: 'ไอดีพร้อมเล่น', en: 'Starter / Ready Acc', zh: '成品/可玩号', ja: '即戦力垢', ko: '바로플레이 계정' },
+                { th: 'ไก่สกิน', en: 'Skin Acc', zh: '皮肤号', ja: 'スキン垢', ko: '스킨 계정' },
+                { th: 'ไก่ปอง', en: 'Pong Acc', zh: 'Pong 号', ja: 'ポン垢', ko: '퐁 계정' },
+                { th: 'ดองเพชร', en: 'Gem Farm', zh: '囤钻号', ja: 'ダイヤ垢', ko: '보석 계정' },
+                { th: 'ไก่บี้', en: 'Bee Acc', zh: '蜜蜂号', ja: 'ビー垢', ko: '비 계정' },
+                { th: 'ระบบ AD', en: 'Android (AD)', zh: '安卓 (AD)', ja: 'Android (AD)', ko: '안드로이드 (AD)' },
+                { th: 'ระบบ iOS', en: 'iOS', zh: 'iOS', ja: 'iOS', ko: 'iOS' }
+            ];
+
             const PHRASE_GROUPS = [
-                {
-                    th: 'ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.',
-                    en: 'Automated Game Account Store • 24/7 Instant Delivery',
-                    zh: '自动游戏账号商城 • 24小时自动发货',
-                    ja: '自動ゲームアカウントストア • 24時間即時納品',
-                    ko: '자동 게임 계정 스토어 • 24시간 즉시 발송'
-                },
-                {
-                    th: 'เติมเงิน',
-                    en: 'Top Up',
-                    zh: '充值',
-                    ja: 'チャージ',
-                    ko: '충전'
-                },
-                {
-                    th: 'หลังบ้าน',
-                    en: 'Admin',
-                    zh: '后台',
-                    ja: '管理画面',
-                    ko: '관리자'
-                },
-                {
-                    th: 'พร้อมส่งคงเหลือ',
-                    en: 'In Stock',
-                    zh: '现货库存',
-                    ja: '在庫あり',
-                    ko: '재고 보유'
-                },
-                {
-                    th: 'ขายไปแล้ว',
-                    en: 'Sold',
-                    zh: '已售',
-                    ja: '販売済み',
-                    ko: '판매됨'
-                },
-                {
-                    th: 'ยอดสุ่มกาชา',
-                    en: 'Gacha Spins',
-                    zh: '扭蛋次数',
-                    ja: 'ガチャ回数',
-                    ko: '가챠 횟수'
-                },
-                {
-                    th: 'ยอดเข้าชม',
-                    en: 'Visits',
-                    zh: '访问量',
-                    ja: '閲覧数',
-                    ko: '방문자'
-                },
-                {
-                    th: 'สมัครสมาชิกแล้ว',
-                    en: 'Members',
-                    zh: '注册用户',
-                    ja: '登録者数',
-                    ko: '가입 회원'
-                },
-                {
-                    th: 'ทั้งหมด',
-                    en: 'All',
-                    zh: '全部',
-                    ja: 'すべて',
-                    ko: '전체'
-                },
-                {
-                    th: 'ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม...',
-                    en: 'Search accounts, skins, gacha...',
-                    zh: '搜索账号、皮肤、扭蛋...',
-                    ja: 'アカウント、スキン、ガチャを検索...',
-                    ko: '계정, 스킨, 가챠 검색...'
-                },
-                {
-                    th: 'รายการไอดีล่าสุด',
-                    en: 'Latest Accounts',
-                    zh: '最新账号',
-                    ja: '最新アカウント',
-                    ko: '최신 계정'
-                },
-                {
-                    th: 'ตู้สุ่มลุ้นไอดี / รางวัล',
-                    en: 'Gacha Account / Reward Pools',
-                    zh: '账号/奖励扭蛋池',
-                    ja: 'アカウント・報酬ガチャ',
-                    ko: '계정/보상 가챠'
-                },
-                {
-                    th: 'เข้าหน้าตู้สุ่ม >',
-                    en: 'Open Gacha >',
-                    zh: '进入扭蛋 >',
-                    ja: 'ガチャへ >',
-                    ko: '가챠 열기 >'
-                },
-                {
-                    th: 'สินค้าพร้อมส่ง',
-                    en: 'Available Items',
-                    zh: '现货商品',
-                    ja: '販売中アイテム',
-                    ko: '판매 중 상품'
-                },
-                {
-                    th: 'ประวัติของฉัน',
-                    en: 'My History',
-                    zh: '我的记录',
-                    ja: '利用履歴',
-                    ko: '내 기록'
-                },
-                {
-                    th: 'ซื้อทันที',
-                    en: 'Buy Now',
-                    zh: '立即购买',
-                    ja: '今すぐ購入',
-                    ko: '바로 구매'
-                },
-                {
-                    th: 'จำนวนสินค้า',
-                    en: 'Stock',
-                    zh: '库存',
-                    ja: '在庫',
-                    ko: '재고'
-                },
-                {
-                    th: 'สุ่มเลย!',
-                    en: 'Spin!',
-                    zh: '抽奖！',
-                    ja: '回す！',
-                    ko: '뽑기!'
-                },
-                {
-                    th: 'ของหมด',
-                    en: 'Sold Out',
-                    zh: '已售罄',
-                    ja: '品切れ',
-                    ko: '품절'
-                },
-                {
-                    th: 'กลับหน้าหลัก',
-                    en: 'Back to Home',
-                    zh: '返回首页',
-                    ja: 'ホームへ戻る',
-                    ko: '홈으로 돌아가기'
-                },
-                {
-                    th: 'ตั้งค่าและการใช้งาน',
-                    en: 'Settings & Preferences',
-                    zh: '设置与偏好',
-                    ja: '設定と環境設定',
-                    ko: '설정 및 환경설정'
-                },
-                {
-                    th: 'บัญชีสมาชิก',
-                    en: 'Account',
-                    zh: '会员账号',
-                    ja: 'アカウント',
-                    ko: '회원 계정'
-                },
-                {
-                    th: 'ยังไม่ได้เข้าสู่ระบบ',
-                    en: 'Not signed in',
-                    zh: '未登录',
-                    ja: '未ログイン',
-                    ko: '로그인되지 않음'
-                },
-                {
-                    th: 'เข้าสู่ระบบ / สมัครสมาชิก',
-                    en: 'Sign In / Sign Up',
-                    zh: '登录 / 注册',
-                    ja: 'ログイン / 新規登録',
-                    ko: '로그인 / 회원가입'
-                },
-                {
-                    th: 'ออกจากระบบ',
-                    en: 'Sign Out',
-                    zh: '退出登录',
-                    ja: 'ログアウト',
-                    ko: '로그아웃'
-                },
-                {
-                    th: 'ขนาดหน้าจอแสดงผล',
-                    en: 'Display Mode',
-                    zh: '显示模式',
-                    ja: '表示モード',
-                    ko: '화면 모드'
-                },
-                {
-                    th: 'มือถือ',
-                    en: 'Mobile',
-                    zh: '手机版',
-                    ja: 'モバイル',
-                    ko: '모바일'
-                },
-                {
-                    th: 'เดสก์ท็อป',
-                    en: 'Desktop',
-                    zh: '桌面版',
-                    ja: 'デスクトップ',
-                    ko: '데스크톱'
-                },
-                {
-                    th: 'โหมดมืดสนิท',
-                    en: 'Deep Dark Mode',
-                    zh: '极夜模式',
-                    ja: 'ディープダーク',
-                    ko: '딥 다크 모드'
-                },
-                {
-                    th: 'เสียงลมค่ำคืน',
-                    en: 'Night Breeze',
-                    zh: '夜风声',
-                    ja: '夜のそよ風',
-                    ko: '밤바람 소리'
-                }
+                { th: 'ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.', en: 'Automated Game Account Store • 24/7 Delivery', zh: '自动游戏账号商城 • 24小时发货', ja: '自動ゲームアカウント店 • 24時間納品', ko: '자동 게임 계정 스토어 • 24시간 발송' },
+                { th: 'เติมเงิน', en: 'Top Up', zh: '充值', ja: 'チャージ', ko: '충전' },
+                { th: 'หลังบ้าน', en: 'Admin', zh: '后台', ja: '管理画面', ko: '관리자' },
+                { th: 'พร้อมส่งคงเหลือ', en: 'In Stock', zh: '现货库存', ja: '在庫あり', ko: '재고 보유' },
+                { th: 'ขายไปแล้ว', en: 'Sold', zh: '已售', ja: '販売済み', ko: '판매됨' },
+                { th: 'ยอดสุ่มกาชา', en: 'Gacha Spins', zh: '扭蛋次数', ja: 'ガチャ回数', ko: '가챠 횟수' },
+                { th: 'ยอดเข้าชม', en: 'Visits', zh: '访问量', ja: '閲覧数', ko: '방문자' },
+                { th: 'สมัครสมาชิกแล้ว', en: 'Members', zh: '注册用户', ja: '登録者数', ko: '가입 회원' },
+                { th: 'ทั้งหมด', en: 'All', zh: '全部', ja: 'すべて', ko: '전체' },
+                { th: 'ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม...', en: 'Search accounts, skins, gacha...', zh: '搜索账号、皮肤、扭蛋...', ja: 'アカウント・スキン・ガチャ検索...', ko: '계정, 스킨, 가챠 검색...' },
+                { th: 'รายการไอดีล่าสุด', en: 'Latest Accounts', zh: '最新账号', ja: '最新アカウント', ko: '최신 계정' },
+                { th: 'รายการไอดีเก่าสุด', en: 'Oldest Accounts', zh: '最早账号', ja: '最古アカウント', ko: '오래된 계정' },
+                { th: 'ราคา: สูงไปต่ำ', en: 'Price: High to Low', zh: '价格：从高到低', ja: '価格：高い順', ko: '가격: 높은순' },
+                { th: 'ราคา: ต่ำไปสูง', en: 'Price: Low to High', zh: '价格：从低到高', ja: '価格：安い順', ko: '가격: 낮은순' },
+                { th: 'ตู้สุ่มลุ้นไอดี / รางวัล', en: 'Gacha Account Pools', zh: '账号/奖励扭蛋池', ja: 'アカウント・報酬ガチャ', ko: '계정/보상 가챠' },
+                { th: 'เข้าหน้าตู้สุ่ม >', en: 'Open Gacha >', zh: '进入扭蛋 >', ja: 'ガチャへ >', ko: '가챠 열기 >' },
+                { th: 'สินค้าพร้อมส่ง', en: 'Available Items', zh: '现货商品', ja: '販売中アイテム', ko: '판매 중 상품' },
+                { th: 'ประวัติของฉัน', en: 'My History', zh: '我的记录', ja: '利用履歴', ko: '내 기록' },
+                { th: 'ซื้อทันที', en: 'Buy Now', zh: '立即购买', ja: '今すぐ購入', ko: '바로 구매' },
+                { th: 'จำนวนสินค้า', en: 'Stock', zh: '库存', ja: '在庫', ko: '재고' },
+                { th: 'สุ่มเลย!', en: 'Spin!', zh: '抽奖！', ja: '回す！', ko: '뽑기!' },
+                { th: 'ของหมด', en: 'Sold Out', zh: '已售罄', ja: '品切れ', ko: '품절' },
+                { th: 'กลับหน้าหลัก', en: 'Back to Home', zh: '返回首页', ja: 'ホームへ戻る', ko: '홈으로 돌아가기' },
+                { th: 'เสียงลมค่ำคืน', en: 'Night Breeze', zh: '夜风声', ja: '夜のそよ風', ko: '밤바람 소리' },
+                { th: 'กำลังพัดเบา ๆ', en: 'Breeze Active', zh: '微风播放中', ja: 'そよ風再生中', ko: '바람 소리 재생 중' },
+                { th: 'ปิดเสียงอยู่', en: 'Muted', zh: '已静音', ja: '消音中', ko: '음소거됨' },
+                ...TAG_TERMS
             ];
 
             const EXACT_TO_TH = new Map();
@@ -4195,26 +4038,45 @@
 
             function translateText(raw, targetLang) {
                 if (!raw || typeof raw !== 'string') return raw;
-                const trimmed = raw.trim();
+                let out = raw;
+                const trimmed = out.trim();
                 if (!trimmed) return raw;
 
+                // 1) แปลข้อความตรงตัว
                 const thKey = EXACT_TO_TH.get(trimmed);
                 if (thKey) {
                     const found = PHRASE_GROUPS.find((g) => g.th === thKey);
-                    const nextVal = found?.[targetLang] || thKey;
-                    return raw.replace(trimmed, nextVal);
+                    return out.replace(trimmed, found?.[targetLang] || thKey);
                 }
 
-                // รองรับคำนำหน้าแบบ "จำนวนสินค้า 1", "ขายไปแล้ว 0 ชิ้น", "สุ่มไปแล้ว 2 ครั้ง"
-                const prefixMatch = trimmed.match(/^(จำนวนสินค้า|Stock|库存|在庫|재고|ขายไปแล้ว|Sold|已售|販売済み|판매됨|สุ่มไปแล้ว|Spins|已抽|回転数|뽑기 횟수)(\s+.*)$/i);
-                if (prefixMatch) {
-                    const baseTh = EXACT_TO_TH.get(prefixMatch[1]) || prefixMatch[1];
-                    const found = PHRASE_GROUPS.find((g) => g.th === baseTh);
-                    const nextPrefix = found?.[targetLang] || baseTh;
-                    return raw.replace(prefixMatch[1], nextPrefix);
+                // 2) แปลหัวข้อหมวดเกม
+                for (const key of Object.keys(GAME_TITLES)) {
+                    const thTitle = GAME_TITLES[key].th;
+                    if (out.includes(thTitle)) {
+                        out = out.replace(thTitle, GAME_TITLES[key][targetLang] || thTitle);
+                    }
                 }
 
-                return raw;
+                // 3) แปลตัวเลข + หน่วยนับ
+                out = out.replace(/(\d[\d,]*)\s*(รายการ|items|项|件|개)(?=\s*$)/i, (_, n) => `${n} ${UNIT_LABELS.items[targetLang]}`);
+                out = out.replace(/(\d[\d,]*)\s*(ชิ้น|pcs|点)(?=\s*$)/i, (_, n) => `${n} ${UNIT_LABELS.pcs[targetLang]}`);
+                out = out.replace(/(\d[\d,]*)\s*(ครั้ง|spins|次|回|회)(?=\s*$)/i, (_, n) => `${n} ${UNIT_LABELS.spins[targetLang]}`);
+                out = out.replace(/(\d[\d,]*)\s*(คน|users|人|명)(?=\s*$)/i, (_, n) => `${n} ${UNIT_LABELS.users[targetLang]}`);
+                out = out.replace(/(\d[\d,]*)\s*(ตู้|pools|池|個)(?=\s*$)/i, (_, n) => `${n} ${UNIT_LABELS.pools[targetLang]}`);
+
+                // 4) แปลคำนำหน้า/แท็กที่ฝังอยู่ในประโยค
+                for (const term of TAG_TERMS) {
+                    const sourceTerm = targetLang === 'th' ? term.en : term.th;
+                    if (out.includes(term.th) && targetLang !== 'th') {
+                        out = out.replaceAll(term.th, term[targetLang]);
+                    } else if (targetLang === 'th' && out.includes(term.en)) {
+                        out = out.replaceAll(term.en, term.th);
+                    } else if (sourceTerm && out.includes(sourceTerm)) {
+                        out = out.replaceAll(sourceTerm, term[targetLang]);
+                    }
+                }
+
+                return out;
             }
 
             let isTranslating = false;
@@ -4268,16 +4130,12 @@
             }
 
             window.syncLangButtonsUI = syncLangButtonsUI;
-            window.setSiteLanguage = function(lang) {
-                applyLanguage(lang);
-            };
+            window.setSiteLanguage = (lang) => applyLanguage(lang);
 
             const observer = new MutationObserver(() => {
                 if (isTranslating) return;
                 const saved = normalizeLang(localStorage.getItem(LANG_KEY) || 'th');
-                if (saved !== 'th') {
-                    applyLanguage(saved);
-                }
+                if (saved !== 'th') applyLanguage(saved);
             });
 
             window.addEventListener('DOMContentLoaded', () => {
