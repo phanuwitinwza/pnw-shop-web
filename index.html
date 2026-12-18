@@ -421,7 +421,7 @@
         </div>
     </section>
 
-    <!-- Modals (คงโครงสร้างเดิมทั้งหมด) -->
+    <!-- Modals -->
     <div id="sortSheetModal" onclick="closeSortSheetModal()" class="fixed inset-0 z-50 flex items-end justify-center bg-black/75 hidden">
         <div onclick="event.stopPropagation()" class="bottom-sheet-enter glass-modal border-t border-x border-sky-200/30 w-full max-w-lg rounded-t-3xl p-5 pb-7 shadow-2xl space-y-2">
             <div class="w-10 h-1 bg-sky-200/35 rounded-full mx-auto mb-2"></div>
@@ -774,19 +774,19 @@
             <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             <h3 id="authTitle" class="text-base font-extrabold text-sky-50 mb-3"><i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ / สมัครสมาชิก</h3>
             <div class="flex space-x-2 mb-4 bg-slate-950/75 p-1 rounded-xl border border-sky-200/20">
-                <button onclick="switchAuthType('user')" id="btnAuthUser" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition">ยูสเซอร์เนม</button>
-                <button onclick="switchAuthType('email')" id="btnAuthEmail" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition">อีเมล</button>
+                <button type="button" onclick="switchAuthType('user')" id="btnAuthUser" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition">ยูสเซอร์เนม</button>
+                <button type="button" onclick="switchAuthType('email')" id="btnAuthEmail" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition">อีเมล</button>
             </div>
             <div class="space-y-3">
                 <div id="fieldIdentifierContainer"><label id="identifierLabel" class="block text-[11px] text-sky-100/80 font-medium mb-1">ชื่อผู้ใช้ (Username)</label><input type="text" id="authIdentifier" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-sky-50" placeholder="ระบุยูสเซอร์เนมของคุณ"></div>
                 <div><label class="block text-[11px] text-sky-100/80 font-medium mb-1">รหัสผ่าน (6 ตัวขึ้นไป)</label><input type="password" id="authPassword" class="w-full bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-sky-50" placeholder="••••••••"></div>
-                <button onclick="handleAuthSubmit()" id="authSubmitBtn" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow">เข้าสู่ระบบ</button>
-                <div class="text-center pt-1"><button onclick="toggleAuthMode()" id="authSwitchToggle" class="text-[11px] text-sky-200 font-semibold hover:underline">ยังไม่มีบัญชี? สมัครสมาชิกใหม่</button></div>
+                <button type="button" onclick="handleAuthSubmit()" id="authSubmitBtn" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow">เข้าสู่ระบบ</button>
+                <div class="text-center pt-1"><button type="button" onclick="toggleAuthMode()" id="authSwitchToggle" class="text-[11px] text-sky-200 font-semibold hover:underline">ยังไม่มีบัญชี? สมัครสมาชิกใหม่</button></div>
             </div>
         </div>
     </div>
 
-    <!-- Scripts (คงระบบแบนเนอร์, ท้องฟ้า, มุมมอง, เสียงลม, Firebase ครบถ้วน) -->
+    <!-- Scripts -->
     <script>
         (function initHeroBannerController() {
             const AUTO_BANNERS = [{ index: 0, label: 'RoV' }, { index: 1, label: 'One Piece BR' }, { index: 2, label: 'LRG Overlord' }];
@@ -927,7 +927,7 @@
         })();
     </script>
 
-    <!-- Firebase & Store Logic (เรียกซิงก์ภาษาหลัง renderProducts / renderGachaPools) -->
+    <!-- Firebase & Store Logic -->
     <script>
         const API_BASE_URL = "https://pnw-shop-api.vercel.app";
         const TEST_ACCOUNT_USERNAME = "pnw_inwza100";
@@ -948,7 +948,7 @@
         let legacyOrdersCountMap = { buyTotal: 0, gachaTotal: 0, byTitle: {} };
         let currentFilter = 'all', currentSubFilter = 'all', currentOsFilter = 'all', currentSearchKeyword = '', currentSortMode = 'newest';
         let isGachaPageOpen = false, isRegisterMode = false, authType = 'user', currentUserBalance = 0;
-        let unsubscribeUserDoc = null, unsubscribeAdminOrders = null, unsubscribeAdminUsers = null, isMigratingSecrets = false;
+        let unsubscribeUserDoc = null, unsubscribeUserOrders = null, unsubscribeAdminOrders = null, unsubscribeAdminUsers = null, isMigratingSecrets = false;
         let pendingCheckoutItem = null, appliedPromo = null, editingProductId = null;
 
         const SUBCATEGORIES_BY_GAME = {
@@ -973,7 +973,111 @@
             }
         }
 
-        // คงฟังก์ชันหลักทั้งหมดเหมือนต้นฉบับ
+        // Auth Handlers (ครบถ้วน)
+        window.switchAuthType = function(type) {
+            authType = type;
+            const btnUser = document.getElementById('btnAuthUser');
+            const btnEmail = document.getElementById('btnAuthEmail');
+            const label = document.getElementById('identifierLabel');
+            const input = document.getElementById('authIdentifier');
+            if (type === 'user') {
+                if (btnUser) btnUser.className = "flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                if (btnEmail) btnEmail.className = "flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                if (label) label.innerText = "ชื่อผู้ใช้ (Username)";
+                if (input) input.placeholder = "ระบุยูสเซอร์เนมของคุณ";
+            } else {
+                if (btnEmail) btnEmail.className = "flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition";
+                if (btnUser) btnUser.className = "flex-1 py-1.5 rounded-lg text-xs font-bold text-sky-100 transition";
+                if (label) label.innerText = "อีเมล (Email)";
+                if (input) input.placeholder = "example@email.com";
+            }
+        };
+
+        window.toggleAuthMode = function() {
+            isRegisterMode = !isRegisterMode;
+            const title = document.getElementById('authTitle');
+            const btn = document.getElementById('authSubmitBtn');
+            const toggle = document.getElementById('authSwitchToggle');
+            if (title) title.innerHTML = isRegisterMode
+                ? '<i class="fa-solid fa-user-plus text-sky-200 mr-2"></i> สมัครสมาชิกใหม่'
+                : '<i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ / สมัครสมาชิก';
+            if (btn) btn.innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+            if (toggle) toggle.innerText = isRegisterMode ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
+        };
+
+        window.handleAuthSubmit = function() {
+            const rawInput = (document.getElementById('authIdentifier')?.value || '').trim();
+            const pass = document.getElementById('authPassword')?.value || '';
+            if (!rawInput || !pass) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
+
+            let email = rawInput;
+            if (authType === 'user') {
+                if (rawInput.includes('@')) { alert('กรุณาอย่าใส่เครื่องหมาย @ หากใช้ยูสเซอร์เนม'); return; }
+                email = `${rawInput.toLowerCase().replace(/\s+/g, '')}@pnwshop.internal`;
+            }
+
+            const btn = document.getElementById('authSubmitBtn');
+            if (btn) { btn.disabled = true; btn.innerText = 'กำลังดำเนินการ...'; }
+
+            const finish = () => {
+                if (btn) { btn.disabled = false; btn.innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'; }
+            };
+
+            if (isRegisterMode) {
+                auth.createUserWithEmailAndPassword(email, pass)
+                    .then((cred) => cred.user.updateProfile({ displayName: rawInput }).then(() => db.collection("users").doc(cred.user.uid).set({
+                        email,
+                        username: rawInput,
+                        balance: 0,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    })))
+                    .then(() => { finish(); alert('สมัครสมาชิกสำเร็จ!'); closeAuthModal(); })
+                    .catch((err) => { finish(); alert('สมัครไม่สำเร็จ: ' + err.message); });
+            } else {
+                auth.signInWithEmailAndPassword(email, pass)
+                    .then(() => { finish(); alert('เข้าสู่ระบบสำเร็จ!'); closeAuthModal(); })
+                    .catch((err) => { finish(); alert('เข้าสู่ระบบไม่สำเร็จ: ' + err.message); });
+            }
+        };
+
+        window.handleLogout = function() {
+            auth.signOut().then(() => {
+                closeSettingsModal();
+                alert('ออกจากระบบเรียบร้อยแล้ว');
+            });
+        };
+
+        function syncSettingsAccountUI(user, userData = {}) {
+            const infoEl = document.getElementById('settingsAccountInfo');
+            const actionsEl = document.getElementById('settingsAccountActions');
+            if (!infoEl || !actionsEl) return;
+
+            if (!user) {
+                infoEl.innerHTML = 'ยังไม่ได้เข้าสู่ระบบ';
+                actionsEl.innerHTML = `<button type="button" onclick="closeSettingsModal(); openAuthModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow"><i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบ / สมัครสมาชิก</button>`;
+                return;
+            }
+
+            const isAdmin = String(user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            const displayName = userData.username || user.displayName || user.email || 'สมาชิก';
+            const balanceVal = Number(userData.balance ?? userData.credit ?? currentUserBalance ?? 0);
+
+            infoEl.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sky-50 truncate">${displayName}</span>
+                    ${isAdmin ? '<span class="bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">ADMIN</span>' : ''}
+                </div>
+                <p class="text-[11px] text-sky-200/75 truncate mt-0.5">${user.email || ''}</p>
+                <p class="text-[11px] text-emerald-300 font-bold mt-1">ยอดเงินคงเหลือ: ${balanceVal.toFixed(2)} ฿</p>
+            `;
+            actionsEl.innerHTML = `
+                <div class="grid grid-cols-2 gap-1.5">
+                    ${isAdmin ? `<button type="button" onclick="closeSettingsModal(); openAdminModal();" class="bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold py-2 rounded-xl text-xs transition"><i class="fa-solid fa-screwdriver-wrench mr-1"></i> หลังบ้าน</button>` : `<button type="button" onclick="closeSettingsModal(); openTopupModal();" class="bg-sky-200 hover:bg-white text-slate-950 font-bold py-2 rounded-xl text-xs transition"><i class="fa-solid fa-bolt mr-1"></i> เติมเงิน</button>`}
+                    <button type="button" onclick="handleLogout()" class="bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold py-2 rounded-xl text-xs transition"><i class="fa-solid fa-right-from-bracket mr-1"></i> ออกจากระบบ</button>
+                </div>
+            `;
+        }
+
         async function callAdminSaveApi(payload) {
             const user = auth.currentUser;
             if (!user) throw new Error('กรุณาเข้าสู่ระบบบัญชีแอดมินก่อน');
@@ -1034,13 +1138,6 @@
         }
         window.selectSubCategory = (k) => { currentSubFilter = k || 'all'; if (!(currentFilter === 'opbr' && currentSubFilter === 'gems')) currentOsFilter = 'all'; renderSubCategoryBars(); refreshStoreDisplay(); };
         window.selectOsFilter = (k) => { currentOsFilter = k || 'all'; renderSubCategoryBars(); refreshStoreDisplay(); };
-        function getOrderPricingDetails(o) {
-            const finalPrice = Math.max(0, Number(o?.finalPrice ?? o?.netPrice ?? o?.price ?? 0) || 0);
-            const discount = Math.max(0, Number(o?.discount ?? o?.actualDiscount ?? 0) || 0);
-            const promoCode = String(o?.promoCode || '').trim();
-            const originalPrice = (o?.originalPrice !== undefined && o?.originalPrice !== null && o?.originalPrice !== '') ? (Number(o.originalPrice) || 0) : (finalPrice + discount);
-            return { hasPromoUsed: Boolean(promoCode) || discount > 0, promoCode, originalPrice, discount, finalPrice };
-        }
         function getItemCreatedMillis(item) {
             if (!item || !item.createdAt) return 0;
             if (typeof item.createdAt.toMillis === 'function') return item.createdAt.toMillis();
@@ -1152,7 +1249,6 @@
             triggerLangSync();
         };
 
-        // Listeners & Auth (ย่อส่วนที่เหลือให้ครบถ้วน)
         function makeStatDocId(t) { return String(t || '').trim().toLowerCase().replace(/[^a-z0-9ก-๙]+/g, '_').replace(/^_+|_+$/g, '') || 'item'; }
         function updateSummaryCounters() {
             const fp = currentFilter === 'all' ? allProducts : allProducts.filter(p => p.game === currentFilter);
@@ -1162,6 +1258,31 @@
             if (document.getElementById('statRegisteredUsers')) document.getElementById('statRegisteredUsers').innerText = `${Math.max(publicStatsData.totalMembers, allAdminUsers.length).toLocaleString('th-TH')} คน`;
             triggerLangSync();
         }
+
+        function listenUserOrders(uid) {
+            if (unsubscribeUserOrders) { unsubscribeUserOrders(); unsubscribeUserOrders = null; }
+            const buyEl = document.getElementById('myOrdersList');
+            const gachaEl = document.getElementById('myGachaList');
+            unsubscribeUserOrders = db.collection("orders").where("userId", "==", uid).onSnapshot((snap) => {
+                const orders = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => getItemCreatedMillis(b) - getItemCreatedMillis(a));
+                const buys = orders.filter(o => o.type !== 'gacha');
+                const gachas = orders.filter(o => o.type === 'gacha');
+                if (document.getElementById('buyCountBadge')) document.getElementById('buyCountBadge').innerText = buys.length;
+                if (document.getElementById('gachaCountBadge')) document.getElementById('gachaCountBadge').innerText = gachas.length;
+                if (buyEl) buyEl.innerHTML = buys.length ? buys.map(o => `<div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3 mb-2 text-xs flex flex-col gap-1"><div class="flex justify-between font-bold text-sky-50"><span>${o.title || 'รายการ'}</span><span class="text-sky-200">${Number(o.finalPrice ?? o.price ?? 0)} ฿</span></div><p class="font-mono text-emerald-300 break-all select-all">${o.secret || '-'}</p></div>`).join('') : '<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการซื้อ</p>';
+                if (gachaEl) gachaEl.innerHTML = gachas.length ? gachas.map(o => `<div class="bg-slate-950/75 border border-amber-200/20 rounded-2xl p-3 mb-2 text-xs flex flex-col gap-1"><div class="flex justify-between font-bold text-amber-200"><span>${o.title || 'ตู้สุ่ม'}</span><span>${Number(o.finalPrice ?? o.price ?? 0)} ฿</span></div><p class="font-mono text-emerald-300 break-all select-all">${o.secret || '-'}</p></div>`).join('') : '<p class="text-sky-200/65 text-xs text-center py-6">ยังไม่มีประวัติการสุ่ม</p>';
+            }, () => {});
+        }
+
+        window.switchHistoryTab = function(tab) {
+            const isBuy = tab === 'buy';
+            document.getElementById('myOrdersList')?.classList.toggle('hidden', !isBuy);
+            document.getElementById('myGachaList')?.classList.toggle('hidden', isBuy);
+            const b = document.getElementById('tabHistBuy'), g = document.getElementById('tabHistGacha');
+            if (b) b.className = isBuy ? "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center" : "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center";
+            if (g) g.className = !isBuy ? "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center" : "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center";
+        };
+
         window.addEventListener('DOMContentLoaded', () => {
             syncAdminSubCategorySelect('adminGame', 'adminSubCategory', '', 'adminOsSelect');
             syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput', '', 'gachaOsInput');
@@ -1171,19 +1292,34 @@
             db.collection("gacha_pools").onSnapshot(s => { allGachaPools = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => getItemCreatedMillis(b) - getItemCreatedMillis(a)); refreshStoreDisplay(); }, () => {});
             auth.onAuthStateChanged(user => {
                 if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+                if (unsubscribeUserOrders) { unsubscribeUserOrders(); unsubscribeUserOrders = null; }
                 const adminNavBtn = document.getElementById('adminNavBtn');
                 if (user) {
-                    if (user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) adminNavBtn?.classList.remove('hidden'); else adminNavBtn?.classList.add('hidden');
-                    unsubscribeUserDoc = db.collection("users").doc(user.uid).onSnapshot(d => { currentUserBalance = Number(d.data()?.balance ?? d.data()?.credit ?? 0); document.getElementById('navBalance').innerText = currentUserBalance.toFixed(2) + ' ฿'; }, () => {});
+                    const isAdmin = user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                    if (isAdmin) adminNavBtn?.classList.remove('hidden'); else adminNavBtn?.classList.add('hidden');
+                    syncSettingsAccountUI(user, { balance: currentUserBalance });
+                    listenUserOrders(user.uid);
+                    unsubscribeUserDoc = db.collection("users").doc(user.uid).onSnapshot(d => {
+                        const data = d.exists ? d.data() : {};
+                        currentUserBalance = Number(data?.balance ?? data?.credit ?? 0);
+                        document.getElementById('navBalance').innerText = currentUserBalance.toFixed(2) + ' ฿';
+                        syncSettingsAccountUI(user, data);
+                    }, () => {});
                 } else {
-                    currentUserBalance = 0; adminNavBtn?.classList.add('hidden'); document.getElementById('navBalance').innerText = '0.00 ฿';
+                    currentUserBalance = 0;
+                    adminNavBtn?.classList.add('hidden');
+                    document.getElementById('navBalance').innerText = '0.00 ฿';
+                    syncSettingsAccountUI(null);
+                    if (document.getElementById('myOrdersList')) document.getElementById('myOrdersList').innerHTML = '<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>';
+                    if (document.getElementById('myGachaList')) document.getElementById('myGachaList').innerHTML = '<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>';
                 }
             });
         });
+
         window.filterCategory = (cat) => { currentFilter = cat; currentSubFilter = 'all'; currentOsFilter = 'all'; syncCategoryButtonsUI(); renderSubCategoryBars(); window.syncHeroBannerByCategory?.(cat); refreshStoreDisplay(); };
-        window.openSettingsModal = () => { window.syncLangButtonsUI?.(); document.getElementById('settingsModal')?.classList.remove('hidden'); };
+        window.openSettingsModal = () => { window.syncLangButtonsUI?.(); syncSettingsAccountUI(auth.currentUser, { balance: currentUserBalance }); document.getElementById('settingsModal')?.classList.remove('hidden'); };
         window.closeSettingsModal = () => document.getElementById('settingsModal')?.classList.add('hidden');
-        window.openAuthModal = () => document.getElementById('authModal')?.classList.remove('hidden');
+        window.openAuthModal = () => { switchAuthType('user'); document.getElementById('authModal')?.classList.remove('hidden'); };
         window.closeAuthModal = () => document.getElementById('authModal')?.classList.add('hidden');
         window.openTopupModal = () => document.getElementById('topupModal')?.classList.remove('hidden');
         window.closeTopupModal = () => document.getElementById('topupModal')?.classList.add('hidden');
@@ -1195,7 +1331,7 @@
         window.closeEditProductModal = () => document.getElementById('editProductModal')?.classList.add('hidden');
     </script>
 
-    <!-- Script แปลภาษา 5 ภาษาแบบใช้งานได้จริง (แปลรวมชื่อไอดีที่ปนอังกฤษ + ดักคำที่โดนตัด) -->
+    <!-- Script แปลภาษา 5 ภาษา -->
     <script>
         (function initSiteTranslator() {
             const LANG_KEY = 'pnw_site_lang';
@@ -1290,7 +1426,6 @@
                     return out.replace(trimmed, found?.[targetLang] || thKey);
                 }
 
-                // ดักคำขึ้นต้นที่มักโดนตัด ...
                 if (/^จำนวนสินค้า/.test(trimmed)) {
                     const map = { en: 'Stock', zh: '库存', ja: '在庫', ko: '재고' };
                     out = out.replace(/จำนวนสินค้า/, map[targetLang] || 'Stock');
@@ -1347,6 +1482,7 @@
                             const parent = node.parentElement;
                             if (!parent) return NodeFilter.FILTER_REJECT;
                             if (['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION'].includes(parent.tagName)) return NodeFilter.FILTER_REJECT;
+                            if (parent.closest('#settingsAccountInfo, #settingsAccountActions, #authModal')) return NodeFilter.FILTER_REJECT;
                             return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
                         }
                     });
