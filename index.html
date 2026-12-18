@@ -140,7 +140,7 @@
 
     <canvas id="nightSkyCanvas"></canvas>
 
-    <!-- Header (ลบปุ่มหลังบ้านข้างเติมเงินออกแล้ว) -->
+    <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg w-full">
         <div class="desktop-container max-w-7xl mx-auto px-2 sm:px-4 h-14 sm:h-20 flex items-center justify-between gap-1 sm:gap-2 min-w-0">
             <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0 min-w-0">
@@ -259,10 +259,10 @@
             </div>
         </div>
 
-        <!-- หมวดหมู่ (ทั้งหมด | Arena of Valor (Rov) | One Piece Bounty Rush (Opbr) | Line Ranger (Lrg)) -->
+        <!-- หมวดหมู่ -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
-                <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('all')" id="btn-cat-all" data-i18n="catAll" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
                 <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
                 <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
@@ -276,7 +276,7 @@
             <div class="flex items-center gap-1.5 w-full">
                 <div class="relative flex-1 min-w-0">
                     <i class="fa-solid fa-magnifying-glass text-sky-300/75 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="storeSearchInput" oninput="handleStoreSearchInput()" placeholder="ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
+                    <input type="text" id="storeSearchInput" data-i18n-placeholder="searchPlaceholder" oninput="handleStoreSearchInput()" placeholder="ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
                     <button type="button" id="clearStoreSearchBtn" onclick="clearStoreSearch()" aria-label="ล้างคำค้นหา" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-200 flex items-center justify-center text-[10px] transition">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
@@ -290,7 +290,7 @@
             </div>
         </div>
 
-        <!-- แถบกดเข้าหน้าตู้สุ่มขนาดกะทัดรัด -->
+        <!-- แถบกดเข้าหน้าตู้สุ่ม -->
         <div class="mb-5 sm:mb-6 w-full">
             <button type="button" onclick="openGachaPageView()" class="w-full glass-panel hover:bg-slate-900/85 border border-amber-200/30 hover:border-amber-200/60 rounded-xl px-3 py-2 shadow transition flex items-center justify-between gap-2 text-left">
                 <span data-i18n="gachaBannerTitle" class="text-xs sm:text-sm font-bold text-amber-200 truncate">ตู้สุ่มลุ้นไอดี / รางวัล</span>
@@ -314,16 +314,16 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 border-b border-sky-200/15 pb-3">
                 <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> <span data-i18n="myHistory">ประวัติของฉัน</span></h3>
                 <div class="grid grid-cols-2 sm:flex gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 w-full sm:w-auto">
-                    <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center">ประวัติการซื้อ (<span id="buyCountBadge">0</span>)</button>
-                    <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center">ประวัติการสุ่ม (<span id="gachaCountBadge">0</span>)</button>
+                    <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center"><span data-i18n="historyBuy">ประวัติการซื้อ</span> (<span id="buyCountBadge">0</span>)</button>
+                    <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center"><span data-i18n="historyGacha">ประวัติการสุ่ม</span> (<span id="gachaCountBadge">0</span>)</button>
                 </div>
             </div>
             
             <div id="myOrdersList">
-                <p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>
+                <p data-i18n="loginToViewOrders" class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>
             </div>
             <div id="myGachaList" class="hidden">
-                <p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>
+                <p data-i18n="loginToViewGacha" class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>
             </div>
         </div>
     </main>
@@ -341,7 +341,7 @@
                         <i class="fa-solid fa-dice text-amber-300"></i>
                         <span data-i18n="gachaPageTitle">หน้าตู้สุ่มลุ้นไอดี / รางวัล</span>
                     </h2>
-                    <p class="text-[10px] sm:text-xs text-sky-200/75 truncate">เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที</p>
+                    <p data-i18n="gachaPageSubtitle" class="text-[10px] sm:text-xs text-sky-200/75 truncate">เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที</p>
                 </div>
             </div>
             <span id="gachaPoolCount" class="text-xs font-bold glass-panel px-3 py-1.5 rounded-full text-amber-200 border border-amber-200/30 shrink-0">0 ตู้</span>
@@ -349,7 +349,7 @@
 
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
-                <button onclick="filterCategory('all')" id="gacha-btn-cat-all" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
+                <button onclick="filterCategory('all')" id="gacha-btn-cat-all" data-i18n="catAll" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
                 <button onclick="filterCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
                 <button onclick="filterCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
@@ -363,7 +363,7 @@
             <div class="flex items-center gap-1.5 w-full">
                 <div class="relative flex-1 min-w-0">
                     <i class="fa-solid fa-magnifying-glass text-sky-300/75 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="gachaSearchInput" oninput="syncSearchFromGacha(this.value)" placeholder="ค้นหาชื่อตู้สุ่ม, เกม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
+                    <input type="text" id="gachaSearchInput" data-i18n-placeholder="gachaSearchPlaceholder" oninput="syncSearchFromGacha(this.value)" placeholder="ค้นหาชื่อตู้สุ่ม, เกม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
                     <button type="button" id="clearGachaSearchBtn" onclick="clearStoreSearch()" aria-label="ล้างคำค้นหา" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-200 flex items-center justify-center text-[10px] transition">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
@@ -394,13 +394,13 @@
         <div onclick="event.stopPropagation()" class="bottom-sheet-enter glass-modal border-t border-x border-sky-200/30 w-full max-w-lg rounded-t-3xl p-5 pb-7 shadow-2xl space-y-2">
             <div class="w-10 h-1 bg-sky-200/35 rounded-full mx-auto mb-2"></div>
             <div class="flex items-center justify-between pb-2 border-b border-sky-200/15">
-                <h3 class="text-base font-extrabold text-sky-50 mx-auto">เรียงลำดับ</h3>
+                <h3 data-i18n="sortTitle" class="text-base font-extrabold text-sky-50 mx-auto">เรียงลำดับ</h3>
             </div>
 
             <button type="button" onclick="selectSortOption('newest')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
                 <div class="min-w-0">
-                    <p class="text-sm font-bold text-sky-50">รายการไอดีล่าสุด</p>
-                    <p class="text-[11px] text-sky-200/70">แสดงรายการที่ลงขายล่าสุดก่อน</p>
+                    <p data-i18n="sortNewest" class="text-sm font-bold text-sky-50">รายการไอดีล่าสุด</p>
+                    <p data-i18n="sortNewestDesc" class="text-[11px] text-sky-200/70">แสดงรายการที่ลงขายล่าสุดก่อน</p>
                 </div>
                 <span id="sort-radio-newest" class="w-5 h-5 rounded-full border-2 border-sky-200 flex items-center justify-center shrink-0">
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-200"></span>
@@ -409,8 +409,8 @@
 
             <button type="button" onclick="selectSortOption('oldest')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
                 <div class="min-w-0">
-                    <p class="text-sm font-bold text-sky-50">รายการไอดีเก่าสุด</p>
-                    <p class="text-[11px] text-sky-200/70">แสดงรายการที่ลงขายไว้นานที่สุดก่อน</p>
+                    <p data-i18n="sortOldest" class="text-sm font-bold text-sky-50">รายการไอดีเก่าสุด</p>
+                    <p data-i18n="sortOldestDesc" class="text-[11px] text-sky-200/70">แสดงรายการที่ลงขายไว้นานที่สุดก่อน</p>
                 </div>
                 <span id="sort-radio-oldest" class="w-5 h-5 rounded-full border-2 border-sky-200/45 flex items-center justify-center shrink-0">
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-200 hidden"></span>
@@ -419,8 +419,8 @@
 
             <button type="button" onclick="selectSortOption('price_desc')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
                 <div class="min-w-0">
-                    <p class="text-sm font-bold text-sky-50">ราคา: สูงไปต่ำ</p>
-                    <p class="text-[11px] text-sky-200/70">เรียงตามราคาไอดีและตู้สุ่มจากมากไปน้อย</p>
+                    <p data-i18n="sortPriceDesc" class="text-sm font-bold text-sky-50">ราคา: สูงไปต่ำ</p>
+                    <p data-i18n="sortPriceDescSub" class="text-[11px] text-sky-200/70">เรียงตามราคาไอดีและตู้สุ่มจากมากไปน้อย</p>
                 </div>
                 <span id="sort-radio-price_desc" class="w-5 h-5 rounded-full border-2 border-sky-200/45 flex items-center justify-center shrink-0">
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-200 hidden"></span>
@@ -429,8 +429,8 @@
 
             <button type="button" onclick="selectSortOption('price_asc')" class="w-full py-3 px-2 rounded-2xl hover:bg-slate-900/80 transition flex items-center justify-between gap-3 text-left">
                 <div class="min-w-0">
-                    <p class="text-sm font-bold text-sky-50">ราคา: ต่ำไปสูง</p>
-                    <p class="text-[11px] text-sky-200/70">เรียงตามราคาไอดีและตู้สุ่มจากน้อยไปมาก</p>
+                    <p data-i18n="sortPriceAsc" class="text-sm font-bold text-sky-50">ราคา: ต่ำไปสูง</p>
+                    <p data-i18n="sortPriceAscSub" class="text-[11px] text-sky-200/70">เรียงตามราคาไอดีและตู้สุ่มจากน้อยไปมาก</p>
                 </div>
                 <span id="sort-radio-price_asc" class="w-5 h-5 rounded-full border-2 border-sky-200/45 flex items-center justify-center shrink-0">
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-200 hidden"></span>
@@ -439,7 +439,7 @@
         </div>
     </div>
 
-    <!-- MODAL: ฟันเฟืองตั้งค่า (ย้ายปุ่มหลังบ้านมาไว้ที่นี่ + เพิ่มปุ่มเปลี่ยนภาษา 5 ภาษา) -->
+    <!-- MODAL: ฟันเฟืองตั้งค่า (ย้ายปุ่มหลังบ้านลงมาไว้ด้านล่างกล่องเปลี่ยนภาษา 5 ภาษา) -->
     <div id="settingsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
         <div class="glass-modal border border-sky-200/30 w-full max-w-sm rounded-3xl p-5 relative shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
             <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -447,20 +447,14 @@
                 <i class="fa-solid fa-gear text-sky-300"></i> <span data-i18n="settingsTitle">ตั้งค่าและการใช้งาน</span>
             </h3>
 
-            <!-- ปุ่มหลังบ้าน (แสดงเฉพาะแอดมิน) -->
-            <button id="adminNavBtn" onclick="closeSettingsModal(); openAdminModal();" class="w-full bg-amber-200 hover:bg-amber-100 text-slate-950 font-extrabold py-2.5 rounded-2xl text-xs transition hidden shadow flex items-center justify-center gap-2">
-                <i class="fa-solid fa-screwdriver-wrench"></i>
-                <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
-            </button>
-
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2.5">
-                <p class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">บัญชีสมาชิก</p>
+                <p data-i18n="accountSection" class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">บัญชีสมาชิก</p>
                 <div id="settingsAccountInfo" class="text-xs text-sky-100">
                     ยังไม่ได้เข้าสู่ระบบ
                 </div>
                 <div id="settingsAccountActions" class="pt-1">
                     <button onclick="closeSettingsModal(); openAuthModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow">
-                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> <span data-i18n="loginRegister">เข้าสู่ระบบ / สมัครสมาชิก</span>
                     </button>
                 </div>
             </div>
@@ -480,22 +474,28 @@
                 </div>
             </div>
 
+            <!-- ปุ่มหลังบ้าน (ย้ายลงมาด้านล่างเปลี่ยนภาษา) -->
+            <button id="adminNavBtn" onclick="closeSettingsModal(); openAdminModal();" class="w-full bg-amber-200 hover:bg-amber-100 text-slate-950 font-extrabold py-2.5 rounded-2xl text-xs transition hidden shadow flex items-center justify-center gap-2">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
+            </button>
+
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
-                <p class="text-[11px] font-bold text-sky-200/80">ขนาดหน้าจอแสดงผล</p>
+                <p data-i18n="viewSizeLabel" class="text-[11px] font-bold text-sky-200/80">ขนาดหน้าจอแสดงผล</p>
                 <div class="grid grid-cols-2 gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-sky-200/15">
                     <button type="button" id="btnViewMobile" onclick="setViewMode('mobile')" class="py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-mobile-screen-button"></i> มือถือ
+                        <i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="viewMobile">มือถือ</span>
                     </button>
                     <button type="button" id="btnViewDesktop" onclick="setViewMode('desktop')" class="py-2 rounded-lg text-xs font-bold text-sky-100 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-desktop"></i> เดสก์ท็อป
+                        <i class="fa-solid fa-desktop"></i> <span data-i18n="viewDesktop">เดสก์ท็อป</span>
                     </button>
                 </div>
             </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-bold text-sky-50">โหมดมืดสนิท</p>
-                    <p class="text-[10px] text-sky-200/65">ลดแสงพื้นหลังให้มืดลง</p>
+                    <p data-i18n="deepDarkTitle" class="text-xs font-bold text-sky-50">โหมดมืดสนิท</p>
+                    <p data-i18n="deepDarkDesc" class="text-[10px] text-sky-200/65">ลดแสงพื้นหลังให้มืดลง</p>
                 </div>
                 <button type="button" id="btnDeepDark" onclick="toggleDeepDarkMode()" class="bg-slate-900 hover:bg-slate-800 border border-sky-200/30 text-sky-100 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-moon text-amber-300"></i>
@@ -510,7 +510,7 @@
         <div id="ambientDrawer" class="hidden glass-modal border border-sky-200/30 w-72 max-w-[calc(100vw-2rem)] rounded-3xl p-3.5 mb-2.5 shadow-2xl space-y-3">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-sky-100 flex items-center gap-1.5">
-                    <i class="fa-solid fa-wind text-sky-300"></i> ทุ่งราบยามค่ำคืน
+                    <i class="fa-solid fa-wind text-sky-300"></i> <span data-i18n="ambientTitle">ทุ่งราบยามค่ำคืน</span>
                 </span>
                 <button type="button" onclick="toggleAmbientDrawer()" class="text-sky-200/70 hover:text-white text-xs px-1.5 py-0.5">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -520,7 +520,7 @@
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-bold text-sky-50">สายลมกลางทุ่งหญ้า</p>
+                        <p data-i18n="ambientSub" class="text-xs font-bold text-sky-50">สายลมกลางทุ่งหญ้า</p>
                         <p id="ambientStatusText" class="text-[10px] text-sky-200/65">ปิดเสียงอยู่</p>
                     </div>
                     <button type="button" id="ambientPlayBtn" onclick="toggleNightMeadowAmbient()" class="w-9 h-9 rounded-full bg-sky-200 hover:bg-white text-slate-950 flex items-center justify-center text-xs shadow transition">
@@ -530,7 +530,7 @@
 
                 <div>
                     <div class="flex justify-between text-[10px] text-sky-200/75 mb-1">
-                        <span>ระดับเสียงลม</span>
+                        <span data-i18n="ambientVolume">ระดับเสียงลม</span>
                         <span id="ambientVolumeLabel">60%</span>
                     </div>
                     <input type="range" id="ambientVolumeSlider" min="0" max="100" value="60" oninput="setNightMeadowVolume(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg accent-sky-300 cursor-pointer">
@@ -610,7 +610,7 @@
         </div>
     </div>
 
-    <!-- MODAL: แก้ไขข้อมูลและรูปภาพของไอดีที่ลงขายไปแล้ว (เพิ่ม หมวดเกม, หมวดย่อย, AD/iOS, ราคา, คำอธิบาย) -->
+    <!-- MODAL: แก้ไขข้อมูลและรูปภาพของไอดีที่ลงขายไปแล้ว -->
     <div id="editProductModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 hidden p-4">
         <div class="glass-modal border border-sky-200/35 w-full max-w-md rounded-3xl p-5 relative max-h-[90vh] overflow-y-auto shadow-2xl space-y-3">
             <button type="button" onclick="closeEditProductModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -966,9 +966,9 @@
             ];
 
             const CATEGORY_LOCK_SLIDES = {
-                rov: { index: 0, label: 'ล็อคหมวด Arena of Valor (Rov)' },
-                opbr: { index: 1, label: 'ล็อคหมวด One Piece Bounty Rush (Opbr)' },
-                ranger: { index: 2, label: 'ล็อคหมวด Line Ranger (Lrg)' }
+                rov: { index: 0, label: 'Arena of Valor (Rov)' },
+                opbr: { index: 1, label: 'One Piece Bounty Rush (Opbr)' },
+                ranger: { index: 2, label: 'Line Ranger (Lrg)' }
             };
 
             const AUTO_INTERVAL_MS = 15000;
@@ -1038,10 +1038,22 @@
                 }, AUTO_INTERVAL_MS);
             }
 
+            window.updateBannerModeText = function() {
+                if (!badgeText) return;
+                const tr = typeof window.t === 'function' ? window.t : (k => k);
+                if (activeCategory === 'all') {
+                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
+                    badgeText.innerText = tr('bannerAuto');
+                } else {
+                    const locked = CATEGORY_LOCK_SLIDES[activeCategory];
+                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock text-amber-300';
+                    badgeText.innerText = locked ? `${tr('bannerLockPrefix')} ${locked.label}` : tr('bannerLockPrefix');
+                }
+            };
+
             window.selectAutoBanner = function(index) {
                 activeCategory = 'all';
-                if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
-                if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์ (15 วิ)';
+                window.updateBannerModeText();
                 autoIndex = ((index % AUTO_BANNERS.length) + AUTO_BANNERS.length) % AUTO_BANNERS.length;
                 showSlide(AUTO_BANNERS[autoIndex].index);
                 renderDots();
@@ -1056,8 +1068,7 @@
                         : autoIndex;
                     const baseIdx = currentBannerIdx >= 0 ? currentBannerIdx : autoIndex;
                     activeCategory = 'all';
-                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
-                    if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์ (15 วิ)';
+                    window.updateBannerModeText();
                     autoIndex = ((baseIdx + delta) % AUTO_BANNERS.length + AUTO_BANNERS.length) % AUTO_BANNERS.length;
                 } else {
                     autoIndex = ((autoIndex + delta) % AUTO_BANNERS.length + AUTO_BANNERS.length) % AUTO_BANNERS.length;
@@ -1069,18 +1080,15 @@
 
             window.syncHeroBannerByCategory = function(cat) {
                 activeCategory = cat || 'all';
+                window.updateBannerModeText();
 
                 if (activeCategory === 'all') {
-                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-rotate text-sky-300';
-                    if (badgeText) badgeText.innerText = 'ออโต้ 3 แบนเนอร์ (15 วิ)';
                     showSlide(AUTO_BANNERS[autoIndex].index);
                     renderDots();
                     startAutoLoop();
                 } else {
                     stopAutoLoop();
-                    const locked = CATEGORY_LOCK_SLIDES[activeCategory] || { index: 0, label: 'ล็อคหมวดหมู่' };
-                    if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock text-amber-300';
-                    if (badgeText) badgeText.innerText = locked.label;
+                    const locked = CATEGORY_LOCK_SLIDES[activeCategory] || { index: 0, label: '' };
                     showSlide(locked.index);
                     renderDots();
                 }
@@ -1090,6 +1098,7 @@
                 showSlide(AUTO_BANNERS[autoIndex].index);
                 renderDots();
                 startAutoLoop();
+                window.updateBannerModeText();
             });
         })();
     </script>
@@ -1248,99 +1257,439 @@
         })();
     </script>
 
-    <!-- Script สวิตช์มุมมอง โหมดมืด และ 5 ภาษา -->
+    <!-- Script สวิตช์มุมมอง โหมดมืด และระบบแปล 5 ภาษาเต็มรูปแบบ -->
     <script>
         const UI_TRANSLATIONS = {
             th: {
                 tagline: 'ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.',
                 topup: 'เติมเงิน',
                 settingsTitle: 'ตั้งค่าและการใช้งาน',
+                accountSection: 'บัญชีสมาชิก',
+                notLoggedIn: 'ยังไม่ได้เข้าสู่ระบบ',
+                loginRegister: 'เข้าสู่ระบบ / สมัครสมาชิก',
+                logout: 'ออกจากระบบ',
                 adminPanel: 'หลังบ้าน PNW Shop',
                 languageLabel: 'ภาษา / Language',
+                viewSizeLabel: 'ขนาดหน้าจอแสดงผล',
+                viewMobile: 'มือถือ',
+                viewDesktop: 'เดสก์ท็อป',
+                deepDarkTitle: 'โหมดมืดสนิท',
+                deepDarkDesc: 'ลดแสงพื้นหลังให้มืดลง',
+                modeNormal: 'ปกติ',
+                modeDark: 'มืดสนิท',
                 statAvailable: 'พร้อมส่งคงเหลือ',
                 statSold: 'ขายไปแล้ว',
                 statGacha: 'ยอดสุ่มกาชา',
                 statVisits: 'ยอดเข้าชม',
                 statMembers: 'สมัครสมาชิกแล้ว',
+                unitPiece: 'ชิ้น',
+                unitTime: 'ครั้ง',
+                unitPerson: 'คน',
+                unitItem: 'รายการ',
+                unitPool: 'ตู้',
+                catAll: 'ทั้งหมด',
+                searchPlaceholder: 'ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม...',
+                gachaSearchPlaceholder: 'ค้นหาชื่อตู้สุ่ม, เกม...',
+                sortTitle: 'เรียงลำดับ',
+                sortNewest: 'รายการไอดีล่าสุด',
+                sortNewestDesc: 'แสดงรายการที่ลงขายล่าสุดก่อน',
+                sortOldest: 'รายการไอดีเก่าสุด',
+                sortOldestDesc: 'แสดงรายการที่ลงขายไว้นานที่สุดก่อน',
+                sortPriceDesc: 'ราคา: สูงไปต่ำ',
+                sortPriceDescSub: 'เรียงตามราคาไอดีและตู้สุ่มจากมากไปน้อย',
+                sortPriceAsc: 'ราคา: ต่ำไปสูง',
+                sortPriceAscSub: 'เรียงตามราคาไอดีและตู้สุ่มจากน้อยไปมาก',
                 gachaBannerTitle: 'ตู้สุ่มลุ้นไอดี / รางวัล',
                 gachaBannerCta: 'เข้าหน้าตู้สุ่ม >',
                 readyProducts: 'สินค้าพร้อมส่ง',
                 myHistory: 'ประวัติของฉัน',
+                historyBuy: 'ประวัติการซื้อ',
+                historyGacha: 'ประวัติการสุ่ม',
+                loginToViewOrders: 'กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม',
+                loginToViewGacha: 'กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม',
                 backHome: 'กลับหน้าหลัก',
-                gachaPageTitle: 'หน้าตู้สุ่มลุ้นไอดี / รางวัล'
+                gachaPageTitle: 'หน้าตู้สุ่มลุ้นไอดี / รางวัล',
+                gachaPageSubtitle: 'เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที',
+                ambientTitle: 'ทุ่งราบยามค่ำคืน',
+                ambientSub: 'สายลมกลางทุ่งหญ้า',
+                ambientOff: 'ปิดเสียงอยู่',
+                ambientOn: 'กำลังเปิดเสียงบรรยากาศ',
+                ambientVolume: 'ระดับเสียงลม',
+                ambientFloatOff: 'เสียงลมค่ำคืน',
+                ambientFloatOn: 'กำลังพัดเบา ๆ',
+                bannerAuto: 'ออโต้ 3 แบนเนอร์ (15 วิ)',
+                bannerLockPrefix: 'ล็อคหมวด',
+                stockLabel: 'สินค้า',
+                soldLabel: 'ขายแล้ว',
+                buyNow: 'ซื้อทันที',
+                viewPhotos: 'ดูรูป',
+                spinNow: 'สุ่มเลย!',
+                soldOut: 'ของหมด',
+                remainingLabel: 'เหลือ',
+                spunCountPrefix: 'สุ่มไปแล้ว',
+                perSpin: '/ ครั้ง',
+                noProductsFound: 'ไม่พบไอดีที่ตรงกับคำค้นหา',
+                noProductsInCat: 'ยังไม่มีสินค้าในหมวดหมู่นี้',
+                noGachaFound: 'ไม่พบตู้สุ่มที่ตรงกับคำค้นหา',
+                noGachaInCat: 'ยังไม่มีตู้สุ่มในหมวดหมู่นี้',
+                osFilterLabel: 'เลือกระบบไอดีดองเพชร:',
+                sub_ready: 'ไอดีพร้อมเล่น',
+                sub_skin: 'ไอดีไก่สกิน',
+                sub_pong: 'ไอดีไก่ปอง',
+                sub_ex_le: 'ไอดีไก่Ex/Le',
+                sub_gems: 'ไอดีดองเพชร',
+                sub_base5_yellow: 'ไอดีไก่ฐาน 5/ฐาน 10',
+                sub_bee: 'ไอดีไก่บี้',
+                os_all: 'ทุกระบบ',
+                os_ad: 'ระบบ AD',
+                os_ios: 'ระบบ iOS'
             },
             en: {
                 tagline: 'Automated Game Account Store • 24/7 Instant Delivery',
                 topup: 'Top Up',
                 settingsTitle: 'Settings',
+                accountSection: 'Account',
+                notLoggedIn: 'Not logged in',
+                loginRegister: 'Sign In / Sign Up',
+                logout: 'Sign Out',
                 adminPanel: 'PNW Shop Admin',
                 languageLabel: 'Language',
+                viewSizeLabel: 'Display Mode',
+                viewMobile: 'Mobile',
+                viewDesktop: 'Desktop',
+                deepDarkTitle: 'Deep Dark Mode',
+                deepDarkDesc: 'Dim background glow',
+                modeNormal: 'Normal',
+                modeDark: 'Dark',
                 statAvailable: 'In Stock',
                 statSold: 'Sold',
                 statGacha: 'Gacha Spins',
                 statVisits: 'Visits',
                 statMembers: 'Members',
+                unitPiece: 'pcs',
+                unitTime: 'times',
+                unitPerson: 'users',
+                unitItem: 'items',
+                unitPool: 'boxes',
+                catAll: 'All',
+                searchPlaceholder: 'Search account, skin, gacha...',
+                gachaSearchPlaceholder: 'Search gacha box, game...',
+                sortTitle: 'Sort By',
+                sortNewest: 'Newest First',
+                sortNewestDesc: 'Show recently listed accounts first',
+                sortOldest: 'Oldest First',
+                sortOldestDesc: 'Show earliest listed accounts first',
+                sortPriceDesc: 'Price: High to Low',
+                sortPriceDescSub: 'Sort accounts and gacha from highest price',
+                sortPriceAsc: 'Price: Low to High',
+                sortPriceAscSub: 'Sort accounts and gacha from lowest price',
                 gachaBannerTitle: 'Gacha / Mystery Boxes',
                 gachaBannerCta: 'Open Gacha >',
                 readyProducts: 'Ready Accounts',
                 myHistory: 'My History',
+                historyBuy: 'Purchases',
+                historyGacha: 'Gacha History',
+                loginToViewOrders: 'Please sign in to view purchase history and game IDs.',
+                loginToViewGacha: 'Please sign in to view gacha history.',
                 backHome: 'Back to Home',
-                gachaPageTitle: 'Gacha & Mystery Boxes'
+                gachaPageTitle: 'Gacha & Mystery Boxes',
+                gachaPageSubtitle: 'Pick a box and win an account instantly',
+                ambientTitle: 'Night Meadow',
+                ambientSub: 'Evening Breeze',
+                ambientOff: 'Muted',
+                ambientOn: 'Ambient sound playing',
+                ambientVolume: 'Wind Volume',
+                ambientFloatOff: 'Night Breeze',
+                ambientFloatOn: 'Playing',
+                bannerAuto: 'Auto 3 Banners (15s)',
+                bannerLockPrefix: 'Locked:',
+                stockLabel: 'Stock',
+                soldLabel: 'Sold',
+                buyNow: 'Buy Now',
+                viewPhotos: 'Photos',
+                spinNow: 'Spin!',
+                soldOut: 'Sold Out',
+                remainingLabel: 'Left',
+                spunCountPrefix: 'Spun',
+                perSpin: '/ spin',
+                noProductsFound: 'No matching accounts found',
+                noProductsInCat: 'No accounts in this category yet',
+                noGachaFound: 'No matching gacha boxes found',
+                noGachaInCat: 'No gacha boxes in this category yet',
+                osFilterLabel: 'Select Gem Account OS:',
+                sub_ready: 'Ready Account',
+                sub_skin: 'Skin Starter',
+                sub_pong: 'Coupon Starter',
+                sub_ex_le: 'EX/LE Starter',
+                sub_gems: 'Gem Farm',
+                sub_base5_yellow: 'Base 5/10 Starter',
+                sub_bee: 'Ruby Starter',
+                os_all: 'All OS',
+                os_ad: 'AD',
+                os_ios: 'iOS'
             },
             ja: {
                 tagline: '自動ゲームアカウント販売 • 24時間即時納品',
                 topup: 'チャージ',
                 settingsTitle: '設定',
+                accountSection: 'アカウント',
+                notLoggedIn: '未ログイン',
+                loginRegister: 'ログイン / 新規登録',
+                logout: 'ログアウト',
                 adminPanel: 'PNW Shop 管理画面',
                 languageLabel: '言語',
+                viewSizeLabel: '表示モード',
+                viewMobile: 'モバイル',
+                viewDesktop: 'デスクトップ',
+                deepDarkTitle: 'ディープダーク',
+                deepDarkDesc: '背景の明るさを抑える',
+                modeNormal: '標準',
+                modeDark: 'ダーク',
                 statAvailable: '在庫数',
                 statSold: '販売済み',
                 statGacha: 'ガチャ回数',
                 statVisits: '閲覧数',
                 statMembers: '会員数',
+                unitPiece: '件',
+                unitTime: '回',
+                unitPerson: '人',
+                unitItem: '件',
+                unitPool: '箱',
+                catAll: 'すべて',
+                searchPlaceholder: 'アカウント・スキン・ガチャ検索...',
+                gachaSearchPlaceholder: 'ガチャ名・ゲーム検索...',
+                sortTitle: '並び替え',
+                sortNewest: '新着順',
+                sortNewestDesc: '新しく出品された順に表示',
+                sortOldest: '古い順',
+                sortOldestDesc: '出品が古い順に表示',
+                sortPriceDesc: '価格: 高い順',
+                sortPriceDescSub: '価格が高い順に並び替え',
+                sortPriceAsc: '価格: 安い順',
+                sortPriceAscSub: '価格が安い順に並び替え',
                 gachaBannerTitle: 'ガチャ・抽選ボックス',
                 gachaBannerCta: 'ガチャへ >',
                 readyProducts: '販売中アカウント',
                 myHistory: '購入・利用履歴',
+                historyBuy: '購入履歴',
+                historyGacha: 'ガチャ履歴',
+                loginToViewOrders: '購入履歴とアカウント情報を確認するにはログインしてください。',
+                loginToViewGacha: 'ガチャ履歴を確認するにはログインしてください。',
                 backHome: 'ホームへ戻る',
-                gachaPageTitle: 'ガチャ・抽選ボックス'
+                gachaPageTitle: 'ガチャ・抽選ボックス',
+                gachaPageSubtitle: 'ボックスを選んで即時にアカウントを獲得',
+                ambientTitle: '夜の草原',
+                ambientSub: 'そよ風サウンド',
+                ambientOff: 'オフ',
+                ambientOn: '環境音を再生中',
+                ambientVolume: '音量',
+                ambientFloatOff: '夜の風音',
+                ambientFloatOn: '再生中',
+                bannerAuto: '自動3バナー (15秒)',
+                bannerLockPrefix: '固定:',
+                stockLabel: '在庫',
+                soldLabel: '販売',
+                buyNow: '今すぐ購入',
+                viewPhotos: '画像',
+                spinNow: '回す！',
+                soldOut: '在庫切れ',
+                remainingLabel: '残',
+                spunCountPrefix: '抽選',
+                perSpin: '/ 回',
+                noProductsFound: '一致するアカウントが見つかりません',
+                noProductsInCat: 'このカテゴリの商品はまだありません',
+                noGachaFound: '一致するガチャが見つかりません',
+                noGachaInCat: 'このカテゴリのガチャはまだありません',
+                osFilterLabel: '石垢のOSを選択:',
+                sub_ready: '即戦力垢',
+                sub_skin: 'スキン初期垢',
+                sub_pong: 'クーポン初期垢',
+                sub_ex_le: 'EX/LE初期垢',
+                sub_gems: '石垢（ダイヤ貯蔵）',
+                sub_base5_yellow: 'Base 5/10初期垢',
+                sub_bee: 'ルビー初期垢',
+                os_all: 'すべて',
+                os_ad: 'AD版',
+                os_ios: 'iOS版'
             },
             zh: {
                 tagline: '全自动游戏账号商城 • 24小时秒发',
                 topup: '充值',
                 settingsTitle: '设置',
+                accountSection: '会员账户',
+                notLoggedIn: '尚未登录',
+                loginRegister: '登录 / 注册',
+                logout: '退出登录',
                 adminPanel: 'PNW Shop 后台',
                 languageLabel: '语言',
+                viewSizeLabel: '显示模式',
+                viewMobile: '手机版',
+                viewDesktop: '电脑版',
+                deepDarkTitle: '深邃暗黑模式',
+                deepDarkDesc: '降低背景亮度',
+                modeNormal: '普通',
+                modeDark: '暗黑',
                 statAvailable: '库存现货',
                 statSold: '已售出',
                 statGacha: '抽奖次数',
                 statVisits: '访问量',
                 statMembers: '已注册用户',
+                unitPiece: '件',
+                unitTime: '次',
+                unitPerson: '人',
+                unitItem: '项',
+                unitPool: '池',
+                catAll: '全部',
+                searchPlaceholder: '搜索账号、皮肤、抽奖...',
+                gachaSearchPlaceholder: '搜索抽奖池、游戏...',
+                sortTitle: '排序方式',
+                sortNewest: '最新发布',
+                sortNewestDesc: '优先显示最新上架账号',
+                sortOldest: '最早发布',
+                sortOldestDesc: '优先显示最早释放账号',
+                sortPriceDesc: '价格：从高到低',
+                sortPriceDescSub: '按价格降序排列',
+                sortPriceAsc: '价格：从低到高',
+                sortPriceAscSub: '按价格升序排列',
                 gachaBannerTitle: '抽奖盲盒 / 账号池',
                 gachaBannerCta: '进入抽奖 >',
                 readyProducts: '现货商品',
                 myHistory: '我的记录',
+                historyBuy: '购买记录',
+                historyGacha: '抽奖记录',
+                loginToViewOrders: '请登录后查看购买记录和账号信息。',
+                loginToViewGacha: '请登录后查看抽奖记录。',
                 backHome: '返回首页',
-                gachaPageTitle: '抽奖盲盒 / 账号池'
+                gachaPageTitle: '抽奖盲盒 / 账号池',
+                gachaPageSubtitle: '选择奖池，立即抽取游戏账号',
+                ambientTitle: '夜色草原',
+                ambientSub: '晚风轻拂',
+                ambientOff: '已静音',
+                ambientOn: '正在播放白噪音',
+                ambientVolume: '风声音量',
+                ambientFloatOff: '晚风音效',
+                ambientFloatOn: '播放中',
+                bannerAuto: '自动轮播 3 张 (15秒)',
+                bannerLockPrefix: '已锁定:',
+                stockLabel: '库存',
+                soldLabel: '已售',
+                buyNow: '立即购买',
+                viewPhotos: '看图',
+                spinNow: '立即抽！',
+                soldOut: '已售罄',
+                remainingLabel: '余',
+                spunCountPrefix: '已抽',
+                perSpin: '/ 次',
+                noProductsFound: '未找到匹配的账号',
+                noProductsInCat: '该分类暂无商品',
+                noGachaFound: '未找到匹配的抽奖池',
+                noGachaInCat: '该分类暂无抽奖池',
+                osFilterLabel: '选择钻号系统:',
+                sub_ready: '成品号',
+                sub_skin: '皮肤初始号',
+                sub_pong: '点券初始号',
+                sub_ex_le: 'EX/LE初始号',
+                sub_gems: '囤钻号',
+                sub_base5_yellow: 'Base 5/10号',
+                sub_bee: '红宝石初始号',
+                os_all: '全部系统',
+                os_ad: 'AD安卓',
+                os_ios: 'iOS苹果'
             },
             ko: {
                 tagline: '자동 게임 계정 스토어 • 24시간 즉시 발송',
                 topup: '충전',
                 settingsTitle: '설정',
+                accountSection: '계정 정보',
+                notLoggedIn: '로그인되지 않음',
+                loginRegister: '로그인 / 회원가입',
+                logout: '로그아웃',
                 adminPanel: 'PNW Shop 관리자',
                 languageLabel: '언어',
+                viewSizeLabel: '화면 모드',
+                viewMobile: '모바일',
+                viewDesktop: '데스크톱',
+                deepDarkTitle: '딥 다크 모드',
+                deepDarkDesc: '배경 밝기 줄이기',
+                modeNormal: '기본',
+                modeDark: '다크',
                 statAvailable: '재고 수량',
                 statSold: '판매 완료',
                 statGacha: '가챠 횟수',
                 statVisits: '방문자 수',
                 statMembers: '가입 회원',
+                unitPiece: '개',
+                unitTime: '회',
+                unitPerson: '명',
+                unitItem: '개',
+                unitPool: '개',
+                catAll: '전체',
+                searchPlaceholder: '계정, 스킨, 가챠 검색...',
+                gachaSearchPlaceholder: '가챠 박스, 게임 검색...',
+                sortTitle: '정렬',
+                sortNewest: '최신순',
+                sortNewestDesc: '최근 등록된 계정부터 표시',
+                sortOldest: '오래된순',
+                sortOldestDesc: '가장 먼저 등록된 계정부터 표시',
+                sortPriceDesc: '가격: 높은순',
+                sortPriceDescSub: '가격이 높은 순서로 정렬',
+                sortPriceAsc: '가격: 낮은순',
+                sortPriceAscSub: '가격이 낮은 순서로 정렬',
                 gachaBannerTitle: '가챠 / 랜덤 박스',
                 gachaBannerCta: '가챠 이동 >',
                 readyProducts: '판매 중 상품',
                 myHistory: '내 기록',
+                historyBuy: '구매 내역',
+                historyGacha: '가챠 내역',
+                loginToViewOrders: '구매 내역과 계정 정보를 보려면 로그인하세요.',
+                loginToViewGacha: '가챠 내역을 보려면 로그인하세요.',
                 backHome: '홈으로',
-                gachaPageTitle: '가챠 / 랜덤 박스'
+                gachaPageTitle: '가챠 / 랜덤 박스',
+                gachaPageSubtitle: '박스를 선택하고 즉시 계정을 획득하세요',
+                ambientTitle: '밤의 초원',
+                ambientSub: '저녁 바람 소리',
+                ambientOff: '꺼짐',
+                ambientOn: '배경음 재생 중',
+                ambientVolume: '바람 소리 크기',
+                ambientFloatOff: '밤바람 소리',
+                ambientFloatOn: '재생 중',
+                bannerAuto: '자동 3배너 (15초)',
+                bannerLockPrefix: '고정:',
+                stockLabel: '재고',
+                soldLabel: '판매',
+                buyNow: '바로 구매',
+                viewPhotos: '사진',
+                spinNow: '뽑기!',
+                soldOut: '품절',
+                remainingLabel: '잔여',
+                spunCountPrefix: '뽑기',
+                perSpin: '/ 회',
+                noProductsFound: '일치하는 계정이 없습니다',
+                noProductsInCat: '이 카테고리에 상품이 없습니다',
+                noGachaFound: '일치하는 가챠 박스가 없습니다',
+                noGachaInCat: '이 카테고리에 가챠 박스가 없습니다',
+                osFilterLabel: '다이아 계정 OS 선택:',
+                sub_ready: '즉시 플레이',
+                sub_skin: '스킨 리세',
+                sub_pong: '쿠폰 리세',
+                sub_ex_le: 'EX/LE 리세',
+                sub_gems: '다이아계',
+                sub_base5_yellow: 'Base 5/10 리세',
+                sub_bee: '루비 리세',
+                os_all: '전체 OS',
+                os_ad: 'AD',
+                os_ios: 'iOS'
             }
+        };
+
+        window.getCurrentLang = function() {
+            const saved = localStorage.getItem('pnw_lang') || 'th';
+            return UI_TRANSLATIONS[saved] ? saved : 'th';
+        };
+
+        window.t = function(key) {
+            const code = window.getCurrentLang();
+            return (UI_TRANSLATIONS[code] && UI_TRANSLATIONS[code][key]) || UI_TRANSLATIONS.th[key] || key;
         };
 
         window.setLanguage = function(lang) {
@@ -1356,12 +1705,30 @@
                 }
             });
 
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict && dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
+
             document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
                 const isActive = btn.getAttribute('data-lang-btn') === code;
                 btn.className = isActive
                     ? 'py-1.5 rounded-lg text-[11px] font-bold bg-sky-200 text-slate-950 transition'
                     : 'py-1.5 rounded-lg text-[11px] font-bold text-sky-100 hover:bg-slate-800/70 transition';
             });
+
+            const deepLabel = document.getElementById('deepDarkLabel');
+            if (deepLabel) {
+                deepLabel.innerText = document.body.classList.contains('deep-dark-mode') ? t('modeDark') : t('modeNormal');
+            }
+
+            if (typeof window.updateBannerModeText === 'function') window.updateBannerModeText();
+            if (typeof window.updateSortSheetRadioUI === 'function') window.updateSortSheetRadioUI();
+            if (typeof window.renderSubCategoryBars === 'function') window.renderSubCategoryBars();
+            if (typeof window.refreshStoreDisplay === 'function') window.refreshStoreDisplay();
+            if (typeof window.updateAmbientTextLanguage === 'function') window.updateAmbientTextLanguage();
         };
 
         window.setViewMode = function(mode) {
@@ -1384,14 +1751,11 @@
         window.toggleDeepDarkMode = function() {
             const isDeep = document.body.classList.toggle('deep-dark-mode');
             const label = document.getElementById('deepDarkLabel');
-            if (label) label.innerText = isDeep ? 'มืดสนิท' : 'ปกติ';
+            if (label) label.innerText = isDeep ? t('modeDark') : t('modeNormal');
             localStorage.setItem('pnw_deep_dark', isDeep ? '1' : '0');
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('pnw_lang') || 'th';
-            setLanguage(savedLang);
-
             const savedView = localStorage.getItem('pnw_view_mode');
             if (savedView === 'desktop') {
                 setViewMode('desktop');
@@ -1399,9 +1763,9 @@
             const savedDark = localStorage.getItem('pnw_deep_dark');
             if (savedDark === '1') {
                 document.body.classList.add('deep-dark-mode');
-                const label = document.getElementById('deepDarkLabel');
-                if (label) label.innerText = 'มืดสนิท';
             }
+            const savedLang = localStorage.getItem('pnw_lang') || 'th';
+            setLanguage(savedLang);
         });
     </script>
 
@@ -1545,19 +1909,24 @@
                 const floatLabel = document.getElementById('ambientFloatingLabel');
                 const playBtn = document.getElementById('ambientPlayBtn');
                 const statusText = document.getElementById('ambientStatusText');
+                const tr = typeof window.t === 'function' ? window.t : (k => k);
 
                 if (playing) {
                     if (floatIcon) floatIcon.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
-                    if (floatLabel) floatLabel.innerText = 'กำลังพัดเบา ๆ';
+                    if (floatLabel) floatLabel.innerText = tr('ambientFloatOn');
                     if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-                    if (statusText) statusText.innerText = 'กำลังเปิดเสียงบรรยากาศ';
+                    if (statusText) statusText.innerText = tr('ambientOn');
                 } else {
                     if (floatIcon) floatIcon.innerHTML = '<i class="fa-solid fa-wind"></i>';
-                    if (floatLabel) floatLabel.innerText = 'เสียงลมค่ำคืน';
+                    if (floatLabel) floatLabel.innerText = tr('ambientFloatOff');
                     if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
-                    if (statusText) statusText.innerText = 'ปิดเสียงอยู่';
+                    if (statusText) statusText.innerText = tr('ambientOff');
                 }
             }
+
+            window.updateAmbientTextLanguage = function() {
+                updateAmbientUI(isPlaying);
+            };
 
             window.toggleAmbientDrawer = function() {
                 const drawer = document.getElementById('ambientDrawer');
@@ -1707,13 +2076,6 @@
             }
         };
 
-        const SORT_OPTION_LABELS = {
-            newest: 'รายการไอดีล่าสุด',
-            oldest: 'รายการไอดีเก่าสุด',
-            price_desc: 'ราคา: สูงไปต่ำ',
-            price_asc: 'ราคา: ต่ำไปสูง'
-        };
-
         window.__orderImageRegistry = {};
 
         async function callAdminSaveApi(payload) {
@@ -1738,11 +2100,11 @@
         function buildGameDividerHtml(gameKey, itemCount, isGacha = false) {
             const key = String(gameKey || '').toLowerCase();
             const meta = GAME_SECTION_META[key] || {
-                title: `หมวดเกม ${String(gameKey || 'ทั่วไป').toUpperCase()}`,
+                title: `${String(gameKey || 'GAME').toUpperCase()}`,
                 badge: String(gameKey || 'GAME').toUpperCase(),
                 icon: isGacha ? 'fa-solid fa-dice' : 'fa-solid fa-gamepad'
             };
-            const unitText = isGacha ? 'ตู้' : 'รายการ';
+            const unitText = isGacha ? t('unitPool') : t('unitItem');
             const borderGlow = isGacha
                 ? 'border-amber-300/60 bg-gradient-to-r from-amber-400/20 via-slate-900/90 to-slate-950/90 text-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.18)]'
                 : 'border-sky-300/60 bg-gradient-to-r from-sky-400/20 via-slate-900/90 to-slate-950/90 text-sky-100 shadow-[0_0_20px_rgba(125,211,252,0.18)]';
@@ -1815,15 +2177,25 @@
         }
 
         function getOsLabel(osKey) {
-            if (osKey === 'ad') return 'ระบบ AD';
-            if (osKey === 'ios') return 'ระบบ iOS';
+            if (osKey === 'ad') return t('os_ad');
+            if (osKey === 'ios') return t('os_ios');
             return '';
         }
 
         function getSubCategoryLabel(game, subKey, item = null) {
-            const list = SUBCATEGORIES_BY_GAME[game] || [];
-            const found = list.find(s => s.key === subKey);
-            const baseLabel = found ? found.label : '';
+            if (!subKey) return '';
+            const translatedKey = `sub_${subKey}`;
+            const baseLabel = t(translatedKey) !== translatedKey ? t(translatedKey) : '';
+            if (!baseLabel) {
+                const list = SUBCATEGORIES_BY_GAME[game] || [];
+                const found = list.find(s => s.key === subKey);
+                if (!found) return '';
+                if (game === 'opbr' && subKey === 'gems' && item) {
+                    const osLabel = getOsLabel(inferOsPlatform(item));
+                    if (osLabel) return `${found.label} • ${osLabel}`;
+                }
+                return found.label;
+            }
             if (game === 'opbr' && subKey === 'gems' && item) {
                 const osLabel = getOsLabel(inferOsPlatform(item));
                 if (osLabel) return `${baseLabel} • ${osLabel}`;
@@ -1865,7 +2237,7 @@
             return `
                 <div class="bg-slate-950/85 border border-amber-200/30 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-bold text-amber-200">
-                        <i class="fa-solid fa-mobile-screen mr-1"></i> เลือกระบบไอดีดองเพชร:
+                        <i class="fa-solid fa-mobile-screen mr-1"></i> ${t('osFilterLabel')}
                     </span>
                     <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
                         ${OS_OPTIONS.map(opt => {
@@ -1873,14 +2245,14 @@
                             const cls = active
                                 ? "px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-300 text-slate-950 text-center shadow transition"
                                 : "px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center transition";
-                            return `<button type="button" onclick="selectOsFilter('${opt.key}')" class="${cls}">${opt.label}</button>`;
+                            return `<button type="button" onclick="selectOsFilter('${opt.key}')" class="${cls}">${t('os_' + opt.key)}</button>`;
                         }).join('')}
                     </div>
                 </div>
             `;
         }
 
-        function renderSubCategoryBars() {
+        window.renderSubCategoryBars = function() {
             const hasSub = currentFilter !== 'all' && Array.isArray(SUBCATEGORIES_BY_GAME[currentFilter]);
             const mainBar = document.getElementById('mainSubCategoryBar');
             const mainGrid = document.getElementById('mainSubCategoryGrid');
@@ -1898,10 +2270,11 @@
             const subs = SUBCATEGORIES_BY_GAME[currentFilter];
             const html = subs.map((s) => {
                 const active = currentSubFilter === s.key;
+                const label = s.key === 'all' ? t('catAll') : (t('sub_' + s.key) !== 'sub_' + s.key ? t('sub_' + s.key) : s.label);
                 const cls = active
                     ? "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-amber-300 text-slate-950 text-center shadow transition leading-tight"
                     : "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-950/75 hover:bg-slate-800 text-sky-100 border border-sky-200/25 text-center transition leading-tight";
-                return `<button type="button" onclick="selectSubCategory('${s.key}')" class="${cls}">${s.label}</button>`;
+                return `<button type="button" onclick="selectSubCategory('${s.key}')" class="${cls}">${label}</button>`;
             }).join('');
 
             const showOs = currentFilter === 'opbr' && currentSubFilter === 'gems';
@@ -1923,7 +2296,7 @@
                     gachaOsBar.classList.toggle('hidden', !showOs);
                 }
             }
-        }
+        };
 
         window.selectSubCategory = function(subKey) {
             currentSubFilter = subKey || 'all';
@@ -2085,13 +2458,13 @@
             return list;
         }
 
-        function refreshStoreDisplay() {
+        window.refreshStoreDisplay = function() {
             const visibleProducts = applyStoreFiltersAndSort(allProducts);
             const visibleGachas = applyStoreFiltersAndSort(allGachaPools);
             renderProducts(visibleProducts);
             renderGachaPools(visibleGachas);
             updateSummaryCounters();
-        }
+        };
 
         window.handleStoreSearchInput = function() {
             const input = document.getElementById('storeSearchInput');
@@ -2127,7 +2500,7 @@
             if (modal) modal.classList.add('hidden');
         };
 
-        function updateSortSheetRadioUI() {
+        window.updateSortSheetRadioUI = function() {
             ['newest', 'oldest', 'price_desc', 'price_asc'].forEach((mode) => {
                 const outer = document.getElementById(`sort-radio-${mode}`);
                 if (!outer) return;
@@ -2140,15 +2513,21 @@
                 }
             });
 
-            const text = SORT_OPTION_LABELS[currentSortMode] || 'รายการไอดีล่าสุด';
+            const sortKeyMap = {
+                newest: 'sortNewest',
+                oldest: 'sortOldest',
+                price_desc: 'sortPriceDesc',
+                price_asc: 'sortPriceAsc'
+            };
+            const text = t(sortKeyMap[currentSortMode] || 'sortNewest');
             const labelEl = document.getElementById('activeSortLabel');
             const gachaLabelEl = document.getElementById('gachaActiveSortLabel');
             if (labelEl) labelEl.innerText = text;
             if (gachaLabelEl) gachaLabelEl.innerText = text;
-        }
+        };
 
         window.selectSortOption = function(mode) {
-            currentSortMode = SORT_OPTION_LABELS[mode] ? mode : 'newest';
+            currentSortMode = ['newest', 'oldest', 'price_desc', 'price_asc'].includes(mode) ? mode : 'newest';
             updateSortSheetRadioUI();
             closeSortSheetModal();
             refreshStoreDisplay();
@@ -2587,7 +2966,7 @@
 
                 const visitsEl = document.getElementById('statSiteVisits');
                 if (visitsEl) {
-                    visitsEl.innerText = `${publicStatsData.totalVisits.toLocaleString('th-TH')} ครั้ง`;
+                    visitsEl.innerText = `${publicStatsData.totalVisits.toLocaleString('th-TH')} ${t('unitTime')}`;
                 }
 
                 updateSummaryCounters();
@@ -2722,9 +3101,10 @@
             const totalSoldEl = document.getElementById('statTotalSold');
             const totalGachaEl = document.getElementById('statTotalGacha');
             const membersEl = document.getElementById('statRegisteredUsers');
+            const visitsEl = document.getElementById('statSiteVisits');
 
             if (availableEl) {
-                availableEl.innerText = `${filteredProducts.length.toLocaleString('th-TH')} ชิ้น`;
+                availableEl.innerText = `${filteredProducts.length.toLocaleString('th-TH')} ${t('unitPiece')}`;
             }
 
             let statsBuyCount = 0;
@@ -2756,13 +3136,16 @@
             );
 
             if (totalSoldEl) {
-                totalSoldEl.innerText = `${mergedBuyCount.toLocaleString('th-TH')} ชิ้น`;
+                totalSoldEl.innerText = `${mergedBuyCount.toLocaleString('th-TH')} ${t('unitPiece')}`;
             }
             if (totalGachaEl) {
-                totalGachaEl.innerText = `${mergedGachaCount.toLocaleString('th-TH')} ครั้ง`;
+                totalGachaEl.innerText = `${mergedGachaCount.toLocaleString('th-TH')} ${t('unitTime')}`;
             }
             if (membersEl) {
-                membersEl.innerText = `${mergedMembersCount.toLocaleString('th-TH')} คน`;
+                membersEl.innerText = `${mergedMembersCount.toLocaleString('th-TH')} ${t('unitPerson')}`;
+            }
+            if (visitsEl) {
+                visitsEl.innerText = `${Number(publicStatsData.totalVisits || 0).toLocaleString('th-TH')} ${t('unitTime')}`;
             }
         }
 
@@ -2928,7 +3311,7 @@
                     if (settingsActions) {
                         settingsActions.innerHTML = `
                             <button onclick="handleLogout()" class="w-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold py-2.5 rounded-xl text-xs transition">
-                                <i class="fa-solid fa-right-from-bracket mr-1.5"></i> ออกจากระบบ
+                                <i class="fa-solid fa-right-from-bracket mr-1.5"></i> ${t('logout')}
                             </button>
                         `;
                     }
@@ -2978,18 +3361,18 @@
                     updateSummaryCounters();
                     document.getElementById('navBalance').innerText = '0.00 ฿';
                     if (settingsInfo) {
-                        settingsInfo.innerHTML = `<p class="text-sky-200/75">ยังไม่ได้เข้าสู่ระบบ</p>`;
+                        settingsInfo.innerHTML = `<p class="text-sky-200/75">${t('notLoggedIn')}</p>`;
                     }
                     if (settingsActions) {
                         settingsActions.innerHTML = `
                             <button onclick="closeSettingsModal(); openAuthModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow">
-                                <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                                <i class="fa-solid fa-right-to-bracket mr-1.5"></i> ${t('loginRegister')}
                             </button>
                         `;
                     }
                     adminNavBtn.classList.add('hidden');
-                    document.getElementById('myOrdersList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>`;
-                    document.getElementById('myGachaList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>`;
+                    document.getElementById('myOrdersList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">${t('loginToViewOrders')}</p>`;
+                    document.getElementById('myGachaList').innerHTML = `<p class="text-sky-200/65 text-xs text-center py-6">${t('loginToViewGacha')}</p>`;
                     document.getElementById('buyCountBadge').innerText = '0';
                     document.getElementById('gachaCountBadge').innerText = '0';
                 }
@@ -3006,14 +3389,14 @@
             const container = document.getElementById('gachaList');
             const countEl = document.getElementById('gachaPoolCount');
             const badgeEl = document.getElementById('gachaPoolCountBadge');
-            if (countEl) countEl.innerText = list.length + ' ตู้';
-            if (badgeEl) badgeEl.innerText = list.length + ' ตู้';
+            if (countEl) countEl.innerText = `${list.length} ${t('unitPool')}`;
+            if (badgeEl) badgeEl.innerText = `${list.length} ${t('unitPool')}`;
             if (!container) return;
 
             if (list.length === 0) {
                 const emptyText = currentSearchKeyword.trim()
-                    ? 'ไม่พบตู้สุ่มที่ตรงกับคำค้นหา'
-                    : 'ยังไม่มีตู้สุ่มในหมวดหมู่นี้';
+                    ? t('noGachaFound')
+                    : t('noGachaInCat');
                 container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-6 text-xs">${emptyText}</p>`;
                 return;
             }
@@ -3046,19 +3429,19 @@
                     <div class="h-32 sm:h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
                         <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
                         <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold shadow">${g.game || 'GACHA'}</span>
-                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold">เหลือ ${remaining}</span>
+                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold">${t('remainingLabel')} ${remaining}</span>
+                        ${subLabel ? `<span class="absolute bottom-2 left-2 z-10 bg-slate-950/90 text-amber-200 border border-amber-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold shadow max-w-[78%] truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
                         <button type="button" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" title="ดูรูปเต็ม" aria-label="ดูรูปเต็ม" class="absolute bottom-2 right-2 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-950/80 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/30 flex items-center justify-center text-[11px] sm:text-xs shadow transition">
                             <i class="fa-solid fa-magnifying-glass-plus"></i>
                         </button>
                     </div>
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
-                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${g.title}</h3>
-                        ${subLabel ? `<p class="text-[10px] text-amber-200/85 font-semibold mb-1 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
-                        <p class="text-[10px] sm:text-[11px] text-amber-200/90 mb-2 sm:mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> สุ่มไปแล้ว ${soldCount} ครั้ง</p>
+                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${g.title}</h3>
+                        <p class="text-[10px] sm:text-[11px] text-amber-200/90 mb-2 sm:mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ${t('spunCountPrefix')} ${soldCount} ${t('unitTime')}</p>
                         <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
-                            <span class="text-xs sm:text-base font-extrabold text-amber-300">${g.price} ฿ / ครั้ง</span>
+                            <span class="text-xs sm:text-base font-extrabold text-amber-300">${g.price} ฿ ${t('perSpin')}</span>
                             <button onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">
-                                ${remaining > 0 ? 'สุ่มเลย!' : 'ของหมด'}
+                                ${remaining > 0 ? t('spinNow') : t('soldOut')}
                             </button>
                         </div>
                     </div>
@@ -3219,11 +3602,11 @@
 
         window.renderProducts = function(list) {
             const container = document.getElementById('productList');
-            document.getElementById('productCount').innerText = list.length + ' รายการ';
+            document.getElementById('productCount').innerText = `${list.length} ${t('unitItem')}`;
             if (list.length === 0) {
                 const emptyText = currentSearchKeyword.trim()
-                    ? 'ไม่พบไอดีที่ตรงกับคำค้นหา'
-                    : 'ยังไม่มีสินค้าในหมวดหมู่นี้';
+                    ? t('noProductsFound')
+                    : t('noProductsInCat');
                 container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">${emptyText}</p>`;
                 return;
             }
@@ -3254,7 +3637,7 @@
                 const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
                 const descText = String(p.description || '').trim();
                 const moreBtnHtml = extraCount > 0
-                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ดูรูป (${totalPhotos})</button>`
+                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ${t('viewPhotos')} (${totalPhotos})</button>`
                     : '';
 
                 return `
@@ -3263,22 +3646,22 @@
                     <div class="h-32 sm:h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
                         <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
                         <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-sky-200 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold shadow">${p.game}</span>
+                        ${subLabel ? `<span class="absolute bottom-2 left-2 z-10 bg-slate-950/90 text-sky-300 border border-sky-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold shadow max-w-[88%] truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
                         <button type="button" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" title="ดูรูปเต็ม" aria-label="ดูรูปเต็ม" class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-950/85 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-[11px] sm:text-xs shadow transition">
                             <i class="fa-solid fa-magnifying-glass-plus"></i>
                         </button>
                     </div>
                     <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${p.title}</h3>
-                        ${subLabel ? `<p class="text-[10px] text-sky-300/90 font-semibold mb-1 truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</p>` : ''}
-                        <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] mb-1.5">
-                            <span class="text-sky-100/85 truncate"><i class="fa-solid fa-box mr-1 text-sky-300"></i>จำนวนสินค้า ${itemQty}</span>
-                            <span class="text-sky-200/85 truncate"><i class="fa-solid fa-fire mr-0.5 text-rose-400"></i>ขายไปแล้ว ${soldCount} ชิ้น</span>
+                        ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/80 leading-snug mb-1.5 line-clamp-2">${descText}</p>` : ''}
+                        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[11px] mb-2">
+                            <span class="text-sky-100/90 whitespace-nowrap"><i class="fa-solid fa-box mr-0.5 text-sky-300"></i>${t('stockLabel')} <b class="text-sky-50">${itemQty}</b></span>
+                            <span class="text-sky-200/90 whitespace-nowrap"><i class="fa-solid fa-fire mr-0.5 text-rose-400"></i>${t('soldLabel')} <b class="text-sky-50">${soldCount}</b> ${t('unitPiece')}</span>
                         </div>
-                        ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/75 leading-snug mb-2 line-clamp-2">${descText}</p>` : ''}
                         ${moreBtnHtml}
                         <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
                             <span class="text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
-                            <button onclick="buyProduct('${p.id}', ${p.price}, '${safeTitle}')" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">ซื้อทันที</button>
+                            <button onclick="buyProduct('${p.id}', ${p.price}, '${safeTitle}')" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">${t('buyNow')}</button>
                         </div>
                     </div>
                 </div>
@@ -3810,45 +4193,44 @@
             const rewards = rewardsRaw
                 .split('\n')
                 .map(line => line.trim())
-                .filter(Boolean);
+                .filter(line => line.length > 0);
 
-            if (!title || !price || price <= 0 || rewards.length === 0) {
-                alert('กรุณากรอกชื่อตู้ ราคา และใส่รางวัลอย่างน้อย 1 บรรทัด');
+            if (!title || !price || rewards.length === 0) {
+                alert('กรุณากรอกชื่อตู้, ราคา และรางวัลอย่างน้อย 1 บรรทัด');
                 return;
             }
 
             btn.disabled = true;
-            btn.innerText = 'กำลังบันทึกตู้สุ่ม...';
+            btn.innerText = 'กำลังบันทึกตู้สุ่มเข้าห้องลับ...';
 
             try {
-                let imageUrl = '1797070975816.jpg';
+                let imageBase64 = '1797070975816.jpg';
                 if (fileInput.files && fileInput.files[0]) {
-                    imageUrl = await processImageFile(fileInput.files[0], 1280, 0.85);
+                    imageBase64 = await processImageFile(fileInput.files[0], 1280, 0.85);
                 }
 
-                const poolDocRef = await db.collection("gacha_pools").add({
+                const poolRef = await db.collection("gacha_pools").add({
                     title,
                     game,
                     subCategory,
                     osPlatform,
                     price,
-                    image: imageUrl,
+                    image: imageBase64,
                     remainingCount: rewards.length,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
                 await callAdminSaveApi({
                     action: 'save_gacha_secret',
-                    poolId: poolDocRef.id,
+                    poolId: poolRef.id,
                     rewards
                 });
 
                 document.getElementById('gachaTitleInput').value = '';
                 document.getElementById('gachaPriceInput').value = '';
-                if (osEl) osEl.value = '';
                 document.getElementById('gachaRewardsInput').value = '';
-                document.getElementById('gachaImageFile').value = '';
-                alert(`เพิ่มตู้สุ่ม "${title}" สำเร็จ (${rewards.length} รางวัล - เก็บในห้องลับแล้ว)`);
+                fileInput.value = '';
+                alert('เพิ่มตู้สุ่มและเก็บของรางวัลเข้าห้องลับเรียบร้อยแล้ว!');
             } catch (err) {
                 alert('เพิ่มตู้สุ่มไม่สำเร็จ: ' + err.message);
             } finally {
@@ -3859,99 +4241,29 @@
 
         window.renderAdminGachaList = function(list) {
             const container = document.getElementById('adminGachaList');
+            if (!container) return;
             if (!list || list.length === 0) {
                 container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-1">ยังไม่มีตู้สุ่ม</p>`;
                 return;
             }
             container.innerHTML = list.map(g => {
-                const rem = getGachaRemainingCount(g);
+                const subLabel = getSubCategoryLabel(g.game, inferSubCategory(g), g);
                 return `
-                    <div class="flex items-center justify-between bg-slate-900/85 px-2.5 py-1.5 rounded-xl border border-sky-200/20 text-xs">
-                        <span class="text-sky-50 font-medium truncate max-w-[230px]">${g.title} (${g.price}฿ • เหลือ ${rem})</span>
-                        <button onclick="deleteGachaPool('${g.id}')" class="bg-rose-500/20 text-rose-300 font-semibold px-2 py-0.5 rounded-lg text-[11px]">ลบ</button>
-                    </div>
-                `;
-            }).join('');
-        };
-
-        window.deleteGachaPool = async function(poolId) {
-            if (!confirm('ยืนยันการลบตู้สุ่มนี้?')) return;
-            try {
-                await db.collection("gacha_pools").doc(poolId).delete();
-                await callAdminSaveApi({ action: 'delete_gacha_secret', poolId }).catch(() => {});
-            } catch (err) {
-                alert('ลบตู้สุ่มไม่สำเร็จ: ' + err.message);
-            }
-        };
-
-        window.toggleAuthMode = function() {
-            isRegisterMode = !isRegisterMode;
-            document.getElementById('authTitle').innerHTML = isRegisterMode ? '<i class="fa-solid fa-user-plus text-sky-200 mr-2"></i> สมัครสมาชิกใหม่' : '<i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ';
-            document.getElementById('authSubmitBtn').innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
-            document.getElementById('authSwitchToggle').innerText = isRegisterMode ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
-        };
-
-        window.handleAuthSubmit = function() {
-            const rawInput = document.getElementById('authIdentifier').value.trim();
-            const pass = document.getElementById('authPassword').value;
-            if (!rawInput || !pass) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
-
-            let email = rawInput;
-            if (authType === 'user') {
-                if (rawInput.includes('@')) { alert('กรุณาอย่าใส่เครื่องหมาย @ หากใช้ยูสเซอร์เนม'); return; }
-                email = `${rawInput.toLowerCase().replace(/\s+/g, '')}@pnwshop.internal`;
-            }
-
-            if (isRegisterMode) {
-                auth.createUserWithEmailAndPassword(email, pass)
-                    .then((cred) => {
-                        return cred.user.updateProfile({ displayName: rawInput }).then(() => {
-                            db.collection("users").doc(cred.user.uid).set({
-                                email: email,
-                                username: rawInput,
-                                balance: 0,
-                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                            });
-                            alert('สมัครสมาชิกสำเร็จ!');
-                            closeAuthModal();
-                        });
-                    })
-                    .catch((error) => { alert('สมัครไม่สำเร็จ: ' + error.message); });
-            } else {
-                auth.signInWithEmailAndPassword(email, pass)
-                    .then(() => { alert('เข้าสู่ระบบสำเร็จ!'); closeAuthModal(); })
-                    .catch((error) => { alert('เข้าสู่ระบบไม่สำเร็จ: ' + error.message); });
-            }
-        };
-
-        window.handleLogout = function() {
-            auth.signOut().then(() => {
-                closeSettingsModal();
-                alert('ออกจากระบบเรียบร้อยแล้ว');
-            });
-        };
-
-        window.renderAdminTable = function(list) {
-            const container = document.getElementById('adminProductTableList');
-            if (list.length === 0) {
-                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-2">ไม่มีสินค้า</p>`;
-                return;
-            }
-            container.innerHTML = list.map(p => {
-                const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
-                return `
-                <div class="flex items-center justify-between gap-2 bg-slate-900/85 p-2 rounded-xl border border-sky-200/20 text-xs">
-                    <div class="flex items-center gap-2 min-w-0 flex-1">
-                        <img src="${p.image || '1797070975816.jpg'}" alt="" class="w-8 h-8 rounded-lg object-contain bg-black/50 border border-sky-200/20 shrink-0" onerror="this.src='1797070975816.jpg'">
-                        <span class="text-sky-50 font-medium truncate">${p.title} (${p.price}฿)${extraCount > 0 ? ` [+${extraCount} รูป]` : ''}</span>
-                    </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="openEditProductModal('${p.id}')" class="bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">แก้ไข</button>
-                        <button type="button" onclick="deleteProduct('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">ลบ</button>
-                    </div>
+                <div class="flex items-center justify-between bg-slate-900/85 px-2.5 py-1.5 rounded-xl border border-sky-200/20 text-xs">
+                    <span class="font-bold text-sky-50 truncate w-48">${g.title} ${subLabel ? `<span class="text-sky-300 font-normal">[${subLabel}]</span>` : ''} (${getGachaRemainingCount(g)} ชิ้น)</span>
+                    <button onclick="deleteGachaPool('${g.id}')" class="bg-rose-500/20 text-rose-300 font-semibold px-2 py-0.5 rounded-lg text-[11px]">ลบ</button>
                 </div>
             `;
             }).join('');
+        };
+
+        window.deleteGachaPool = async function(id) {
+            if (confirm('ยืนยันการลบตู้สุ่มนี้?')) {
+                await db.collection("gacha_pools").doc(id).delete();
+                try {
+                    await callAdminSaveApi({ action: 'delete_gacha_secret', poolId: id });
+                } catch (err) {}
+            }
         };
 
         window.addNewProduct = async function() {
@@ -3964,88 +4276,145 @@
             const description = document.getElementById('adminDescription').value.trim();
             const secret = document.getElementById('adminSecret').value.trim();
             const fileInput = document.getElementById('adminImageFile');
-            const extraInput = document.getElementById('adminExtraImagesFile');
+            const extraFilesInput = document.getElementById('adminExtraImagesFile');
             const btn = document.getElementById('addProductBtn');
 
-            if (!title || !price || !secret) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
+            if (!title || !price || !secret) {
+                alert('กรุณากรอกข้อมูลชื่อสินค้า, ราคา และรหัสลับให้ครบถ้วน');
+                return;
+            }
 
             btn.disabled = true;
-            btn.innerText = 'กำลังเตรียมรูปภาพและบันทึก...';
+            btn.innerText = 'กำลังบันทึกสินค้าและเก็บเข้าห้องลับ...';
 
             try {
-                let mainImage = '1797070975816.jpg';
+                let imageBase64 = '1797070975816.jpg';
                 if (fileInput.files && fileInput.files[0]) {
-                    mainImage = await processImageFile(fileInput.files[0], 1280, 0.85);
+                    imageBase64 = await processImageFile(fileInput.files[0], 1280, 0.85);
                 }
 
                 const extraImages = [];
-                if (extraInput.files && extraInput.files.length > 0) {
-                    const maxDim = extraInput.files.length >= 4 ? 960 : 1200;
-                    const imgQuality = extraInput.files.length >= 4 ? 0.72 : 0.8;
-                    for (let i = 0; i < extraInput.files.length; i++) {
-                        const processed = await processImageFile(extraInput.files[i], maxDim, imgQuality);
+                if (extraFilesInput.files && extraFilesInput.files.length > 0) {
+                    const maxDim = extraFilesInput.files.length >= 4 ? 960 : 1200;
+                    const imgQuality = extraFilesInput.files.length >= 4 ? 0.72 : 0.8;
+                    for (let i = 0; i < extraFilesInput.files.length; i++) {
+                        const processed = await processImageFile(extraFilesInput.files[i], maxDim, imgQuality);
                         extraImages.push(processed);
                     }
                 }
 
-                await callAdminSaveApi({
-                    action: 'add_product',
+                const prodRef = await db.collection("products").add({
                     title,
                     game,
                     subCategory,
                     osPlatform,
                     price,
                     description,
-                    image: mainImage,
-                    images: extraImages,
+                    image: imageBase64,
                     extraImages,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                await callAdminSaveApi({
+                    action: 'save_product_secret',
+                    productId: prodRef.id,
                     secret
                 });
 
                 document.getElementById('adminTitle').value = '';
                 document.getElementById('adminPrice').value = '';
                 document.getElementById('adminDescription').value = '';
-                if (osEl) osEl.value = '';
-                document.getElementById('adminImageFile').value = '';
-                document.getElementById('adminExtraImagesFile').value = '';
                 document.getElementById('adminSecret').value = '';
-                alert('เพิ่มสินค้าสำเร็จ (รหัสลับถูกเก็บในห้องลับเรียบร้อยแล้ว)!');
-            } catch (error) {
-                alert('Error: ' + error.message);
+                fileInput.value = '';
+                extraFilesInput.value = '';
+                alert('เพิ่มสินค้าและเก็บรหัสลับเข้าห้องลับเรียบร้อยแล้ว!');
+            } catch (err) {
+                alert('บันทึกไม่สำเร็จ (หากรูปเยอะเกินไปลองลดจำนวนรูปเพิ่มเติม): ' + err.message);
             } finally {
                 btn.disabled = false;
                 btn.innerText = 'บันทึกสินค้าขึ้นหน้าร้าน';
             }
         };
 
+        window.renderAdminTable = function(list) {
+            const container = document.getElementById('adminProductTableList');
+            container.innerHTML = list.map(p => {
+                const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
+                return `
+                <div class="flex items-center justify-between gap-2 bg-slate-900/85 p-2.5 rounded-xl border border-sky-200/20 text-xs">
+                    <span class="font-bold text-sky-50 truncate min-w-0 flex-1">${p.title} ${subLabel ? `<span class="text-sky-300 font-normal">[${subLabel}]</span>` : ''} (${p.price}฿)</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openEditProductModal('${p.id}')" class="bg-sky-200/20 hover:bg-sky-200/35 text-sky-100 border border-sky-200/30 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">แก้ไข</button>
+                        <button type="button" onclick="deleteProduct('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition">ลบ</button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        };
+
         window.deleteProduct = async function(id) {
-            if (!confirm('ยืนยันการลบสินค้านี้?')) return;
-            try {
+            if (confirm('ยืนยันการลบสินค้านี้?')) {
                 await db.collection("products").doc(id).delete();
-                await callAdminSaveApi({ action: 'delete_product_secret', productId: id }).catch(() => {});
-                alert('ลบสินค้าสำเร็จ!');
-            } catch (err) {
-                alert('ลบสินค้าไม่สำเร็จ: ' + err.message);
+                try {
+                    await callAdminSaveApi({ action: 'delete_product_secret', productId: id });
+                } catch (err) {}
             }
         };
 
+        window.handleAuthSubmit = async function() {
+            const identifier = document.getElementById('authIdentifier').value.trim();
+            const pass = document.getElementById('authPassword').value.trim();
+            if (!identifier || pass.length < 6) { alert('กรุณากรอกข้อมูลให้ครบถ้วนและรหัสผ่าน 6 ตัวขึ้นไป'); return; }
+
+            let finalEmail = identifier;
+            if (authType === 'user') {
+                finalEmail = `${identifier.toLowerCase().replace(/[^a-z0-9]/g, '')}@pnwshop.internal`;
+            }
+
+            try {
+                if (isRegisterMode) {
+                    const userCred = await auth.createUserWithEmailAndPassword(finalEmail, pass);
+                    await userCred.user.updateProfile({ displayName: identifier });
+                    await db.collection("users").doc(userCred.user.uid).set({
+                        email: finalEmail,
+                        username: identifier,
+                        balance: 0,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    alert('สมัครสมาชิกสำเร็จ!');
+                } else {
+                    await auth.signInWithEmailAndPassword(finalEmail, pass);
+                    alert('เข้าสู่ระบบสำเร็จ!');
+                }
+                closeAuthModal();
+            } catch (err) {
+                alert('ผิดพลาด: ' + err.message);
+            }
+        };
+
+        window.toggleAuthMode = function() {
+            isRegisterMode = !isRegisterMode;
+            document.getElementById('authTitle').innerHTML = isRegisterMode ? '<i class="fa-solid fa-user-plus text-sky-200 mr-2"></i> สมัครสมาชิกใหม่' : '<i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ';
+            document.getElementById('authSubmitBtn').innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+            document.getElementById('authSwitchToggle').innerText = isRegisterMode ? 'มีบัญชีอยู่แล้ว? กลับไปเข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
+        };
+
+        window.handleLogout = () => auth.signOut();
         window.openSettingsModal = () => document.getElementById('settingsModal').classList.remove('hidden');
         window.closeSettingsModal = () => document.getElementById('settingsModal').classList.add('hidden');
-        window.closeReceiptModal = () => {
-            document.getElementById('receiptHeading').innerText = 'สั่งซื้อสำเร็จ!';
-            document.getElementById('receiptModal').classList.add('hidden');
+        window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
+        window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+        window.openTopupModal = () => {
+            if (!auth.currentUser) { alert('กรุณาเข้าสู่ระบบก่อนเติมเงิน!'); openAuthModal(); return; }
+            document.getElementById('topupModal').classList.remove('hidden');
         };
+        window.closeTopupModal = () => document.getElementById('topupModal').classList.add('hidden');
         window.openAdminModal = () => {
             resetAllAdminBoxes();
-            syncAdminSubCategorySelect('adminGame', 'adminSubCategory', '', 'adminOsSelect');
-            syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput', '', 'gachaOsInput');
             document.getElementById('adminModal').classList.remove('hidden');
         };
         window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
-        window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
-        window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
-        window.openTopupModal = () => document.getElementById('topupModal').classList.remove('hidden');
-        window.closeTopupModal = () => document.getElementById('topupModal').classList.add('hidden');
+        window.closeReceiptModal = () => document.getElementById('receiptModal').classList.add('hidden');
     </script>
 </body>
 </html>
