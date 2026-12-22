@@ -349,7 +349,14 @@
             <span id="gachaPoolCount" class="text-xs font-bold glass-panel px-3 py-1.5 rounded-full text-amber-200 border border-amber-200/30 shrink-0">0 ตู้</span>
         </div>
 
-        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6">
+        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
+                <button type="button" onclick="filterGachaCategory('all')" id="gacha-btn-cat-all" data-i18n="catAll" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-300 text-slate-950 text-center truncate shadow transition">ทั้งหมด</button>
+                <button type="button" onclick="filterGachaCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Arena of Valor (Rov)</button>
+                <button type="button" onclick="filterGachaCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">One Piece Bounty Rush (Opbr)</button>
+                <button type="button" onclick="filterGachaCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Line Ranger (Lrg)</button>
+            </div>
+
             <div class="flex items-center gap-1.5 w-full">
                 <div class="relative flex-1 min-w-0">
                     <i class="fa-solid fa-magnifying-glass text-sky-300/75 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -4476,9 +4483,27 @@
         let cartItems = [];
         let gachaPageFilter = 'all';
 
+        function syncGachaCategoryButtonsUI() {
+            ['all', 'rov', 'opbr', 'ranger'].forEach((c) => {
+                const btn = document.getElementById(`gacha-btn-cat-${c}`);
+                if (!btn) return;
+                const isSelected = c === gachaPageFilter;
+                btn.className = isSelected
+                    ? "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-300 text-slate-950 text-center truncate shadow transition"
+                    : "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition";
+            });
+        }
+
+        window.filterGachaCategory = function(cat) {
+            gachaPageFilter = cat || 'all';
+            syncGachaCategoryButtonsUI();
+            refreshStoreDisplay();
+        };
+
         window.openGachaPageView = function() {
             isGachaPageOpen = true;
             gachaPageFilter = 'all';
+            syncGachaCategoryButtonsUI();
             const mainEl = document.getElementById('mainStorefrontView');
             const gachaEl = document.getElementById('gachaPageView');
             if (mainEl) mainEl.classList.add('hidden');
