@@ -342,7 +342,7 @@
             <div class="min-w-0">
                 <h2 class="text-sm sm:text-lg font-extrabold text-amber-200 flex items-center gap-2 truncate">
                     <i class="fa-solid fa-dice text-amber-300"></i>
-                    <span>ตู้สุ่ม</span>
+                    <span data-i18n="gachaPageTitle">ตู้สุ่ม</span>
                 </h2>
                 <p data-i18n="gachaPageSubtitle" class="text-[10px] sm:text-xs text-sky-200/75 truncate">เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที</p>
             </div>
@@ -1315,6 +1315,7 @@
                 unitPhoto: 'รูป',
                 backHome: 'กลับหน้าหลัก',
                 gachaPageTitle: 'หน้าตู้สุ่มลุ้นไอดี / รางวัล',
+                gachaPageTitle: 'ตู้สุ่ม',
                 gachaPageSubtitle: 'เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที',
                 ambientTitle: 'ทุ่งราบยามค่ำคืน',
                 ambientSub: 'สายลมกลางทุ่งหญ้า',
@@ -1411,6 +1412,7 @@
                 unitPhoto: 'photos',
                 backHome: 'Back to Home',
                 gachaPageTitle: 'Gacha & Mystery Boxes',
+                gachaPageTitle: 'Gacha Boxes',
                 gachaPageSubtitle: 'Pick a box and win an account instantly',
                 ambientTitle: 'Night Meadow',
                 ambientSub: 'Evening Breeze',
@@ -1507,6 +1509,7 @@
                 unitPhoto: '枚',
                 backHome: 'ホームへ戻る',
                 gachaPageTitle: 'ガチャ・抽選ボックス',
+                gachaPageTitle: 'ガチャ',
                 gachaPageSubtitle: 'ボックスを選んで即時にアカウントを獲得',
                 ambientTitle: '夜の草原',
                 ambientSub: 'そよ風サウンド',
@@ -1603,6 +1606,7 @@
                 unitPhoto: '张',
                 backHome: '返回首页',
                 gachaPageTitle: '抽奖盲盒 / 账号池',
+                gachaPageTitle: '抽奖池',
                 gachaPageSubtitle: '选择奖池，立即抽取游戏账号',
                 ambientTitle: '夜色草原',
                 ambientSub: '晚风轻拂',
@@ -1699,6 +1703,7 @@
                 unitPhoto: '장',
                 backHome: '홈으로',
                 gachaPageTitle: '가챠 / 랜덤 박스',
+                gachaPageTitle: '가챠',
                 gachaPageSubtitle: '박스를 선택하고 즉시 계정을 획득하세요',
                 ambientTitle: '밤의 초원',
                 ambientSub: '저녁 바람 소리',
@@ -1915,6 +1920,11 @@
                 }
             });
 
+            const cartBtn = document.getElementById('floatingCartBtn');
+            if (cartBtn) cartBtn.setAttribute('aria-label', t('myHistory'));
+            document.querySelectorAll('#clearStoreSearchBtn, #clearGachaSearchBtn').forEach((btn) => {
+                btn.setAttribute('aria-label', t('searchPlaceholder'));
+            });
             document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
                 const isActive = btn.getAttribute('data-lang-btn') === code;
                 btn.className = isActive
@@ -1927,6 +1937,7 @@
                 deepLabel.innerText = document.body.classList.contains('deep-dark-mode') ? t('modeDark') : t('modeNormal');
             }
 
+            if (typeof window.syncGachaCategoryButtonsUI === 'function') window.syncGachaCategoryButtonsUI();
             if (typeof window.updateBannerModeText === 'function') window.updateBannerModeText();
             if (typeof window.updateSortSheetRadioUI === 'function') window.updateSortSheetRadioUI();
             if (typeof window.renderSubCategoryBars === 'function') window.renderSubCategoryBars();
@@ -4487,6 +4498,7 @@
             ['all', 'rov', 'opbr', 'ranger'].forEach((c) => {
                 const btn = document.getElementById(`gacha-btn-cat-${c}`);
                 if (!btn) return;
+                if (c === 'all') btn.innerText = t('catAll');
                 const isSelected = c === gachaPageFilter;
                 btn.className = isSelected
                     ? "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-300 text-slate-950 text-center truncate shadow transition"
