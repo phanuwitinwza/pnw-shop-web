@@ -184,21 +184,13 @@
                         <img class="pnw-hero-base" src="pnw_shop_banner_layered_poster.png" alt="PNW Shop RoV">
                     </video>
                 </div>
-                <!-- ช่องว่างแบนเนอร์ Roblox (ใส่รูปหรือวิดีโอทีหลังได้ที่นี่) -->
                 <div class="pnw-hero-slide" data-slide-index="1">
-                    <div class="pnw-hero-base flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-sky-950/60 to-slate-950 text-sky-200/80 border border-dashed border-sky-300/30">
-                        <i class="fa-solid fa-cubes text-3xl sm:text-5xl mb-2 text-sky-300/70"></i>
-                        <span class="text-sm sm:text-xl font-extrabold tracking-wide text-sky-100">Roblox Banner</span>
-                        <span class="text-[10px] sm:text-xs text-sky-200/60 mt-1">พื้นที่สำหรับใส่รูป / วิดีโอแบนเนอร์ Roblox</span>
-                    </div>
-                </div>
-                <div class="pnw-hero-slide" data-slide-index="2">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_shanks2.jpg">
                         <source src="pnw_shop_banner_shanks_animated.mp4" type="video/mp4">
                         <img class="pnw-hero-base" src="pnw_shop_banner_shanks2.jpg" alt="PNW Shop One Piece BR">
                     </video>
                 </div>
-                <div class="pnw-hero-slide" data-slide-index="3">
+                <div class="pnw-hero-slide" data-slide-index="2">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="1797070817690.jpg">
                         <source src="pnw_shop_banner_chibi_animated.mp4" type="video/mp4">
                         <img class="pnw-hero-base" src="1797070817690.jpg" alt="PNW Shop LRG Overlord">
@@ -214,7 +206,7 @@
 
                 <div id="bannerModeBadge" class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 z-10 bg-slate-950/80 backdrop-blur border border-sky-200/25 text-sky-100 text-[10px] font-bold px-2.5 py-1 rounded-full">
                     <i id="bannerModeIcon" class="fa-solid fa-rotate text-sky-300"></i>
-                    <span id="bannerModeText">ออโต้ 4 แบนเนอร์ (15 วิ)</span>
+                    <span id="bannerModeText">ออโต้ 3 แบนเนอร์ (15 วิ)</span>
                 </div>
             </div>
             <div id="bannerDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
@@ -277,10 +269,9 @@
 
         <!-- หมวดหมู่ -->
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 w-full">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
                 <button onclick="filterCategory('all')" id="btn-cat-all" data-i18n="catAll" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
-                <button onclick="filterCategory('roblox')" id="btn-cat-roblox" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Roblox</button>
                 <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
                 <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
             </div>
@@ -359,10 +350,9 @@
         </div>
 
         <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-5 sm:mb-6 space-y-2">
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 w-full">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
                 <button type="button" onclick="filterGachaCategory('all')" id="gacha-btn-cat-all" data-i18n="catAll" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-300 text-slate-950 text-center truncate shadow transition">ทั้งหมด</button>
                 <button type="button" onclick="filterGachaCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Arena of Valor (Rov)</button>
-                <button type="button" onclick="filterGachaCategory('roblox')" id="gacha-btn-cat-roblox" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Roblox (Blox Fruit)</button>
                 <button type="button" onclick="filterGachaCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">One Piece Bounty Rush (Opbr)</button>
                 <button type="button" onclick="filterGachaCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Line Ranger (Lrg)</button>
             </div>
@@ -622,7 +612,6 @@
                     <label class="block text-[11px] text-sky-100/85 font-medium mb-1">หมวดเกม</label>
                     <select id="editProductGameInput" onchange="syncAdminSubCategorySelect('editProductGameInput', 'editProductSubCategoryInput', '', 'editProductOsInput')" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
                         <option value="rov">Arena of Valor (Rov)</option>
-                        <option value="roblox">Roblox (Blox Fruit)</option>
                         <option value="opbr">One Piece Bounty Rush (Opbr)</option>
                         <option value="ranger">Line Ranger (Lrg)</option>
                     </select>
@@ -721,20 +710,9 @@
                 <div class="bg-white p-3 rounded-2xl inline-block border-2 border-sky-200 shadow-sm">
                     <img src="004999257871599_20261207_211208.jpeg" class="w-40 h-40 mx-auto object-contain" alt="PromptPay QR Code">
                 </div>
-                <div class="bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-left space-y-2">
-                    <div class="space-y-0.5">
-                        <p class="text-sky-200 font-bold">พร้อมเพย์: <span class="font-mono text-emerald-300 select-all">0944464277</span></p>
-                        <p class="text-sky-100/80">ชื่อบัญชี: นาย ภาณุวิชญ์ หิตะชาติ (กรุงไทย)</p>
-                    </div>
-                    <div class="pt-1.5 border-t border-sky-200/15">
-                        <p class="text-[10px] text-sky-200/75 font-medium mb-1">บันทึกช่วยจำ (กดปุ่มเพื่อคัดลอก):</p>
-                        <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-sky-200/25 rounded-lg px-2.5 py-1.5">
-                            <span id="topupMemoText" class="text-xs font-bold text-amber-200 select-all truncate">เติมเงินเว็บ PNW-Shop</span>
-                            <button type="button" onclick="copyTopupMemo(this)" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-2.5 py-1 rounded-md text-[10px] transition shrink-0 flex items-center gap-1">
-                                <i class="fa-regular fa-copy"></i> <span>คัดลอก</span>
-                            </button>
-                        </div>
-                    </div>
+                <div class="bg-slate-950/80 border border-sky-200/25 rounded-xl p-2.5 text-xs text-left space-y-0.5">
+                    <p class="text-sky-200 font-bold">พร้อมเพย์: <span class="font-mono text-emerald-300 select-all">0944464277</span></p>
+                    <p class="text-sky-100/80">ชื่อบัญชี: นาย ภาณุวิชญ์ หิตะชาติ (กรุงไทย)</p>
                 </div>
                 <div class="bg-rose-500/15 border border-rose-400/40 rounded-xl p-2.5 text-xs text-left space-y-1">
                     <p class="text-rose-200 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> คำเตือนสำคัญเรื่องเวลาส่งสลิป</p>
@@ -813,7 +791,6 @@
                             <input type="text" id="gachaTitleInput" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อตู้สุ่ม เช่น กล่องสุ่มไอดี RoV">
                             <select id="gachaGameInput" onchange="syncAdminSubCategorySelect('gachaGameInput', 'gachaSubCategoryInput', '', 'gachaOsInput')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
                                 <option value="rov">Arena of Valor (Rov)</option>
-                                <option value="roblox">Roblox (Blox Fruit)</option>
                                 <option value="opbr">One Piece Bounty Rush (Opbr)</option>
                                 <option value="ranger">Line Ranger (Lrg)</option>
                             </select>
@@ -847,7 +824,6 @@
                             <input type="text" id="adminTitle" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50" placeholder="ชื่อสินค้า เช่น RoV 50 สกิน">
                             <select id="adminGame" onchange="syncAdminSubCategorySelect('adminGame', 'adminSubCategory', '', 'adminOsSelect')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
                                 <option value="rov">Arena of Valor (Rov)</option>
-                                <option value="roblox">Roblox (Blox Fruit)</option>
                                 <option value="opbr">One Piece Bounty Rush (Opbr)</option>
                                 <option value="ranger">Line Ranger (Lrg)</option>
                             </select>
@@ -931,10 +907,9 @@
                         </div>
 
                         <!-- แถบแยกหมวดเกม + ค้นหาในหน้าแก้ไขสินค้า -->
-                        <div class="grid grid-cols-5 gap-1 bg-slate-900/90 p-1 rounded-xl border border-sky-200/20">
+                        <div class="grid grid-cols-4 gap-1 bg-slate-900/90 p-1 rounded-xl border border-sky-200/20">
                             <button type="button" id="admin-prod-cat-all" onclick="setAdminProductFilter('all')" class="py-1.5 rounded-lg text-[10px] font-bold bg-sky-200 text-slate-950 transition">ทั้งหมด</button>
                             <button type="button" id="admin-prod-cat-rov" onclick="setAdminProductFilter('rov')" class="py-1.5 rounded-lg text-[10px] font-bold text-sky-100 hover:bg-slate-800 transition">ROV</button>
-                            <button type="button" id="admin-prod-cat-roblox" onclick="setAdminProductFilter('roblox')" class="py-1.5 rounded-lg text-[10px] font-bold text-sky-100 hover:bg-slate-800 transition">ROBLOX</button>
                             <button type="button" id="admin-prod-cat-opbr" onclick="setAdminProductFilter('opbr')" class="py-1.5 rounded-lg text-[10px] font-bold text-sky-100 hover:bg-slate-800 transition">OPBR</button>
                             <button type="button" id="admin-prod-cat-ranger" onclick="setAdminProductFilter('ranger')" class="py-1.5 rounded-lg text-[10px] font-bold text-sky-100 hover:bg-slate-800 transition">LRG</button>
                         </div>
@@ -980,16 +955,14 @@
         (function initHeroBannerController() {
             const AUTO_BANNERS = [
                 { index: 0, label: 'Arena of Valor (Rov)' },
-                { index: 1, label: 'Roblox' },
-                { index: 2, label: 'One Piece Bounty Rush (Opbr)' },
-                { index: 3, label: 'Line Ranger (Lrg)' }
+                { index: 1, label: 'One Piece Bounty Rush (Opbr)' },
+                { index: 2, label: 'Line Ranger (Lrg)' }
             ];
 
             const CATEGORY_LOCK_SLIDES = {
                 rov: { index: 0, label: 'Arena of Valor (Rov)' },
-                roblox: { index: 1, label: 'Roblox' },
-                opbr: { index: 2, label: 'One Piece Bounty Rush (Opbr)' },
-                ranger: { index: 3, label: 'Line Ranger (Lrg)' }
+                opbr: { index: 1, label: 'One Piece Bounty Rush (Opbr)' },
+                ranger: { index: 2, label: 'Line Ranger (Lrg)' }
             };
 
             const AUTO_INTERVAL_MS = 15000;
@@ -1351,7 +1324,7 @@
                 ambientVolume: 'ระดับเสียงลม',
                 ambientFloatOff: 'เสียงลมค่ำคืน',
                 ambientFloatOn: 'กำลังพัดเบา ๆ',
-                bannerAuto: 'ออโต้ 4 แบนเนอร์ (15 วิ)',
+                bannerAuto: 'ออโต้ 3 แบนเนอร์ (15 วิ)',
                 bannerLockPrefix: 'ล็อคหมวด',
                 stockLabel: 'สินค้า',
                 soldLabel: 'ขายแล้ว',
@@ -1368,10 +1341,6 @@
                 noGachaInCat: 'ยังไม่มีตู้สุ่มในหมวดหมู่นี้',
                 osFilterLabel: 'เลือกระบบไอดีดองเพชร:',
                 sub_ready: 'ไอดีพร้อมเล่น',
-                sub_rank_ready: 'ไอดีไก่แรงค์',
-                sub_kaitun: 'ไก่ตัน',
-                sub_ex_le_1k: 'ไอดีไก่ Ex/Le + เศษทอง 1k+',
-                sub_gear_ready: 'ไอดีไก่เกียร์',
                 sub_skin: 'ไอดีไก่สกิน',
                 sub_pong: 'ไอดีไก่ปอง',
                 sub_ex_le: 'ไอดีไก่Ex/Le',
@@ -1452,7 +1421,7 @@
                 ambientVolume: 'Wind Volume',
                 ambientFloatOff: 'Night Breeze',
                 ambientFloatOn: 'Playing',
-                bannerAuto: 'Auto 4 Banners (15s)',
+                bannerAuto: 'Auto 3 Banners (15s)',
                 bannerLockPrefix: 'Locked:',
                 stockLabel: 'Stock',
                 soldLabel: 'Sold',
@@ -1469,10 +1438,6 @@
                 noGachaInCat: 'No gacha boxes in this category yet',
                 osFilterLabel: 'Select Gem Account OS:',
                 sub_ready: 'Ready Account',
-                sub_rank_ready: 'Rank Starter',
-                sub_kaitun: 'Maxed Account (Kaitun)',
-                sub_ex_le_1k: 'EX/LE + 1k+ Gold Frags',
-                sub_gear_ready: 'Gear Starter',
                 sub_skin: 'Skin Starter',
                 sub_pong: 'Coupon Starter',
                 sub_ex_le: 'EX/LE Starter',
@@ -1553,7 +1518,7 @@
                 ambientVolume: '音量',
                 ambientFloatOff: '夜の風音',
                 ambientFloatOn: '再生中',
-                bannerAuto: '自動4バナー (15秒)',
+                bannerAuto: '自動3バナー (15秒)',
                 bannerLockPrefix: '固定:',
                 stockLabel: '在庫',
                 soldLabel: '販売',
@@ -1570,10 +1535,6 @@
                 noGachaInCat: 'このカテゴリのガチャはまだありません',
                 osFilterLabel: '石垢のOSを選択:',
                 sub_ready: '即戦力垢',
-                sub_rank_ready: 'ランク初期垢',
-                sub_kaitun: '育成済み垢 (Kaitun)',
-                sub_ex_le_1k: 'EX/LE + 金かけら1k+',
-                sub_gear_ready: 'ギア初期垢',
                 sub_skin: 'スキン初期垢',
                 sub_pong: 'クーポン初期垢',
                 sub_ex_le: 'EX/LE初期垢',
@@ -1654,7 +1615,7 @@
                 ambientVolume: '风声音量',
                 ambientFloatOff: '晚风音效',
                 ambientFloatOn: '播放中',
-                bannerAuto: '自动轮播 4 张 (15秒)',
+                bannerAuto: '自动轮播 3 张 (15秒)',
                 bannerLockPrefix: '已锁定:',
                 stockLabel: '库存',
                 soldLabel: '已售',
@@ -1671,10 +1632,6 @@
                 noGachaInCat: '该分类暂无抽奖池',
                 osFilterLabel: '选择钻号系统:',
                 sub_ready: '成品号',
-                sub_rank_ready: '段位初始号',
-                sub_kaitun: '满练号 (Kaitun)',
-                sub_ex_le_1k: 'EX/LE + 金碎片1k+',
-                sub_gear_ready: '装备初始号',
                 sub_skin: '皮肤初始号',
                 sub_pong: '点券初始号',
                 sub_ex_le: 'EX/LE初始号',
@@ -1755,7 +1712,7 @@
                 ambientVolume: '바람 소리 크기',
                 ambientFloatOff: '밤바람 소리',
                 ambientFloatOn: '재생 중',
-                bannerAuto: '자동 4배너 (15초)',
+                bannerAuto: '자동 3배너 (15초)',
                 bannerLockPrefix: '고정:',
                 stockLabel: '재고',
                 soldLabel: '판매',
@@ -1772,10 +1729,6 @@
                 noGachaInCat: '이 카테고리에 가챠 박스가 없습니다',
                 osFilterLabel: '다이아 계정 OS 선택:',
                 sub_ready: '즉시 플레이',
-                sub_rank_ready: '랭크 리세',
-                sub_kaitun: '육성 완료 (Kaitun)',
-                sub_ex_le_1k: 'EX/LE + 금조각 1k+',
-                sub_gear_ready: '장비 리세',
                 sub_skin: '스킨 리세',
                 sub_pong: '쿠폰 리세',
                 sub_ex_le: 'EX/LE 리세',
@@ -1791,8 +1744,6 @@
         const DYNAMIC_TERM_TRANSLATIONS = {
             en: {
                 'ไอดีพร้อมเล่น': 'Ready Account',
-                'ไอดีไก่แรงค์': 'Rank Starter',
-                'ไก่แรงค์': 'Rank Starter',
                 'ไอดีไก่สกิน': 'Skin Starter',
                 'ไก่สกิน': 'Skin Starter',
                 'ไอดีไก่ปอง': 'Coupon Starter',
@@ -1824,8 +1775,6 @@
             },
             ja: {
                 'ไอดีพร้อมเล่น': '即戦力垢',
-                'ไอดีไก่แรงค์': 'ランク初期垢',
-                'ไก่แรงค์': 'ランク初期垢',
                 'ไอดีไก่สกิน': 'スキン初期垢',
                 'ไก่สกิน': 'スキン初期垢',
                 'ไอดีไก่ปอง': 'クーポン初期垢',
@@ -1857,8 +1806,6 @@
             },
             zh: {
                 'ไอดีพร้อมเล่น': '成品号',
-                'ไอดีไก่แรงค์': '段位初始号',
-                'ไก่แรงค์': '段位初始号',
                 'ไอดีไก่สกิน': '皮肤初始号',
                 'ไก่สกิน': '皮肤初始号',
                 'ไอดีไก่ปอง': '点券初始号',
@@ -1890,8 +1837,6 @@
             },
             ko: {
                 'ไอดีพร้อมเล่น': '즉시 플레이',
-                'ไอดีไก่แรงค์': '랭크 리세',
-                'ไก่แรงค์': '랭크 리세',
                 'ไอดีไก่สกิน': '스킨 리세',
                 'ไก่สกิน': '스킨 리세',
                 'ไอดีไก่ปอง': '쿠폰 리세',
@@ -2074,7 +2019,6 @@
         let currentFilter = 'all';
         let currentSubFilter = 'all';
         let currentOsFilter = 'all';
-        let currentRobloxTagFilter = 'all';
         let adminProductFilter = 'all';
         let currentSearchKeyword = '';
         let currentSortMode = 'newest';
@@ -2091,52 +2035,22 @@
         let appliedPromo = null;
         let editingProductId = null;
 
-        // โครงสร้าง Array สำหรับเพิ่มแมพ Roblox ในอนาคต (แค่เพิ่ม Object ใหม่ใน Array นี้)
-        const ROBLOX_MAPS = [
-            {
-                key: 'blox_fruit',
-                label: 'Blox Fruit',
-                icon: 'fa-solid fa-skull-crossbones',
-                subCategories: [
-                    { key: 'all', label: 'ทั้งหมด' },
-                    { key: 'kaitun', label: 'ไก่ตัน' }
-                ]
-            }
-            // ตัวอย่างการเพิ่มแมพใหม่ในอนาคต:
-            // ,{
-            //     key: 'king_legacy',
-            //     label: 'King Legacy',
-            //     icon: 'fa-solid fa-crown',
-            //     subCategories: [
-            //         { key: 'all', label: 'ทั้งหมด' },
-            //         { key: 'kaitun', label: 'ไก่ตัน' }
-            //     ]
-            // }
-        ];
-
         const SUBCATEGORIES_BY_GAME = {
             rov: [
                 { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'rank_ready', label: 'ไอดีไก่แรงค์' },
                 { key: 'skin', label: 'ไอดีไก่สกิน' },
                 { key: 'pong', label: 'ไอดีไก่ปอง' }
-            ],
-            roblox: [
-                { key: 'all', label: 'ทั้งหมด' },
-                ...ROBLOX_MAPS.map(m => ({ key: m.key, label: m.label, isMap: true, icon: m.icon }))
             ],
             opbr: [
                 { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'ex_le_1k', label: 'ไอดีไก่ Ex/Le + เศษทอง 1k+' },
                 { key: 'ex_le', label: 'ไอดีไก่Ex/Le' },
                 { key: 'gems', label: 'ไอดีดองเพชร', hasOsSelector: true }
             ],
             ranger: [
                 { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
-                { key: 'gear_ready', label: 'ไอดีไก่เกียร์' },
                 { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5/ฐาน 10' },
                 { key: 'bee', label: 'ไอดีไก่บี้' }
             ]
@@ -2150,9 +2064,8 @@
 
         const GAME_DISPLAY_ORDER = {
             rov: 0,
-            roblox: 1,
-            opbr: 2,
-            ranger: 3
+            opbr: 1,
+            ranger: 2
         };
 
         const GAME_SECTION_META = {
@@ -2160,11 +2073,6 @@
                 title: 'Arena of Valor (Rov)',
                 badge: 'ROV',
                 icon: 'fa-solid fa-shield-halved'
-            },
-            roblox: {
-                title: 'Roblox (Blox Fruit)',
-                badge: 'ROBLOX',
-                icon: 'fa-solid fa-cubes'
             },
             opbr: {
                 title: 'One Piece Bounty Rush (Opbr)',
@@ -2248,23 +2156,16 @@
             }
             const title = String(item.title || '').toLowerCase();
             if (item.game === 'rov') {
-                if (title.includes('ไก่แรงค์') || title.includes('แรงค์')) return 'rank_ready';
                 if (title.includes('ไก่ปอง') || title.includes('ปอง')) return 'pong';
                 if (title.includes('ไก่สกิน') || title.includes('สกิน')) return 'skin';
                 return 'ready';
             }
-            if (item.game === 'roblox') {
-                if (title.includes('blox') || title.includes('ไก่ตัน') || title.includes('kaitun')) return 'blox_fruit';
-                return 'blox_fruit';
-            }
             if (item.game === 'opbr') {
-                if (title.includes('1k') || title.includes('เศษทอง')) return 'ex_le_1k';
                 if (title.includes('ex/le') || title.includes('ไก่ ex') || title.includes('ex') || title.includes('le')) return 'ex_le';
                 if (title.includes('ดองเพชร') || title.includes('เพชร')) return 'gems';
                 return 'ready';
             }
             if (item.game === 'ranger') {
-                if (title.includes('ไก่เกียร์') || title.includes('เกียร์')) return 'gear_ready';
                 if (title.includes('ไก่บี้') || title.includes('บี้')) return 'bee';
                 if (title.includes('ไก่ฐาน') || title.includes('ฐาน 5') || title.includes('ฐาน5') || title.includes('ฐาน 10') || title.includes('ป้ายเหลือง')) {
                     return 'base5_yellow';
@@ -2314,7 +2215,7 @@
 
         window.setAdminProductFilter = function(cat) {
             adminProductFilter = cat || 'all';
-            ['all', 'rov', 'roblox', 'opbr', 'ranger'].forEach((k) => {
+            ['all', 'rov', 'opbr', 'ranger'].forEach((k) => {
                 const btn = document.getElementById(`admin-prod-cat-${k}`);
                 if (!btn) return;
                 btn.className = k === adminProductFilter
@@ -2399,35 +2300,14 @@
             }).join('');
 
             const showOs = currentFilter === 'opbr' && currentSubFilter === 'gems';
-            const selectedMap = (currentFilter === 'roblox' && currentSubFilter !== 'all')
-                ? ROBLOX_MAPS.find(m => m.key === currentSubFilter)
-                : null;
-            const osHtml = showOs ? buildOsFilterHtml() : (selectedMap ? `
-                <div class="bg-slate-950/85 border border-sky-300/30 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold text-sky-200">
-                        <i class="${selectedMap.icon || 'fa-solid fa-gamepad'} mr-1"></i> ${selectedMap.label}:
-                    </span>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${(selectedMap.subCategories || []).map(tag => {
-                            const active = currentRobloxTagFilter === tag.key;
-                            const tagLabel = tag.key === 'all' ? t('catAll') : (t('sub_' + tag.key) !== 'sub_' + tag.key ? t('sub_' + tag.key) : tag.label);
-                            const cls = active
-                                ? "px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-300 text-slate-950 text-center shadow transition"
-                                : "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center transition";
-                            return `<button type="button" onclick="selectRobloxTag('${tag.key}')" class="${cls}">${tagLabel}</button>`;
-                        }).join('')}
-                    </div>
-                </div>
-            ` : '');
-
-            const showSubBar = showOs || Boolean(selectedMap);
+            const osHtml = showOs ? buildOsFilterHtml() : '';
 
             if (mainBar && mainGrid) {
                 mainGrid.innerHTML = html;
                 mainBar.classList.remove('hidden');
                 if (mainOsBar) {
                     mainOsBar.innerHTML = osHtml;
-                    mainOsBar.classList.toggle('hidden', !showSubBar);
+                    mainOsBar.classList.toggle('hidden', !showOs);
                 }
             }
             if (gachaBar && gachaGrid) {
@@ -2435,7 +2315,7 @@
                 gachaBar.classList.remove('hidden');
                 if (gachaOsBar) {
                     gachaOsBar.innerHTML = osHtml;
-                    gachaOsBar.classList.toggle('hidden', !showSubBar);
+                    gachaOsBar.classList.toggle('hidden', !showOs);
                 }
             }
         };
@@ -2445,13 +2325,6 @@
             if (!(currentFilter === 'opbr' && currentSubFilter === 'gems')) {
                 currentOsFilter = 'all';
             }
-            currentRobloxTagFilter = 'all';
-            renderSubCategoryBars();
-            refreshStoreDisplay();
-        };
-
-        window.selectRobloxTag = function(tagKey) {
-            currentRobloxTagFilter = tagKey || 'all';
             renderSubCategoryBars();
             refreshStoreDisplay();
         };
@@ -2523,7 +2396,7 @@
         };
 
         function syncCategoryButtonsUI() {
-            const cats = ['all', 'rov', 'roblox', 'opbr', 'ranger'];
+            const cats = ['all', 'rov', 'opbr', 'ranger'];
             cats.forEach((c) => {
                 const isSelected = c === currentFilter;
                 const mainBtn = document.getElementById(`btn-cat-${c}`);
@@ -2565,17 +2438,6 @@
                         list = list.filter(item => {
                             const os = inferOsPlatform(item);
                             return !os || os === currentOsFilter;
-                        });
-                    }
-                    if (currentFilter === 'roblox' && currentSubFilter !== 'all' && currentRobloxTagFilter !== 'all') {
-                        list = list.filter(item => {
-                            const tag = String(item.subTag || item.tag || '').toLowerCase();
-                            const tTitle = String(item.title || '').toLowerCase();
-                            const tDesc = String(item.description || '').toLowerCase();
-                            if (currentRobloxTagFilter === 'kaitun') {
-                                return tag === 'kaitun' || tTitle.includes('ไก่ตัน') || tTitle.includes('kaitun') || tDesc.includes('ไก่ตัน') || tDesc.includes('kaitun');
-                            }
-                            return tag === currentRobloxTagFilter;
                         });
                     }
                 }
@@ -2896,7 +2758,7 @@
             const clearCheck = document.getElementById('editClearExtraImagesCheck');
 
             if (nameInput) nameInput.value = prod.title || '';
-            if (gameInput) gameInput.value = ['rov', 'roblox', 'opbr', 'ranger'].includes(gameVal) ? gameVal : 'rov';
+            if (gameInput) gameInput.value = ['rov', 'opbr', 'ranger'].includes(gameVal) ? gameVal : 'rov';
             syncAdminSubCategorySelect('editProductGameInput', 'editProductSubCategoryInput', subVal, 'editProductOsInput', osVal);
             if (priceInput) priceInput.value = Number(prod.price) || '';
             if (descInput) descInput.value = prod.description || '';
@@ -3852,7 +3714,6 @@
             currentFilter = cat;
             currentSubFilter = 'all';
             currentOsFilter = 'all';
-            currentRobloxTagFilter = 'all';
             syncCategoryButtonsUI();
             renderSubCategoryBars();
             if (typeof window.syncHeroBannerByCategory === 'function') {
@@ -4613,40 +4474,6 @@
         window.handleLogout = () => auth.signOut();
         window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
         window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
-        window.copyTopupMemo = function(btn) {
-            const textEl = document.getElementById('topupMemoText');
-            const text = textEl ? textEl.innerText.trim() : 'เติมเงินเว็บ PNW-Shop';
-            const done = () => {
-                if (!btn) return;
-                const orig = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>คัดลอกแล้ว</span>';
-                btn.className = 'bg-emerald-300 text-slate-950 font-bold px-2.5 py-1 rounded-md text-[10px] transition shrink-0 flex items-center gap-1';
-                setTimeout(() => {
-                    btn.innerHTML = orig;
-                    btn.className = 'bg-sky-200 hover:bg-white text-slate-950 font-bold px-2.5 py-1 rounded-md text-[10px] transition shrink-0 flex items-center gap-1';
-                }, 1500);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(done).catch(() => {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                    done();
-                });
-            } else {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                done();
-            }
-        };
-
         window.openTopupModal = () => document.getElementById('topupModal').classList.remove('hidden');
         window.closeTopupModal = () => { clearQrSlipSelection(); document.getElementById('topupModal').classList.add('hidden'); };
         window.openSettingsModal = () => document.getElementById('settingsModal').classList.remove('hidden');
@@ -4668,7 +4495,7 @@
         let gachaPageFilter = 'all';
 
         function syncGachaCategoryButtonsUI() {
-            ['all', 'rov', 'roblox', 'opbr', 'ranger'].forEach((c) => {
+            ['all', 'rov', 'opbr', 'ranger'].forEach((c) => {
                 const btn = document.getElementById(`gacha-btn-cat-${c}`);
                 if (!btn) return;
                 if (c === 'all') btn.innerText = t('catAll');
