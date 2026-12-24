@@ -274,6 +274,7 @@
                 <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
                 <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
                 <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
+                <button onclick="filterCategory('roblox')" id="btn-cat-roblox" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Roblox</button>
             </div>
 
             <div id="mainSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15 space-y-1.5">
@@ -355,6 +356,7 @@
                 <button type="button" onclick="filterGachaCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Arena of Valor (Rov)</button>
                 <button type="button" onclick="filterGachaCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">One Piece Bounty Rush (Opbr)</button>
                 <button type="button" onclick="filterGachaCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Line Ranger (Lrg)</button>
+                <button type="button" onclick="filterGachaCategory('roblox')" id="gacha-btn-cat-roblox" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Roblox</button>
             </div>
 
             <div class="flex items-center gap-1.5 w-full">
@@ -614,6 +616,8 @@
                         <option value="rov">Arena of Valor (Rov)</option>
                         <option value="opbr">One Piece Bounty Rush (Opbr)</option>
                         <option value="ranger">Line Ranger (Lrg)</option>
+                                <option value="roblox">Roblox</option>
+                        <option value="roblox">Roblox</option>
                     </select>
                 </div>
                 <div>
@@ -793,6 +797,7 @@
                                 <option value="rov">Arena of Valor (Rov)</option>
                                 <option value="opbr">One Piece Bounty Rush (Opbr)</option>
                                 <option value="ranger">Line Ranger (Lrg)</option>
+                                <option value="roblox">Roblox</option>
                             </select>
                             <select id="gachaSubCategoryInput" onchange="syncAdminOsSelect('gachaGameInput', 'gachaSubCategoryInput', 'gachaOsInput')" class="bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50"></select>
                             <select id="gachaOsInput" class="hidden bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50">
@@ -1342,6 +1347,9 @@
                 osFilterLabel: 'เลือกระบบไอดีดองเพชร:',
                 sub_ready: 'ไอดีพร้อมเล่น',
                 sub_rank_ready: 'ไอดีไก่แรงค์',
+                sub_chicken_max: 'ไก่ตัน',
+                robloxBloxFruit: 'Blox Fruit',
+                robloxAllMaps: 'แผนที่ทั้งหมด',
                 sub_ex_le_1k: 'ไอดีไก่ Ex/Le + เศษทอง 1k+',
                 sub_gear_ready: 'ไอดีไก่เกียร์',
                 sub_skin: 'ไอดีไก่สกิน',
@@ -1441,7 +1449,10 @@
                 noGachaInCat: 'No gacha boxes in this category yet',
                 osFilterLabel: 'Select Gem Account OS:',
                 sub_ready: 'Ready Account',
-                sub_rank_ready: 'Rank Starter',
+                sub_rank_ready: 'Rank Boost Account',
+                sub_chicken_max: 'Maxed Account',
+                robloxBloxFruit: 'Blox Fruit',
+                robloxAllMaps: 'All Maps',
                 sub_ex_le_1k: 'EX/LE + 1k+ Gold Frags',
                 sub_gear_ready: 'Gear Starter',
                 sub_skin: 'Skin Starter',
@@ -2071,6 +2082,11 @@
                 { key: 'gear_ready', label: 'ไอดีไก่เกียร์' },
                 { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5/ฐาน 10' },
                 { key: 'bee', label: 'ไอดีไก่บี้' }
+            ],
+            roblox: [
+                { key: 'all', label: 'แผนที่ทั้งหมด' },
+                { key: 'bloxfruit', label: 'Blox Fruit' },
+                { key: 'chicken_max', label: 'ไก่ตัน' }
             ]
         };
 
@@ -2083,7 +2099,8 @@
         const GAME_DISPLAY_ORDER = {
             rov: 0,
             opbr: 1,
-            ranger: 2
+            ranger: 2,
+            roblox: 3
         };
 
         const GAME_SECTION_META = {
@@ -2101,6 +2118,11 @@
                 title: 'Line Ranger (Lrg)',
                 badge: 'LRG',
                 icon: 'fa-solid fa-rocket'
+            },
+            roblox: {
+                title: 'Roblox',
+                badge: 'ROBLOX',
+                icon: 'fa-solid fa-cubes'
             }
         };
 
@@ -2236,7 +2258,7 @@
 
         window.setAdminProductFilter = function(cat) {
             adminProductFilter = cat || 'all';
-            ['all', 'rov', 'opbr', 'ranger'].forEach((k) => {
+            ['all', 'rov', 'opbr', 'ranger', 'roblox'].forEach((k) => {
                 const btn = document.getElementById(`admin-prod-cat-${k}`);
                 if (!btn) return;
                 btn.className = k === adminProductFilter
@@ -2311,7 +2333,16 @@
             }
 
             const subs = SUBCATEGORIES_BY_GAME[currentFilter];
-            const html = subs.map((s) => {
+            let visibleSubs = subs;
+            if (currentFilter === 'roblox') {
+                // Roblox uses a map-first navigation: Maps -> Blox Fruit -> account category.
+                visibleSubs = currentSubFilter === 'all'
+                    ? [{ key: 'bloxfruit', label: t('robloxBloxFruit') }]
+                    : currentSubFilter === 'bloxfruit'
+                        ? [{ key: 'all', label: t('robloxAllMaps') }, { key: 'chicken_max', label: t('sub_chicken_max') }]
+                        : [{ key: 'bloxfruit', label: t('robloxBloxFruit') }, { key: 'chicken_max', label: t('sub_chicken_max') }];
+            }
+            const html = visibleSubs.map((s) => {
                 const active = currentSubFilter === s.key;
                 const label = s.key === 'all' ? t('catAll') : (t('sub_' + s.key) !== 'sub_' + s.key ? t('sub_' + s.key) : s.label);
                 const cls = active
@@ -2417,7 +2448,7 @@
         };
 
         function syncCategoryButtonsUI() {
-            const cats = ['all', 'rov', 'opbr', 'ranger'];
+            const cats = ['all', 'rov', 'opbr', 'ranger', 'roblox'];
             cats.forEach((c) => {
                 const isSelected = c === currentFilter;
                 const mainBtn = document.getElementById(`btn-cat-${c}`);
@@ -4516,7 +4547,7 @@
         let gachaPageFilter = 'all';
 
         function syncGachaCategoryButtonsUI() {
-            ['all', 'rov', 'opbr', 'ranger'].forEach((c) => {
+            ['all', 'rov', 'opbr', 'ranger', 'roblox'].forEach((c) => {
                 const btn = document.getElementById(`gacha-btn-cat-${c}`);
                 if (!btn) return;
                 if (c === 'all') btn.innerText = t('catAll');
