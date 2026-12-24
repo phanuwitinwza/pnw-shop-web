@@ -1341,6 +1341,9 @@
                 noGachaInCat: 'ยังไม่มีตู้สุ่มในหมวดหมู่นี้',
                 osFilterLabel: 'เลือกระบบไอดีดองเพชร:',
                 sub_ready: 'ไอดีพร้อมเล่น',
+                sub_rank_ready: 'ไอดีไก่แรงค์',
+                sub_ex_le_1k: 'ไอดีไก่ Ex/Le + เศษทอง 1k+',
+                sub_gear_ready: 'ไอดีไก่เกียร์',
                 sub_skin: 'ไอดีไก่สกิน',
                 sub_pong: 'ไอดีไก่ปอง',
                 sub_ex_le: 'ไอดีไก่Ex/Le',
@@ -1438,6 +1441,9 @@
                 noGachaInCat: 'No gacha boxes in this category yet',
                 osFilterLabel: 'Select Gem Account OS:',
                 sub_ready: 'Ready Account',
+                sub_rank_ready: 'Rank Starter',
+                sub_ex_le_1k: 'EX/LE + 1k+ Gold Frags',
+                sub_gear_ready: 'Gear Starter',
                 sub_skin: 'Skin Starter',
                 sub_pong: 'Coupon Starter',
                 sub_ex_le: 'EX/LE Starter',
@@ -1535,6 +1541,9 @@
                 noGachaInCat: 'このカテゴリのガチャはまだありません',
                 osFilterLabel: '石垢のOSを選択:',
                 sub_ready: '即戦力垢',
+                sub_rank_ready: 'ランク初期垢',
+                sub_ex_le_1k: 'EX/LE + 金かけら1k+',
+                sub_gear_ready: 'ギア初期垢',
                 sub_skin: 'スキン初期垢',
                 sub_pong: 'クーポン初期垢',
                 sub_ex_le: 'EX/LE初期垢',
@@ -1632,6 +1641,9 @@
                 noGachaInCat: '该分类暂无抽奖池',
                 osFilterLabel: '选择钻号系统:',
                 sub_ready: '成品号',
+                sub_rank_ready: '段位初始号',
+                sub_ex_le_1k: 'EX/LE + 金碎片1k+',
+                sub_gear_ready: '装备初始号',
                 sub_skin: '皮肤初始号',
                 sub_pong: '点券初始号',
                 sub_ex_le: 'EX/LE初始号',
@@ -1729,6 +1741,9 @@
                 noGachaInCat: '이 카테고리에 가챠 박스가 없습니다',
                 osFilterLabel: '다이아 계정 OS 선택:',
                 sub_ready: '즉시 플레이',
+                sub_rank_ready: '랭크 리세',
+                sub_ex_le_1k: 'EX/LE + 금조각 1k+',
+                sub_gear_ready: '장비 리세',
                 sub_skin: '스킨 리세',
                 sub_pong: '쿠폰 리세',
                 sub_ex_le: 'EX/LE 리세',
@@ -2039,18 +2054,21 @@
             rov: [
                 { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
+                { key: 'rank_ready', label: 'ไอดีไก่แรงค์' },
                 { key: 'skin', label: 'ไอดีไก่สกิน' },
                 { key: 'pong', label: 'ไอดีไก่ปอง' }
             ],
             opbr: [
                 { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
+                { key: 'ex_le_1k', label: 'ไอดีไก่ Ex/Le + เศษทอง 1k+' },
                 { key: 'ex_le', label: 'ไอดีไก่Ex/Le' },
                 { key: 'gems', label: 'ไอดีดองเพชร', hasOsSelector: true }
             ],
             ranger: [
                 { key: 'all', label: 'ทั้งหมด' },
                 { key: 'ready', label: 'ไอดีพร้อมเล่น' },
+                { key: 'gear_ready', label: 'ไอดีไก่เกียร์' },
                 { key: 'base5_yellow', label: 'ไอดีไก่ฐาน 5/ฐาน 10' },
                 { key: 'bee', label: 'ไอดีไก่บี้' }
             ]
@@ -2156,16 +2174,19 @@
             }
             const title = String(item.title || '').toLowerCase();
             if (item.game === 'rov') {
+                if (title.includes('ไก่แรงค์') || title.includes('แรงค์')) return 'rank_ready';
                 if (title.includes('ไก่ปอง') || title.includes('ปอง')) return 'pong';
                 if (title.includes('ไก่สกิน') || title.includes('สกิน')) return 'skin';
                 return 'ready';
             }
             if (item.game === 'opbr') {
+                if (title.includes('1k') || title.includes('เศษทอง')) return 'ex_le_1k';
                 if (title.includes('ex/le') || title.includes('ไก่ ex') || title.includes('ex') || title.includes('le')) return 'ex_le';
                 if (title.includes('ดองเพชร') || title.includes('เพชร')) return 'gems';
                 return 'ready';
             }
             if (item.game === 'ranger') {
+                if (title.includes('ไก่เกียร์') || title.includes('เกียร์')) return 'gear_ready';
                 if (title.includes('ไก่บี้') || title.includes('บี้')) return 'bee';
                 if (title.includes('ไก่ฐาน') || title.includes('ฐาน 5') || title.includes('ฐาน5') || title.includes('ฐาน 10') || title.includes('ป้ายเหลือง')) {
                     return 'base5_yellow';
