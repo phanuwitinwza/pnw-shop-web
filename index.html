@@ -264,18 +264,18 @@
             </div>
         </div>
 
-        <!-- หมวดหมู่แบบรูปภาพกดได้ -->
+        <!-- หมวดหมู่แบบรูปภาพกดได้ (ไม่ซ้ำกับแถบปุ่มข้อความด้านล่าง) -->
         <div class="w-full glass-panel p-2.5 sm:p-3 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2.5">
             <div class="grid grid-cols-3 gap-2 w-full">
-                <button type="button" onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn group relative rounded-xl overflow-hidden border-2 border-sky-200/30 hover:border-sky-200 transition shadow-md aspect-[16/9] bg-slate-950">
+                <button type="button" onclick="filterCategory('rov')" id="btn-cat-rov" data-cat="rov" class="cat-btn group relative rounded-xl overflow-hidden border-2 border-sky-200/30 hover:border-sky-200 transition shadow-md aspect-[16/9] bg-slate-950">
                     <img src="1798213891963.jpg" alt="RoV" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='1797070975816.jpg'">
                     <span class="sr-only">Arena of Valor (RoV)</span>
                 </button>
-                <button type="button" onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn group relative rounded-xl overflow-hidden border-2 border-sky-200/30 hover:border-sky-200 transition shadow-md aspect-[16/9] bg-slate-950">
+                <button type="button" onclick="filterCategory('opbr')" id="btn-cat-opbr" data-cat="opbr" class="cat-btn group relative rounded-xl overflow-hidden border-2 border-sky-200/30 hover:border-sky-200 transition shadow-md aspect-[16/9] bg-slate-950">
                     <img src="1798213896473.jpg" alt="OPBR" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='1797070975816.jpg'">
                     <span class="sr-only">One Piece Bounty Rush (OPBR)</span>
                 </button>
-                <button type="button" onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn group relative rounded-xl overflow-hidden border-2 border-sky-200/30 hover:border-sky-200 transition shadow-md aspect-[16/9] bg-slate-950">
+                <button type="button" onclick="filterCategory('ranger')" id="btn-cat-ranger" data-cat="ranger" class="cat-btn group relative rounded-xl overflow-hidden border-2 border-sky-200/30 hover:border-sky-200 transition shadow-md aspect-[16/9] bg-slate-950">
                     <img src="1798213899291.jpg" alt="LRG" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='1797070975816.jpg'">
                     <span class="sr-only">Line Ranger (LRG)</span>
                 </button>
@@ -285,23 +285,6 @@
                 <div id="mainSubCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full"></div>
                 <div id="mainOsFilterBar" class="hidden pt-1"></div>
             </div>
-
-            <div class="flex items-center gap-1.5 w-full">
-                <div class="relative flex-1 min-w-0">
-                    <i class="fa-solid fa-magnifying-glass text-sky-300/75 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="storeSearchInput" data-i18n-placeholder="searchPlaceholder" oninput="handleStoreSearchInput()" placeholder="ค้นหาชื่อไอดี, สกิน, ตู้สุ่ม..." class="w-full bg-slate-950/80 border border-sky-200/25 focus:border-sky-200/60 focus:outline-none rounded-xl pl-8 pr-8 py-2 text-[11px] sm:text-xs text-sky-50 placeholder:text-sky-200/50 transition">
-                    <button type="button" id="clearStoreSearchBtn" onclick="clearStoreSearch()" aria-label="ล้างคำค้นหา" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-200 flex items-center justify-center text-[10px] transition">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <button type="button" onclick="openSortSheetModal()" class="bg-slate-950/85 hover:bg-slate-900 border border-sky-200/30 text-sky-100 px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shrink-0 transition shadow">
-                    <i class="fa-solid fa-arrow-down-wide-short text-sky-300"></i>
-                    <span id="activeSortLabel" class="max-w-[115px] sm:max-w-none truncate">รายการไอดีล่าสุด</span>
-                    <i class="fa-solid fa-chevron-down text-[9px] text-sky-200/70"></i>
-                </button>
-            </div>
-        </div>
 
             <div class="flex items-center gap-1.5 w-full">
                 <div class="relative flex-1 min-w-0">
@@ -339,8 +322,7 @@
         <div id="productList" class="desktop-grid-3 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 w-full">
             <p data-i18n="loadingProducts" class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดข้อมูลสินค้า...</p>
         </div>
-
-        </main>
+    </main>
 
     <!-- หน้าตู้สุ่มแยกต่างหาก -->
     <section id="gachaPageView" class="hidden desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-3 sm:py-5 flex-grow w-full pb-24">
@@ -361,6 +343,11 @@
                 <button type="button" onclick="filterGachaCategory('rov')" id="gacha-btn-cat-rov" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Arena of Valor (Rov)</button>
                 <button type="button" onclick="filterGachaCategory('opbr')" id="gacha-btn-cat-opbr" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">One Piece Bounty Rush (Opbr)</button>
                 <button type="button" onclick="filterGachaCategory('ranger')" id="gacha-btn-cat-ranger" class="gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition">Line Ranger (Lrg)</button>
+            </div>
+
+            <div id="gachaSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15 space-y-1.5">
+                <div id="gachaSubCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full"></div>
+                <div id="gachaOsFilterBar" class="hidden pt-1"></div>
             </div>
 
             <div class="flex items-center gap-1.5 w-full">
@@ -531,7 +518,6 @@
             <div class="bg-slate-950/75 border border-sky-200/20 rounded-2xl p-3.5 mb-3 space-y-2 text-xs">
                 <p class="font-bold text-sky-50 text-sm" id="checkoutTitle">-</p>
 
-                <!-- ปุ่ม - / + แสดงเฉพาะกรณีสต็อก > 1 -->
                 <div id="checkoutQtyRow" class="hidden flex items-center justify-between bg-slate-900/90 border border-sky-200/20 rounded-xl px-3 py-2">
                     <span class="text-sky-200 font-semibold">จำนวน (คงเหลือ <span id="checkoutMaxStock">1</span>)</span>
                     <div class="flex items-center gap-2">
@@ -946,7 +932,6 @@
                             </button>
                         </div>
 
-                        <!-- แถบแยกหมวดเกม + ค้นหาในหน้าแก้ไขสินค้า -->
                         <div class="grid grid-cols-4 gap-1 bg-slate-900/90 p-1 rounded-xl border border-sky-200/20">
                             <button type="button" id="admin-prod-cat-all" onclick="setAdminProductFilter('all')" class="py-1.5 rounded-lg text-[10px] font-bold bg-sky-200 text-slate-950 transition">ทั้งหมด</button>
                             <button type="button" id="admin-prod-cat-rov" onclick="setAdminProductFilter('rov')" class="py-1.5 rounded-lg text-[10px] font-bold text-sky-100 hover:bg-slate-800 transition">ROV</button>
@@ -962,7 +947,6 @@
         </div>
     </div>
 
-    
     <!-- MODAL: ประวัติการซื้อ / ประวัติการสุ่ม (แยก 2 ช่อง) -->
     <div id="historyModal" onclick="closeHistoryModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
         <div onclick="event.stopPropagation()" class="glass-modal border border-sky-200/30 w-full max-w-xl rounded-3xl p-5 relative max-h-[88vh] flex flex-col shadow-2xl">
@@ -1377,7 +1361,6 @@
                 hideOrderImage: 'ซ่อนรูปไอดี',
                 unitPhoto: 'รูป',
                 backHome: 'กลับหน้าหลัก',
-                gachaPageTitle: 'หน้าตู้สุ่มลุ้นไอดี / รางวัล',
                 gachaPageTitle: 'ตู้สุ่ม',
                 gachaPageSubtitle: 'เลือกตู้สุ่มและลุ้นรับรหัสไอดีได้ทันที',
                 ambientTitle: 'ทุ่งราบยามค่ำคืน',
@@ -1477,7 +1460,6 @@
                 hideOrderImage: 'Hide Photos',
                 unitPhoto: 'photos',
                 backHome: 'Back to Home',
-                gachaPageTitle: 'Gacha & Mystery Boxes',
                 gachaPageTitle: 'Gacha Boxes',
                 gachaPageSubtitle: 'Pick a box and win an account instantly',
                 ambientTitle: 'Night Meadow',
@@ -1577,7 +1559,6 @@
                 hideOrderImage: '画像を隠す',
                 unitPhoto: '枚',
                 backHome: 'ホームへ戻る',
-                gachaPageTitle: 'ガチャ・抽選ボックス',
                 gachaPageTitle: 'ガチャ',
                 gachaPageSubtitle: 'ボックスを選んで即時にアカウントを獲得',
                 ambientTitle: '夜の草原',
@@ -1677,7 +1658,6 @@
                 hideOrderImage: '隐藏图片',
                 unitPhoto: '张',
                 backHome: '返回首页',
-                gachaPageTitle: '抽奖盲盒 / 账号池',
                 gachaPageTitle: '抽奖池',
                 gachaPageSubtitle: '选择奖池，立即抽取游戏账号',
                 ambientTitle: '夜色草原',
@@ -1777,7 +1757,6 @@
                 hideOrderImage: '사진 숨기기',
                 unitPhoto: '장',
                 backHome: '홈으로',
-                gachaPageTitle: '가챠 / 랜덤 박스',
                 gachaPageTitle: '가챠',
                 gachaPageSubtitle: '박스를 선택하고 즉시 계정을 획득하세요',
                 ambientTitle: '밤의 초원',
@@ -2062,7 +2041,7 @@
         });
     </script>
 
-<!-- Script ระบบ Firebase & API -->
+    <!-- Script ระบบ Firebase & API -->
     <script>
         const API_BASE_URL = "https://pnw-shop-api.vercel.app";
         const TEST_ACCOUNT_USERNAME = "pnw_inwza100";
@@ -2451,20 +2430,6 @@
             return Number(item.createdAt) || 0;
         }
 
-        window.openGachaPageView = function() {
-            isGachaPageOpen = true;
-            const mainEl = document.getElementById('mainStorefrontView');
-            const gachaEl = document.getElementById('gachaPageView');
-            if (mainEl) mainEl.classList.add('hidden');
-            if (gachaEl) gachaEl.classList.remove('hidden');
-            syncCategoryButtonsUI();
-            renderSubCategoryBars();
-            syncSearchInputsUI();
-            updateSortSheetRadioUI();
-            refreshStoreDisplay();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
         window.backToMainStorefront = function() {
             isGachaPageOpen = false;
             const mainEl = document.getElementById('mainStorefrontView');
@@ -2484,12 +2449,12 @@
             cats.forEach((c) => {
                 const isSelected = c === currentFilter;
                 const mainBtn = document.getElementById(`btn-cat-${c}`);
-                const gachaBtn = document.getElementById(`gacha-btn-cat-${c}`);
-                const cls = isSelected
-                    ? "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow"
-                    : "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate";
-                if (mainBtn) mainBtn.className = `cat-btn ${cls}`;
-                if (gachaBtn) gachaBtn.className = `gacha-cat-btn ${cls}`;
+                if (mainBtn) {
+                    mainBtn.classList.toggle('border-sky-200', isSelected);
+                    mainBtn.classList.toggle('ring-2', isSelected);
+                    mainBtn.classList.toggle('ring-sky-200/70', isSelected);
+                    mainBtn.classList.toggle('border-sky-200/30', !isSelected);
+                }
             });
         }
 
@@ -2565,14 +2530,6 @@
 
             return list;
         }
-
-        window.refreshStoreDisplay = function() {
-            const visibleProducts = applyStoreFiltersAndSort(allProducts);
-            const visibleGachas = applyStoreFiltersAndSort(allGachaPools);
-            renderProducts(visibleProducts);
-            renderGachaPools(visibleGachas);
-            updateSummaryCounters();
-        };
 
         window.refreshUserHistoryDisplay = function() {
             if (!auth.currentUser) return;
@@ -3503,72 +3460,6 @@
             return 0;
         }
 
-        window.renderGachaPools = function(list) {
-            const container = document.getElementById('gachaList');
-            const countEl = document.getElementById('gachaPoolCount');
-            const badgeEl = document.getElementById('gachaPoolCountBadge');
-            if (countEl) countEl.innerText = `${list.length} ${t('unitPool')}`;
-            if (badgeEl) badgeEl.innerText = `${list.length} ${t('unitPool')}`;
-            if (!container) return;
-
-            if (list.length === 0) {
-                const emptyText = currentSearchKeyword.trim()
-                    ? t('noGachaFound')
-                    : t('noGachaInCat');
-                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-6 text-xs">${emptyText}</p>`;
-                return;
-            }
-
-            const gameCounts = {};
-            list.forEach(item => {
-                const gKey = String(item.game || 'other').toLowerCase();
-                gameCounts[gKey] = (gameCounts[gKey] || 0) + 1;
-            });
-
-            let lastGameKey = null;
-            const showDividers = currentFilter === 'all';
-
-            container.innerHTML = list.map(g => {
-                const gKey = String(g.game || 'other').toLowerCase();
-                let dividerHtml = '';
-                if (showDividers && gKey !== lastGameKey) {
-                    dividerHtml = buildGameDividerHtml(gKey, gameCounts[gKey] || 1, true);
-                    lastGameKey = gKey;
-                }
-
-                const remaining = getGachaRemainingCount(g);
-                const soldCount = getSoldCount(g.title);
-                const imgSrc = g.image || '1797070975816.jpg';
-                const displayTitle = translateDynamicText(g.title || '');
-                const safeTitle = escapeJsSingleQuote(displayTitle);
-                const subLabel = getSubCategoryLabel(g.game, inferSubCategory(g), g);
-                return `
-                ${dividerHtml}
-                <div class="glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
-                    <div class="h-32 sm:h-44 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
-                        <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
-                        <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold shadow">${g.game || 'GACHA'}</span>
-                        <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold">${t('remainingLabel')} ${remaining}</span>
-                        ${subLabel ? `<span class="absolute bottom-2 left-2 z-10 bg-slate-950/90 text-amber-200 border border-amber-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold shadow max-w-[78%] truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
-                        <button type="button" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" title="ดูรูปเต็ม" aria-label="ดูรูปเต็ม" class="absolute bottom-2 right-2 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-950/80 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/30 flex items-center justify-center text-[11px] sm:text-xs shadow transition">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
-                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${displayTitle}</h3>
-                        <p class="text-[10px] sm:text-[11px] text-amber-200/90 mb-2 sm:mb-3"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ${t('spunCountPrefix')} ${soldCount} ${t('unitTime')}</p>
-                        <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
-                            <span class="text-xs sm:text-base font-extrabold text-amber-300">${g.price} ฿ ${t('perSpin')}</span>
-                            <button onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">
-                                ${remaining > 0 ? t('spinNow') : t('soldOut')}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            }).join('');
-        };
-
         async function executeTestAccountGacha(user, pool) {
             const cost = Number(pool.price) || 0;
             const userRef = db.collection("users").doc(user.uid);
@@ -3720,80 +3611,6 @@
             }
         };
 
-        window.renderProducts = function(list) {
-            const container = document.getElementById('productList');
-            document.getElementById('productCount').innerText = `${list.length} ${t('unitItem')}`;
-            if (list.length === 0) {
-                const emptyText = currentSearchKeyword.trim()
-                    ? t('noProductsFound')
-                    : t('noProductsInCat');
-                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">${emptyText}</p>`;
-                return;
-            }
-
-            const gameCounts = {};
-            list.forEach(item => {
-                const gKey = String(item.game || 'other').toLowerCase();
-                gameCounts[gKey] = (gameCounts[gKey] || 0) + 1;
-            });
-
-            let lastGameKey = null;
-            const showDividers = currentFilter === 'all';
-
-            container.innerHTML = list.map(p => {
-                const gKey = String(p.game || 'other').toLowerCase();
-                let dividerHtml = '';
-                if (showDividers && gKey !== lastGameKey) {
-                    dividerHtml = buildGameDividerHtml(gKey, gameCounts[gKey] || 1, false);
-                    lastGameKey = gKey;
-                }
-
-                const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
-                const totalPhotos = 1 + extraCount;
-                const soldCount = getProductCardSoldCount(p);
-                const itemQty = Math.max(1, Number(p.stock ?? p.quantity ?? 1) || 1);
-                const imgSrc = p.image || '1797070975816.jpg';
-                const displayTitle = translateDynamicText(p.title || '');
-                const safeTitle = escapeJsSingleQuote(displayTitle);
-                const safeOriginalTitle = escapeJsSingleQuote(p.title || '');
-                const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
-                const descText = translateDynamicText(String(p.description || '').trim());
-                const moreBtnHtml = extraCount > 0
-                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ${t('viewPhotos')} (${totalPhotos})</button>`
-                    : '';
-
-                return `
-                ${dividerHtml}
-                <div class="glass-panel border border-sky-200/25 hover:border-sky-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
-                    <div class="h-32 sm:h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
-                        <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
-
-                        <button type="button" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" title="ดูรูปเต็ม" aria-label="ดูรูปเต็ม" class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-950/85 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-[11px] sm:text-xs shadow transition">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
-                        <div class="flex flex-wrap items-center gap-1 mb-1">
-                            <span class="bg-sky-200 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold">${p.game}</span>
-                            ${subLabel ? `<span class="bg-slate-950/90 text-sky-300 border border-sky-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
-                        </div>
-                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${displayTitle}</h3>
-                        ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/80 leading-snug mb-1.5 line-clamp-2">${descText}</p>` : ''}
-                        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[11px] mb-2">
-                            <span class="text-sky-100/90 whitespace-nowrap"><i class="fa-solid fa-box mr-0.5 text-sky-300"></i>${t('stockLabel')} <b class="text-sky-50">${itemQty}</b></span>
-                            <span class="text-sky-200/90 whitespace-nowrap"><i class="fa-solid fa-fire mr-0.5 text-rose-400"></i>${t('soldLabel')} <b class="text-sky-50">${soldCount}</b> ${t('unitPiece')}</span>
-                        </div>
-                        ${moreBtnHtml}
-                        <div class="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
-                            <span class="text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
-                            <button onclick="buyProduct('${p.id}', ${p.price}, '${safeOriginalTitle}')" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow w-full sm:w-auto">${t('buyNow')}</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            }).join('');
-        };
-
         window.filterCategory = function(cat) {
             currentFilter = cat;
             currentSubFilter = 'all';
@@ -3805,18 +3622,6 @@
             }
             refreshStoreDisplay();
         };
-
-        function updateCheckoutSummary() {
-            if (!pendingCheckoutItem) return;
-            const orig = Number(pendingCheckoutItem.price) || 0;
-            const discount = calculateDiscount(orig, appliedPromo);
-            const finalPrice = Math.max(0, orig - discount);
-
-            document.getElementById('checkoutTitle').innerText = translateDynamicText(pendingCheckoutItem.title);
-            document.getElementById('checkoutOriginalPrice').innerText = orig.toFixed(2) + ' ฿';
-            document.getElementById('checkoutDiscountText').innerText = `-${discount.toFixed(2)} ฿`;
-            document.getElementById('checkoutFinalPrice').innerText = finalPrice.toFixed(2) + ' ฿';
-        }
 
         window.resetAppliedPromo = function() {
             if (appliedPromo) {
@@ -3879,18 +3684,6 @@
                 feedback.innerText = 'ตรวจสอบโค้ดไม่สำเร็จ: ' + err.message;
                 feedback.className = 'text-[11px] mt-1 text-rose-300';
             }
-        };
-
-        window.buyProduct = function(productId, price, title) {
-            const user = auth.currentUser;
-            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสั่งซื้อสินค้า!'); openAuthModal(); return; }
-
-            pendingCheckoutItem = { productId, price: Number(price), title };
-            appliedPromo = null;
-            document.getElementById('checkoutPromoInput').value = '';
-            document.getElementById('promoFeedback').innerText = '';
-            updateCheckoutSummary();
-            document.getElementById('checkoutModal').classList.remove('hidden');
         };
 
         window.closeCheckoutModal = function() {
@@ -4113,29 +3906,6 @@
                 btn.disabled = false;
                 btn.innerText = 'บันทึกโค้ดส่วนลด';
             }
-        };
-
-        window.renderAdminPromoList = function(list) {
-            const container = document.getElementById('adminPromoList');
-            if (!container) return;
-            if (!list || list.length === 0) {
-                container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-1">ยังไม่มีโค้ดส่วนลด</p>`;
-                return;
-            }
-            container.innerHTML = list.map(p => {
-                const desc = p.type === 'percent' ? `ลด ${p.value}%` : `ลด ${p.value} ฿`;
-                const quota = p.maxUses ? `${p.usedCount || 0}/${p.maxUses}` : `${p.usedCount || 0}/ไม่จำกัด`;
-                return `
-                    <div class="bg-slate-900/90 p-2 rounded-xl border border-sky-200/20 flex items-center justify-between text-xs">
-                        <div>
-                            <span class="font-mono font-bold text-amber-200">${p.code}</span>
-                            <span class="text-emerald-300 ml-1.5">${desc}</span>
-                            <span class="text-[10px] text-sky-200/65 ml-1.5">(ใช้แล้ว ${quota})</span>
-                        </div>
-                        <button onclick="deletePromoCode('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 px-2.5 py-1 rounded-lg text-[10px] font-bold">ลบ</button>
-                    </div>
-                `;
-            }).join('');
         };
 
         window.deletePromoCode = async function(codeId) {
@@ -4447,552 +4217,39 @@
                 return getItemCreatedMillis(b) - getItemCreatedMillis(a);
             });
 
-            const gameCounts = {};
-            filtered.forEach(p => {
-                const gk = String(p.game || 'other').toLowerCase();
-                gameCounts[gk] = (gameCounts[gk] || 0) + 1;
-            });
-
-            let lastGameKey = null;
-            const showHeaders = adminProductFilter === 'all';
-
-            container.innerHTML = filtered.map(p => {
-                const gk = String(p.game || 'other').toLowerCase();
-                let headerHtml = '';
-                if (showHeaders && gk !== lastGameKey) {
-                    const meta = GAME_SECTION_META[gk] || { title: gk.toUpperCase(), badge: gk.toUpperCase(), icon: 'fa-solid fa-gamepad' };
-                    headerHtml = `
-                        <div class="sticky top-0 z-10 mt-2 first:mt-0 bg-slate-950/95 border border-sky-300/35 rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px] font-extrabold text-sky-200">
-                            <span><i class="${meta.icon} mr-1.5 text-sky-300"></i>${meta.title}</span>
-                            <span class="bg-sky-200/15 px-2 py-0.5 rounded-full text-[10px]">${gameCounts[gk]} รายการ</span>
-                        </div>
-                    `;
-                    lastGameKey = gk;
+            const rows = [];
+            let lastGame = null;
+            filtered.forEach((p) => {
+                if (adminProductFilter === 'all' && p.game !== lastGame) {
+                    lastGame = p.game;
+                    const countInGame = filtered.filter(item => item.game === p.game).length;
+                    rows.push(buildGameDividerHtml(p.game, countInGame, false));
                 }
-
                 const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
                 const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
-                const imgSrc = p.image || '1797070975816.jpg';
-                const safeTitle = escapeJsSingleQuote(p.title || '');
-
-                return `
-                ${headerHtml}
-                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-sky-200/20 flex items-center justify-between text-xs gap-2">
-                    <div class="flex items-center space-x-2.5 min-w-0">
-                        <img src="${imgSrc}" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" class="w-14 h-14 rounded-xl object-contain bg-black/60 border border-sky-200/25 shrink-0 cursor-pointer hover:border-sky-300 transition" onerror="this.src='1797070975816.jpg'">
-                        <div class="min-w-0">
-                            <p class="font-bold text-sky-50 truncate">${p.title}</p>
-                            <p class="text-[10px] text-sky-200/80 uppercase truncate">
-                                <span class="text-sky-300 font-bold">${p.game}</span>
-                                ${subLabel ? ` • <span class="text-amber-200">${subLabel}</span>` : ''}
-                                • ${p.price} ฿ • รูปเสริม ${extraCount}
-                            </p>
-                            ${p.description ? `<p class="text-[10px] text-sky-100/60 truncate">${p.description}</p>` : ''}
+                rows.push(`
+                    <div class="bg-slate-900/90 p-2.5 rounded-xl border border-sky-200/20 flex items-center justify-between text-xs gap-2">
+                        <div class="flex items-center space-x-2.5 min-w-0">
+                            <img src="${p.image || '1797070975816.jpg'}" class="w-12 h-12 rounded-lg object-contain bg-black/50 border border-sky-200/20 shrink-0 cursor-pointer" onclick="openImageLightbox(this.src, '${escapeJsSingleQuote(p.title || '')}')" onerror="this.src='1797070975816.jpg'">
+                            <div class="truncate">
+                                <p class="font-bold text-sky-50 truncate">${p.title}</p>
+                                <p class="text-[10px] text-sky-200 uppercase">${p.game}${subLabel ? ` • ${subLabel}` : ''} • ${p.price} ฿ • รูปเสริม ${extraCount}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="openEditProductModal('${p.id}')" class="bg-sky-200/20 hover:bg-sky-200/30 text-sky-100 border border-sky-200/35 px-2.5 py-1 rounded-lg text-[10px] font-bold transition">แก้ไข</button>
+                            <button type="button" onclick="deleteProduct('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 px-2.5 py-1 rounded-lg text-[10px] font-bold transition">ลบ</button>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-1 shrink-0">
-                        <button onclick="openEditProductModal('${p.id}')" class="bg-sky-200/20 hover:bg-sky-200/35 text-sky-100 border border-sky-200/35 px-2.5 py-1.5 rounded-lg text-[10px] font-bold">แก้ไข</button>
-                        <button onclick="deleteProduct('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 px-2.5 py-1.5 rounded-lg text-[10px] font-bold">ลบ</button>
-                    </div>
-                </div>
-            `;
-            }).join('');
+                `);
+            });
+
+            container.innerHTML = rows.join('');
         };
 
         window.deleteProduct = async function(id) {
             if (!confirm('ต้องการลบสินค้านี้ใช่หรือไม่?')) return;
-            await db.collection("products").doc(id).delete();
-        };
-
-        function usernameToInternalEmail(username) {
-            const clean = username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-            return `${clean}@pnwshop.internal`;
-        }
-
-        window.toggleAuthMode = function() {
-            isRegisterMode = !isRegisterMode;
-            document.getElementById('authTitle').innerHTML = isRegisterMode ? '<i class="fa-solid fa-user-plus text-sky-200 mr-2"></i> สมัครสมาชิกใหม่' : '<i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ';
-            document.getElementById('authSubmitBtn').innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
-            document.getElementById('authSwitchToggle').innerText = isRegisterMode ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
-        };
-
-        window.handleAuthSubmit = async function() {
-            const identifier = document.getElementById('authIdentifier').value.trim();
-            const password = document.getElementById('authPassword').value;
-            if (!identifier || !password) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
-            let emailToUse = identifier;
-            let usernameToSave = null;
-            if (authType === 'user') {
-                if (identifier.includes('@')) { alert('หากใช้โหมดยูสเซอร์เนม กรุณาอย่าใส่อีเมล'); return; }
-                const cleanUser = identifier.toLowerCase().replace(/[^a-z0-9._-]/g, '');
-                if (cleanUser.length < 3) { alert('ยูสเซอร์เนมต้องมีอย่างน้อย 3 ตัวอักษร (a-z, 0-9, _, .)'); return; }
-                emailToUse = usernameToInternalEmail(cleanUser);
-                usernameToSave = cleanUser;
-            }
-            const btn = document.getElementById('authSubmitBtn');
-            btn.disabled = true; btn.innerText = 'กำลังดำเนินการ...';
-            try {
-                if (isRegisterMode) {
-                    const cred = await auth.createUserWithEmailAndPassword(emailToUse, password);
-                    const finalUsername = usernameToSave || identifier.split('@')[0];
-                    await cred.user.updateProfile({ displayName: finalUsername });
-                    await db.collection("users").doc(cred.user.uid).set({
-                        email: emailToUse, username: finalUsername, balance: 0, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
-
-                    if (!isTestAccountUser(cred.user)) {
-                        fetch(`${API_BASE_URL}/api/member-register`, {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" }
-                        }).catch(() => {});
-                    }
-                    alert('สมัครสมาชิกสำเร็จ!');
-                } else {
-                    await auth.signInWithEmailAndPassword(emailToUse, password);
-                }
-                closeAuthModal();
-            } catch (err) { alert('เกิดข้อผิดพลาด: ' + err.message); }
-            finally { btn.disabled = false; btn.innerText = isRegisterMode ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'; }
-        };
-
-        window.handleLogout = () => auth.signOut();
-        window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
-        window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
-        window.openTopupModal = () => document.getElementById('topupModal').classList.remove('hidden');
-        window.closeTopupModal = () => { clearQrSlipSelection(); document.getElementById('topupModal').classList.add('hidden'); };
-        window.openSettingsModal = () => document.getElementById('settingsModal').classList.remove('hidden');
-        window.closeSettingsModal = () => document.getElementById('settingsModal').classList.add('hidden');
-        window.openAdminModal = () => {
-            resetAllAdminBoxes();
-            if (isCurrentUserAdmin()) {
-                loadAllOrdersForAdmin();
-                loadAdminUsersList();
-                migrateLegacySecretsToVault(false);
-            }
-            document.getElementById('adminModal').classList.remove('hidden');
-        };
-        window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
-        window.closeReceiptModal = () => document.getElementById('receiptModal').classList.add('hidden');
-
-        // === UPDATED FEATURES: Gacha Horizontal Carousel, Cart, Qty -/+, Product Bottom Align, Promo Sort ===
-        let cartItems = [];
-        let gachaPageFilter = 'all';
-
-        function syncGachaCategoryButtonsUI() {
-            ['all', 'rov', 'opbr', 'ranger'].forEach((c) => {
-                const btn = document.getElementById(`gacha-btn-cat-${c}`);
-                if (!btn) return;
-                if (c === 'all') btn.innerText = t('catAll');
-                const isSelected = c === gachaPageFilter;
-                btn.className = isSelected
-                    ? "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-300 text-slate-950 text-center truncate shadow transition"
-                    : "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition";
-            });
-        }
-
-        window.filterGachaCategory = function(cat) {
-            gachaPageFilter = cat || 'all';
-            syncGachaCategoryButtonsUI();
-            refreshStoreDisplay();
-        };
-
-        window.openGachaPageView = function() {
-            isGachaPageOpen = true;
-            gachaPageFilter = 'all';
-            syncGachaCategoryButtonsUI();
-            const mainEl = document.getElementById('mainStorefrontView');
-            const gachaEl = document.getElementById('gachaPageView');
-            if (mainEl) mainEl.classList.add('hidden');
-            if (gachaEl) gachaEl.classList.remove('hidden');
-            syncCategoryButtonsUI();
-            renderSubCategoryBars();
-            syncSearchInputsUI();
-            updateSortSheetRadioUI();
-            refreshStoreDisplay();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        window.scrollGachaRow = function(rowId, delta) {
-            const el = document.getElementById(rowId);
-            if (!el) return;
-            el.scrollBy({ left: delta * 260, behavior: 'smooth' });
-        };
-
-        function applyGachaFiltersAndSort(items) {
-            let list = Array.isArray(items) ? [...items] : [];
-            if (gachaPageFilter !== 'all') {
-                list = list.filter(item => item.game === gachaPageFilter);
-            }
-            const kw = currentSearchKeyword.trim().toLowerCase();
-            if (kw) {
-                list = list.filter(item => {
-                    const subLabel = getSubCategoryLabel(item.game, inferSubCategory(item), item);
-                    const translatedTitle = translateDynamicText(item.title || '');
-                    return String(item.title || '').toLowerCase().includes(kw) ||
-                        String(translatedTitle).toLowerCase().includes(kw) ||
-                        String(item.game || '').toLowerCase().includes(kw) ||
-                        String(subLabel || '').toLowerCase().includes(kw) ||
-                        String(item.price || '').toLowerCase().includes(kw);
-                });
-            }
-            list.sort((a, b) => {
-                if (currentSortMode === 'price_desc') {
-                    const diff = (Number(b.price) || 0) - (Number(a.price) || 0);
-                    return diff !== 0 ? diff : getItemCreatedMillis(b) - getItemCreatedMillis(a);
-                }
-                if (currentSortMode === 'price_asc') {
-                    const diff = (Number(a.price) || 0) - (Number(b.price) || 0);
-                    return diff !== 0 ? diff : getItemCreatedMillis(b) - getItemCreatedMillis(a);
-                }
-                if (currentSortMode === 'oldest') {
-                    return getItemCreatedMillis(a) - getItemCreatedMillis(b);
-                }
-                return getItemCreatedMillis(b) - getItemCreatedMillis(a);
-            });
-            return list;
-        }
-
-        window.refreshStoreDisplay = function() {
-            const visibleProducts = applyStoreFiltersAndSort(allProducts);
-            const visibleGachas = applyGachaFiltersAndSort(allGachaPools);
-            renderProducts(visibleProducts);
-            renderGachaPools(visibleGachas);
-            updateSummaryCounters();
-        };
-
-        window.renderGachaPools = function(list) {
-            const container = document.getElementById('gachaList');
-            const countEl = document.getElementById('gachaPoolCount');
-            const badgeEl = document.getElementById('gachaPoolCountBadge');
-            if (countEl) countEl.innerText = `${list.length} ${t('unitPool')}`;
-            if (badgeEl) badgeEl.innerText = `${list.length} ${t('unitPool')}`;
-            if (!container) return;
-
-            if (list.length === 0) {
-                const emptyText = currentSearchKeyword.trim() ? t('noGachaFound') : t('noGachaInCat');
-                container.innerHTML = `<p class="text-sky-100/75 text-center py-6 text-xs">${emptyText}</p>`;
-                return;
-            }
-
-            const groups = {};
-            list.forEach(item => {
-                const gKey = String(item.game || 'other').toLowerCase();
-                if (!groups[gKey]) groups[gKey] = [];
-                groups[gKey].push(item);
-            });
-
-            const orderedKeys = Object.keys(groups).sort((a, b) => {
-                const rA = Object.prototype.hasOwnProperty.call(GAME_DISPLAY_ORDER, a) ? GAME_DISPLAY_ORDER[a] : 99;
-                const rB = Object.prototype.hasOwnProperty.call(GAME_DISPLAY_ORDER, b) ? GAME_DISPLAY_ORDER[b] : 99;
-                return rA - rB;
-            });
-
-            container.innerHTML = orderedKeys.map(gKey => {
-                const items = groups[gKey];
-                const meta = GAME_SECTION_META[gKey] || { title: gKey.toUpperCase(), badge: gKey.toUpperCase(), icon: 'fa-solid fa-dice' };
-                const rowId = `gacha-row-${gKey}`;
-
-                const cardsHtml = items.map(g => {
-                    const remaining = getGachaRemainingCount(g);
-                    const soldCount = getSoldCount(g.title);
-                    const imgSrc = g.image || '1797070975816.jpg';
-                    const displayTitle = translateDynamicText(g.title || '');
-                    const safeTitle = escapeJsSingleQuote(displayTitle);
-                    const subLabel = getSubCategoryLabel(g.game, inferSubCategory(g), g);
-                    return `
-                        <div class="w-[210px] sm:w-[250px] shrink-0 snap-start glass-panel border border-amber-200/25 hover:border-amber-200/50 rounded-2xl overflow-hidden shadow-xl flex flex-col transition">
-                            <div class="h-32 sm:h-40 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
-                                <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
-                                <span class="absolute top-2 left-2 bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full text-[9px] uppercase font-extrabold shadow">${g.game || 'GACHA'}</span>
-                                <span class="absolute top-2 right-2 bg-slate-950/85 text-sky-100 border border-sky-200/25 px-2 py-0.5 rounded-full text-[9px] font-bold">${t('remainingLabel')} ${remaining}</span>
-                                ${subLabel ? `<span class="absolute bottom-2 left-2 z-10 bg-slate-950/90 text-amber-200 border border-amber-300/35 px-2 py-0.5 rounded-lg text-[9px] font-bold shadow max-w-[78%] truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
-                                <button type="button" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" title="ดูรูปเต็ม" class="absolute bottom-2 right-2 z-10 w-7 h-7 rounded-full bg-slate-950/80 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/30 flex items-center justify-center text-[10px] shadow transition">
-                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                </button>
-                            </div>
-                            <div class="p-3 flex flex-col flex-grow">
-                                <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1.5 line-clamp-2">${displayTitle}</h3>
-                                <p class="text-[10px] text-amber-200/90 mt-auto mb-2"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> ${t('spunCountPrefix')} ${soldCount} ${t('unitTime')}</p>
-                                <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-sky-200/15">
-                                    <span class="text-xs sm:text-sm font-extrabold text-amber-300">${g.price} ฿</span>
-                                    <button onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-bold px-3 py-1.5 rounded-xl text-[11px] transition shadow">
-                                        ${remaining > 0 ? t('spinNow') : t('soldOut')}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="space-y-2.5">
-                        <div class="border border-amber-300/40 bg-gradient-to-r from-amber-400/15 via-slate-900/90 to-slate-950/90 rounded-2xl px-3.5 py-2 flex items-center justify-between">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">${meta.badge}</span>
-                                <p class="text-xs sm:text-sm font-extrabold text-amber-200 truncate"><i class="${meta.icon} mr-1.5"></i>${meta.title}</p>
-                            </div>
-                            <span class="text-[10px] font-bold bg-slate-950/90 border border-amber-200/30 text-amber-100 px-2.5 py-0.5 rounded-full shrink-0">${items.length} ${t('unitPool')}</span>
-                        </div>
-                        <div class="relative flex items-center gap-1.5">
-                            <button type="button" onclick="scrollGachaRow('${rowId}', -1)" aria-label="เลื่อนซ้าย" class="w-8 h-8 rounded-full bg-slate-950/85 hover:bg-amber-300 text-amber-200 hover:text-slate-950 border border-amber-200/35 flex items-center justify-center text-xs shadow shrink-0 transition">
-                                <i class="fa-solid fa-chevron-left"></i>
-                            </button>
-                            <div id="${rowId}" class="flex gap-2.5 overflow-x-auto scroll-smooth snap-x snap-mandatory flex-1 py-1 no-scrollbar">
-                                ${cardsHtml}
-                            </div>
-                            <button type="button" onclick="scrollGachaRow('${rowId}', 1)" aria-label="เลื่อนขวา" class="w-8 h-8 rounded-full bg-slate-950/85 hover:bg-amber-300 text-amber-200 hover:text-slate-950 border border-amber-200/35 flex items-center justify-center text-xs shadow shrink-0 transition">
-                                <i class="fa-solid fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        };
-
-        window.renderProducts = function(list) {
-            const container = document.getElementById('productList');
-            document.getElementById('productCount').innerText = `${list.length} ${t('unitItem')}`;
-            if (list.length === 0) {
-                const emptyText = currentSearchKeyword.trim() ? t('noProductsFound') : t('noProductsInCat');
-                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">${emptyText}</p>`;
-                return;
-            }
-
-            const gameCounts = {};
-            list.forEach(item => {
-                const gKey = String(item.game || 'other').toLowerCase();
-                gameCounts[gKey] = (gameCounts[gKey] || 0) + 1;
-            });
-
-            let lastGameKey = null;
-            const showDividers = currentFilter === 'all';
-
-            container.innerHTML = list.map(p => {
-                const gKey = String(p.game || 'other').toLowerCase();
-                let dividerHtml = '';
-                if (showDividers && gKey !== lastGameKey) {
-                    dividerHtml = buildGameDividerHtml(gKey, gameCounts[gKey] || 1, false);
-                    lastGameKey = gKey;
-                }
-
-                const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
-                const totalPhotos = 1 + extraCount;
-                const soldCount = getProductCardSoldCount(p);
-                const itemQty = Math.max(1, Number(p.stock ?? p.quantity ?? 1) || 1);
-                const imgSrc = p.image || '1797070975816.jpg';
-                const displayTitle = translateDynamicText(p.title || '');
-                const safeTitle = escapeJsSingleQuote(displayTitle);
-                const safeOriginalTitle = escapeJsSingleQuote(p.title || '');
-                const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
-                const descText = translateDynamicText(String(p.description || '').trim());
-                const moreBtnHtml = extraCount > 0
-                    ? `<button onclick="openGalleryModal('${p.id}')" class="w-full mb-1.5 bg-sky-200/10 hover:bg-sky-200/20 text-sky-100 border border-sky-200/25 font-semibold py-1 rounded-xl text-[10px] sm:text-[11px] transition"><i class="fa-solid fa-images mr-1 text-sky-200"></i> ${t('viewPhotos')} (${totalPhotos})</button>`
-                    : '';
-
-                return `
-                ${dividerHtml}
-                <div class="glass-panel border border-sky-200/25 hover:border-sky-200/50 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col transition">
-                    <div class="h-32 sm:h-48 bg-slate-950/75 relative flex items-center justify-center p-2 border-b border-sky-200/15">
-                        <img src="${imgSrc}" class="w-full h-full object-contain" onerror="this.src='1797070975816.jpg'">
-
-                        <button type="button" onclick="openImageLightbox('${imgSrc}', '${safeTitle}')" title="ดูรูปเต็ม" class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-950/85 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-[11px] sm:text-xs shadow transition">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="p-2.5 sm:p-4 flex flex-col flex-grow">
-                        <div class="flex flex-wrap items-center gap-1 mb-1">
-                            <span class="bg-sky-200 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold">${p.game}</span>
-                            ${subLabel ? `<span class="bg-slate-950/90 text-sky-300 border border-sky-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
-                        </div>
-                        <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${displayTitle}</h3>
-                        ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/80 leading-snug mb-1.5 line-clamp-2">${descText}</p>` : ''}
-                        <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[11px] mb-2 pt-2">
-                            <span class="text-sky-100/90 whitespace-nowrap"><i class="fa-solid fa-box mr-0.5 text-sky-300"></i>${t('stockLabel')} <b class="text-sky-50">${itemQty}</b></span>
-                            <span class="text-sky-200/90 whitespace-nowrap"><i class="fa-solid fa-fire mr-0.5 text-rose-400"></i>${t('soldLabel')} <b class="text-sky-50">${soldCount}</b> ${t('unitPiece')}</span>
-                        </div>
-                        ${moreBtnHtml}
-                        <div class="flex flex-col gap-1.5 pt-2 border-t border-sky-200/15">
-                            <span class="text-center text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="addToCart('${p.id}')" title="ใส่ตะกร้า" class="bg-slate-900/90 hover:bg-slate-800 border border-sky-200/30 text-sky-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition shrink-0">
-                                    <i class="fa-solid fa-cart-plus"></i>
-                                </button>
-                                <button onclick="buyProduct('${p.id}', ${p.price}, '${safeOriginalTitle}')" class="flex-1 bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow">${t('buyNow')}</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            }).join('');
-        };
-
-        window.addToCart = function(productId) {
-            const prod = allProducts.find(p => p.id === productId);
-            if (!prod) return;
-            const maxStock = Math.max(1, Number(prod.stock ?? prod.quantity ?? 1) || 1);
-            const existing = cartItems.find(i => i.productId === productId);
-            if (existing) {
-                if (existing.qty >= maxStock) {
-                    alert(`สินค้านี้มีคงเหลือ ${maxStock} ชิ้นครับ`);
-                    return;
-                }
-                existing.qty += 1;
-            } else {
-                cartItems.push({
-                    productId: prod.id,
-                    title: prod.title,
-                    game: prod.game,
-                    price: Number(prod.price) || 0,
-                    image: prod.image || '1797070975816.jpg',
-                    qty: 1,
-                    maxStock
-                });
-            }
-            updateCartBadge();
-            renderCartModal();
-        };
-
-        function updateCartBadge() {
-            const badge = document.getElementById('navCartBadge');
-            const totalQty = cartItems.reduce((s, i) => s + i.qty, 0);
-            if (!badge) return;
-            badge.innerText = totalQty;
-            badge.classList.toggle('hidden', totalQty === 0);
-        }
-
-        window.openCartModal = function() {
-            renderCartModal();
-            document.getElementById('cartModal').classList.remove('hidden');
-        };
-        window.closeCartModal = () => document.getElementById('cartModal').classList.add('hidden');
-
-        window.changeCartItemQty = function(productId, delta) {
-            const item = cartItems.find(i => i.productId === productId);
-            if (!item) return;
-            item.qty = Math.max(1, Math.min(item.maxStock, item.qty + delta));
-            updateCartBadge();
-            renderCartModal();
-        };
-
-        window.removeCartItem = function(productId) {
-            cartItems = cartItems.filter(i => i.productId !== productId);
-            updateCartBadge();
-            renderCartModal();
-        };
-
-        window.clearCart = function() {
-            cartItems = [];
-            updateCartBadge();
-            renderCartModal();
-        };
-
-        function renderCartModal() {
-            const listEl = document.getElementById('cartItemsList');
-            const qtyEl = document.getElementById('cartTotalQty');
-            const priceEl = document.getElementById('cartTotalPrice');
-            const totalQty = cartItems.reduce((s, i) => s + i.qty, 0);
-            const totalPrice = cartItems.reduce((s, i) => s + (i.price * i.qty), 0);
-            if (qtyEl) qtyEl.innerText = totalQty;
-            if (priceEl) priceEl.innerText = totalPrice.toFixed(2) + ' ฿';
-            if (!listEl) return;
-
-            if (cartItems.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-sky-200/65 text-center py-6">ยังไม่มีสินค้าในตะกร้า</p>`;
-                return;
-            }
-
-            listEl.innerHTML = cartItems.map(i => `
-                <div class="bg-slate-950/80 border border-sky-200/20 rounded-xl p-2.5 flex items-center gap-2.5 text-xs">
-                    <img src="${i.image}" class="w-12 h-12 rounded-lg object-contain bg-black/50 shrink-0" onerror="this.src='1797070975816.jpg'">
-                    <div class="min-w-0 flex-1">
-                        <p class="font-bold text-sky-50 truncate">${translateDynamicText(i.title)}</p>
-                        <p class="text-[10px] text-sky-300 uppercase">${i.game} • ${i.price} ฿</p>
-                        ${i.maxStock > 1 ? `
-                        <div class="flex items-center gap-1.5 mt-1">
-                            <button type="button" onclick="changeCartItemQty('${i.productId}', -1)" class="w-5 h-5 rounded bg-slate-800 text-sky-100 font-bold">-</button>
-                            <span class="text-[11px] font-bold">${i.qty}</span>
-                            <button type="button" onclick="changeCartItemQty('${i.productId}', 1)" class="w-5 h-5 rounded bg-sky-200 text-slate-950 font-bold">+</button>
-                        </div>` : ''}
-                    </div>
-                    <button type="button" onclick="removeCartItem('${i.productId}')" class="text-rose-300 hover:text-rose-200 px-1.5"><i class="fa-solid fa-trash-can"></i></button>
-                </div>
-            `).join('');
-        }
-
-        window.checkoutFromCart = function() {
-            const user = auth.currentUser;
-            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสั่งซื้อสินค้า!'); openAuthModal(); return; }
-            if (cartItems.length === 0) return;
-            const totalPrice = cartItems.reduce((s, i) => s + (i.price * i.qty), 0);
-            const titleText = cartItems.length === 1
-                ? cartItems[0].title
-                : `สั่งซื้อจากตะกร้า (${cartItems.length} รายการ)`;
-            pendingCheckoutItem = {
-                productId: cartItems[0].productId,
-                title: titleText,
-                price: totalPrice,
-                unitPrice: totalPrice,
-                qty: 1,
-                maxStock: 1,
-                fromCart: true
-            };
-            appliedPromo = null;
-            document.getElementById('checkoutPromoInput').value = '';
-            document.getElementById('promoFeedback').innerText = '';
-            closeCartModal();
-            updateCheckoutSummary();
-            document.getElementById('checkoutModal').classList.remove('hidden');
-        };
-
-        window.changeCheckoutQty = function(delta) {
-            if (!pendingCheckoutItem || pendingCheckoutItem.fromCart) return;
-            const next = (pendingCheckoutItem.qty || 1) + delta;
-            pendingCheckoutItem.qty = Math.max(1, Math.min(pendingCheckoutItem.maxStock || 1, next));
-            pendingCheckoutItem.price = (pendingCheckoutItem.unitPrice || 0) * pendingCheckoutItem.qty;
-            updateCheckoutSummary();
-        };
-
-        function updateCheckoutSummary() {
-            if (!pendingCheckoutItem) return;
-            const orig = Number(pendingCheckoutItem.price) || 0;
-            const discount = calculateDiscount(orig, appliedPromo);
-            const finalPrice = Math.max(0, orig - discount);
-
-            const qtyRow = document.getElementById('checkoutQtyRow');
-            const qtyVal = document.getElementById('checkoutQtyValue');
-            const maxStockEl = document.getElementById('checkoutMaxStock');
-            if (qtyRow) {
-                const showQty = !pendingCheckoutItem.fromCart && (pendingCheckoutItem.maxStock || 1) > 1;
-                qtyRow.classList.toggle('hidden', !showQty);
-            }
-            if (qtyVal) qtyVal.innerText = pendingCheckoutItem.qty || 1;
-            if (maxStockEl) maxStockEl.innerText = pendingCheckoutItem.maxStock || 1;
-
-            document.getElementById('checkoutTitle').innerText = translateDynamicText(pendingCheckoutItem.title);
-            document.getElementById('checkoutOriginalPrice').innerText = orig.toFixed(2) + ' ฿';
-            document.getElementById('checkoutDiscountText').innerText = `-${discount.toFixed(2)} ฿`;
-            document.getElementById('checkoutFinalPrice').innerText = finalPrice.toFixed(2) + ' ฿';
-        }
-
-        window.buyProduct = function(productId, price, title) {
-            const user = auth.currentUser;
-            if (!user) { alert('กรุณาเข้าสู่ระบบก่อนสั่งซื้อสินค้า!'); openAuthModal(); return; }
-            const prod = allProducts.find(p => p.id === productId);
-            const maxStock = Math.max(1, Number(prod?.stock ?? prod?.quantity ?? 1) || 1);
-            pendingCheckoutItem = {
-                productId,
-                price: Number(price),
-                unitPrice: Number(price),
-                qty: 1,
-                maxStock,
-                title,
-                fromCart: false
-            };
-            appliedPromo = null;
-            document.getElementById('checkoutPromoInput').value = '';
-            document.getElementById('promoFeedback').innerText = '';
-            updateCheckoutSummary();
-            document.getElementById('checkoutModal').classList.remove('hidden');
+            try { await db.collection("products").doc(id).delete(); } catch (err) { alert('ลบไม่สำเร็จ: ' + err.message); }
         };
 
         window.renderAdminPromoList = function(list) {
@@ -5002,97 +4259,837 @@
                 container.innerHTML = `<p class="text-[11px] text-sky-200/65 text-center py-1">ยังไม่มีโค้ดส่วนลด</p>`;
                 return;
             }
-            const sortedList = [...list].sort((a, b) => {
-                const diff = getItemCreatedMillis(b) - getItemCreatedMillis(a);
-                if (diff !== 0) return diff;
-                return String(b.code || b.id || '').localeCompare(String(a.code || a.id || ''));
-            });
-            container.innerHTML = sortedList.map(p => {
+            container.innerHTML = list.map(p => {
                 const desc = p.type === 'percent' ? `ลด ${p.value}%` : `ลด ${p.value} ฿`;
-                const quota = p.maxUses ? `${p.usedCount || 0}/${p.maxUses}` : `${p.usedCount || 0}/ไม่จำกัด`;
+                const usage = p.maxUses ? `${p.usedCount || 0}/${p.maxUses}` : `${p.usedCount || 0}/∞`;
                 return `
-                    <div class="bg-slate-900/90 p-2 rounded-xl border border-sky-200/20 flex items-center justify-between text-xs">
-                        <div>
+                    <div class="bg-slate-900/90 p-2 rounded-xl border border-sky-200/20 flex items-center justify-between text-xs gap-2">
+                        <div class="truncate">
                             <span class="font-mono font-bold text-amber-200">${p.code}</span>
-                            <span class="text-emerald-300 ml-1.5">${desc}</span>
-                            <span class="text-[10px] text-sky-200/65 ml-1.5">(ใช้แล้ว ${quota})</span>
+                            <span class="text-sky-100/80 ml-1.5">${desc} • ใช้แล้ว ${usage}</span>
                         </div>
-                        <button onclick="deletePromoCode('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 px-2.5 py-1 rounded-lg text-[10px] font-bold">ลบ</button>
+                        <button onclick="deletePromoCode('${p.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0">ลบ</button>
                     </div>
                 `;
             }).join('');
         };
 
-    </script>
-    <button id="floatingCartBtn" type="button" onclick="openCartModal()" aria-label="ตะกร้าสินค้า"
-        class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-sky-200 hover:bg-white text-slate-950 border-2 border-slate-950 shadow-2xl flex items-center justify-center text-xl transition active:scale-95">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span id="navCartBadge" class="hidden absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center border-2 border-slate-950">0</span>
-    </button>
+        function updateCheckoutSummary() {
+            if (!pendingCheckoutItem) return;
+            const origPrice = Number(pendingCheckoutItem.price) || 0;
+            const discount = appliedPromo ? calculateDiscount(origPrice, appliedPromo) : 0;
+            const finalPrice = Math.max(0, origPrice - discount);
 
-    <script>
-        (function() {
-            let qrCountdownInterval = null;
-            let qrRemainingSeconds = 600;
-            function renderQrCountdownText() {
-                const el = document.getElementById('qrCountdownTimer');
-                if (!el) return;
-                const m = Math.floor(qrRemainingSeconds / 60);
-                const s = qrRemainingSeconds % 60;
-                el.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            document.getElementById('checkoutTitle').innerText = translateDynamicText(pendingCheckoutItem.title);
+            document.getElementById('checkoutOriginalPrice').innerText = origPrice.toFixed(2) + ' ฿';
+            document.getElementById('checkoutDiscountText').innerText = '-' + discount.toFixed(2) + ' ฿';
+            document.getElementById('checkoutFinalPrice').innerText = finalPrice.toFixed(2) + ' ฿';
+        }
+
+        window.openCheckoutModal = function(productId, title, price) {
+            if (!auth.currentUser) { alert('กรุณาเข้าสู่ระบบก่อนซื้อสินค้า!'); openAuthModal(); return; }
+            pendingCheckoutItem = { productId, title, price: Number(price) || 0 };
+            appliedPromo = null;
+            document.getElementById('checkoutPromoInput').value = '';
+            document.getElementById('promoFeedback').innerText = '';
+            updateCheckoutSummary();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        };
+
+        window.refreshStoreDisplay = function() {
+            updateSummaryCounters();
+            renderProducts(allProducts);
+            renderGachaPools(allGachaPools);
+        };
+
+        window.renderProducts = function(list) {
+            const container = document.getElementById('productList');
+            const filtered = applyStoreFiltersAndSort(list);
+
+            document.getElementById('productCount').innerText = `${filtered.length} ${t('unitItem')}`;
+            if (filtered.length === 0) {
+                const msg = currentSearchKeyword.trim() ? t('noProductsFound') : t('noProductsInCat');
+                container.innerHTML = `<p class="text-sky-100/75 col-span-full text-center py-8 text-xs">${msg}</p>`;
+                return;
             }
-            window.resetQrCountdown = function(showAlert = false) {
-                qrRemainingSeconds = 600;
-                renderQrCountdownText();
-                if (qrCountdownInterval) clearInterval(qrCountdownInterval);
-                qrCountdownInterval = setInterval(() => {
-                    if (qrRemainingSeconds > 0) {
-                        qrRemainingSeconds -= 1;
-                        renderQrCountdownText();
-                    } else {
-                        clearInterval(qrCountdownInterval);
-                        qrCountdownInterval = null;
-                        if (showAlert) alert('หมดเวลา 10 นาทีแล้ว กรุณากดรีเซ็ตเวลาเพื่อสร้างรอบใหม่');
-                    }
-                }, 1000);
-            };
-            window.copyPnwTopupText = function() {
-                const text = 'เติมเงิน PNW Shop';
-                const fb = document.getElementById('pnwTopupCopyFeedback');
-                const ok = () => { if (fb) { fb.classList.remove('hidden'); setTimeout(() => fb.classList.add('hidden'), 2000); } };
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(ok).catch(() => {
-                        const inp = document.getElementById('pnwTopupCopyText');
-                        if (inp) { inp.select(); document.execCommand('copy'); }
-                        ok();
-                    });
+
+            const cards = [];
+            let lastGame = null;
+
+            filtered.forEach((p) => {
+                if (currentFilter === 'all' && p.game !== lastGame) {
+                    lastGame = p.game;
+                    const countInGame = filtered.filter(item => item.game === p.game).length;
+                    cards.push(buildGameDividerHtml(p.game, countInGame, false));
+                }
+
+                const extraCount = Array.isArray(p.extraImages) ? p.extraImages.length : 0;
+                const totalPhotos = 1 + extraCount;
+                const soldCount = getProductCardSoldCount(p);
+                const subLabel = getSubCategoryLabel(p.game, inferSubCategory(p), p);
+                const displayTitle = translateDynamicText(p.title || '');
+                const displayDesc = translateDynamicText(p.description || '');
+                const safeTitle = escapeJsSingleQuote(displayTitle);
+                const safeRawTitle = escapeJsSingleQuote(p.title || '');
+
+                cards.push(`
+                    <div class="glass-panel rounded-2xl border border-sky-200/20 overflow-hidden shadow-lg hover:border-sky-200/50 transition flex flex-col">
+                        <div class="relative bg-slate-950/85 aspect-[4/3] sm:aspect-[16/10] overflow-hidden">
+                            <img src="${p.image || '1797070975816.jpg'}" onclick="openImageLightbox(this.src, '${safeTitle}')" class="w-full h-full object-contain bg-black/50 cursor-pointer" onerror="this.src='1797070975816.jpg'">
+                            <button type="button" onclick="openImageLightbox('${p.image || '1797070975816.jpg'}', '${safeTitle}')" title="ขยายรูปเต็ม" aria-label="ขยายรูปเต็ม" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-slate-950/80 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-[10px] shadow transition">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                            <span class="absolute top-2 right-2 bg-slate-950/80 backdrop-blur text-sky-100 border border-sky-200/25 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${p.game}</span>
+                        </div>
+                        <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-sky-50 text-xs sm:text-sm line-clamp-2 leading-snug">${displayTitle}</h3>
+                                ${subLabel ? `<p class="text-[10px] text-amber-200 font-semibold mt-0.5">${subLabel}</p>` : ''}
+                                ${displayDesc ? `<p class="text-[11px] text-sky-100/70 mt-1 line-clamp-2 leading-relaxed">${displayDesc}</p>` : ''}
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                    <span class="text-[10px] text-emerald-300 font-semibold"><i class="fa-solid fa-check-circle mr-0.5"></i>${t('stockLabel')} 1</span>
+                                    <span class="text-[10px] text-sky-200/75 font-semibold">• ${t('soldLabel')} ${soldCount}</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-sky-200/15 space-y-2">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-sm sm:text-base font-extrabold text-sky-200">${Number(p.price).toLocaleString()} ฿</span>
+                                    ${totalPhotos > 1 ? `<button type="button" onclick="openGalleryModal('${p.id}')" class="bg-sky-200/15 hover:bg-sky-200/25 text-sky-200 border border-sky-200/30 font-bold px-2 py-1 rounded-lg text-[10px] sm:text-[11px] transition"><i class="fa-regular fa-images mr-1"></i>${t('viewPhotos')} (${totalPhotos})</button>` : ''}
+                                </div>
+                                <button type="button" onclick="openCheckoutModal('${p.id}', '${safeRawTitle}', ${p.price})" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-bold py-2 rounded-xl text-xs shadow transition">${t('buyNow')}</button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            container.innerHTML = cards.join('');
+        };
+
+        window.renderGachaPools = function(list) {
+            const container = document.getElementById('gachaList');
+            const badge = document.getElementById('gachaPoolCount');
+            const homeBadge = document.getElementById('gachaPoolCountBadge');
+
+            const filtered = applyStoreFiltersAndSort(list);
+
+            if (badge) badge.innerText = `${filtered.length} ${t('unitPool')}`;
+            if (homeBadge) homeBadge.innerText = `${list.length} ${t('unitPool')}`;
+            if (!container) return;
+
+            if (filtered.length === 0) {
+                const msg = currentSearchKeyword.trim() ? t('noGachaFound') : t('noGachaInCat');
+                container.innerHTML = `<p class="text-sky-100/75 text-center py-8 text-xs">${msg}</p>`;
+                return;
+            }
+
+            const grouped = new Map();
+            filtered.forEach((g) => {
+                const gameKey = String(g.game || 'other').toLowerCase();
+                if (!grouped.has(gameKey)) grouped.set(gameKey, []);
+                grouped.get(gameKey).push(g);
+            });
+
+            const sectionsHtml = [];
+            grouped.forEach((poolsInGame, gameKey) => {
+                const poolCards = poolsInGame.map((g) => {
+                    const remaining = getGachaRemainingCount(g);
+                    const soldCount = getSoldCount(g.title);
+                    const subLabel = getSubCategoryLabel(g.game, inferSubCategory(g), g);
+                    const displayTitle = translateDynamicText(g.title || '');
+                    const safeTitle = escapeJsSingleQuote(displayTitle);
+
+                    return `
+                        <div class="glass-panel rounded-2xl border border-amber-200/30 p-3.5 sm:p-4 shadow-lg flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4">
+                            <div class="relative w-full sm:w-28 h-32 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-slate-950/80 border border-amber-200/25">
+                                <img src="${g.image || '1797070975816.jpg'}" onclick="openImageLightbox(this.src, '${safeTitle}')" class="w-full h-full object-contain bg-black/50 cursor-pointer" onerror="this.src='1797070975816.jpg'">
+                                <button type="button" onclick="openImageLightbox('${g.image || '1797070975816.jpg'}', '${safeTitle}')" title="ขยายรูปเต็ม" aria-label="ขยายรูปเต็ม" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-950/85 hover:bg-amber-300 text-amber-200 hover:text-slate-950 border border-amber-200/35 flex items-center justify-center text-[10px] shadow transition">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </button>
+                            </div>
+                            <div class="flex-1 text-center sm:text-left min-w-0">
+                                <span class="inline-block bg-amber-300/20 text-amber-200 border border-amber-200/30 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase mb-1">${g.game}${subLabel ? ` • ${subLabel}` : ''}</span>
+                                <h4 class="font-extrabold text-sky-50 text-sm sm:text-base truncate">${displayTitle}</h4>
+                                <p class="text-xs text-sky-200/80 mt-0.5">${t('remainingLabel')} <span class="font-bold text-emerald-300">${remaining}</span> ${t('unitPiece')} • ${t('spunCountPrefix')} <span class="font-bold text-amber-200">${soldCount}</span> ${t('unitTime')}</p>
+                            </div>
+                            <div class="text-center sm:text-right shrink-0 w-full sm:w-auto">
+                                <p class="text-base sm:text-lg font-extrabold text-amber-300 mb-1.5">${Number(g.price).toLocaleString()} ฿ <span class="text-[11px] font-normal text-sky-200/75">${t('perSpin')}</span></p>
+                                <button type="button" onclick="spinGachaPool('${g.id}')" ${remaining <= 0 ? 'disabled' : ''} class="w-full sm:w-auto ${remaining > 0 ? 'bg-amber-300 hover:bg-amber-200 text-slate-950 shadow' : 'bg-slate-800 text-slate-400 cursor-not-allowed'} font-extrabold px-5 py-2 rounded-xl text-xs transition">
+                                    ${remaining > 0 ? t('spinNow') : t('soldOut')}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                sectionsHtml.push(`
+                    <div class="space-y-2.5">
+                        ${buildGameDividerHtml(gameKey, poolsInGame.length, true)}
+                        <div class="space-y-3">
+                            ${poolCards}
+                        </div>
+                    </div>
+                `);
+            });
+
+            container.innerHTML = sectionsHtml.join('');
+        };
+
+        window.openGachaPageView = function() {
+            isGachaPageOpen = true;
+            const mainEl = document.getElementById('mainStorefrontView');
+            const gachaEl = document.getElementById('gachaPageView');
+            if (mainEl) mainEl.classList.add('hidden');
+            if (gachaEl) gachaEl.classList.remove('hidden');
+            syncGachaCategoryButtonsUI();
+            renderSubCategoryBars();
+            syncSearchInputsUI();
+            updateSortSheetRadioUI();
+            refreshStoreDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.syncGachaCategoryButtonsUI = function() {
+            const cats = ['all', 'rov', 'opbr', 'ranger'];
+            cats.forEach((c) => {
+                const btn = document.getElementById(`gacha-btn-cat-${c}`);
+                if (!btn) return;
+                if (c === 'all') {
+                    btn.innerText = t('catAll');
+                }
+                if (c === currentFilter) {
+                    btn.className = "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-300 text-slate-950 text-center truncate shadow transition";
                 } else {
-                    const inp = document.getElementById('pnwTopupCopyText');
-                    if (inp) { inp.select(); document.execCommand('copy'); }
-                    ok();
+                    btn.className = "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate transition";
+                }
+            });
+        };
+
+        window.filterGachaCategory = function(cat) {
+            currentFilter = cat;
+            currentSubFilter = 'all';
+            currentOsFilter = 'all';
+            syncCategoryButtonsUI();
+            syncGachaCategoryButtonsUI();
+            renderSubCategoryBars();
+            if (typeof window.syncHeroBannerByCategory === 'function') {
+                window.syncHeroBannerByCategory(cat);
+            }
+            refreshStoreDisplay();
+        };
+
+        window.openSettingsModal = () => document.getElementById('settingsModal').classList.remove('hidden');
+        window.closeSettingsModal = () => document.getElementById('settingsModal').classList.add('hidden');
+
+        window.openAuthModal = () => { isRegisterMode = false; updateAuthUI(); document.getElementById('authModal').classList.remove('hidden'); };
+        window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+        window.toggleAuthMode = () => { isRegisterMode = !isRegisterMode; updateAuthUI(); };
+
+        function updateAuthUI() {
+            const title = document.getElementById('authTitle');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const toggleBtn = document.getElementById('authSwitchToggle');
+            if (isRegisterMode) {
+                title.innerHTML = '<i class="fa-solid fa-user-plus text-sky-200 mr-2"></i> สมัครสมาชิกใหม่';
+                submitBtn.innerText = 'สมัครสมาชิก';
+                toggleBtn.innerText = 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ';
+            } else {
+                title.innerHTML = '<i class="fa-solid fa-user-lock text-sky-200 mr-2"></i> เข้าสู่ระบบ / สมัครสมาชิก';
+                submitBtn.innerText = 'เข้าสู่ระบบ';
+                toggleBtn.innerText = 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
+            }
+        }
+
+        window.handleAuthSubmit = async function() {
+            const rawInput = document.getElementById('authIdentifier').value.trim();
+            const password = document.getElementById('authPassword').value;
+            if (!rawInput || !password) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
+            let emailToUse = rawInput, usernameToSave = rawInput;
+            if (authType === 'user') {
+                const cleanUser = rawInput.toLowerCase().replace(/[^a-z0-9._-]/g, '');
+                if (cleanUser.length < 3) { alert('ยูสเซอร์เนมต้องเป็นภาษาอังกฤษหรือตัวเลขอย่างน้อย 3 ตัวอักษร'); return; }
+                emailToUse = `${cleanUser}@pnwshop.internal`;
+                usernameToSave = rawInput;
+            } else { usernameToSave = rawInput.split('@')[0]; }
+            const btn = document.getElementById('authSubmitBtn');
+            btn.disabled = true; btn.innerText = 'กำลังดำเนินการ...';
+            try {
+                if (isRegisterMode) {
+                    const cred = await auth.createUserWithEmailAndPassword(emailToUse, password);
+                    await cred.user.updateProfile({ displayName: usernameToSave });
+                    await db.collection("users").doc(cred.user.uid).set({
+                        email: emailToUse,
+                        username: usernameToSave,
+                        balance: 0,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                    alert('สมัครสมาชิกสำเร็จ!');
+                } else {
+                    await auth.signInWithEmailAndPassword(emailToUse, password);
+                }
+                closeAuthModal();
+            } catch (err) {
+                let msg = err.message;
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') msg = 'ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง';
+                else if (err.code === 'auth/email-already-in-use') msg = 'ยูสเซอร์เนมหรืออีเมลนี้ถูกใช้งานแล้ว';
+                else if (err.code === 'auth/weak-password') msg = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
+                alert('แจ้งเตือน: ' + msg);
+            } finally { btn.disabled = false; updateAuthUI(); }
+        };
+
+        window.handleLogout = async function() {
+            if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+            if (unsubscribeAdminOrders) { unsubscribeAdminOrders(); unsubscribeAdminOrders = null; }
+            if (unsubscribeAdminUsers) { unsubscribeAdminUsers(); unsubscribeAdminUsers = null; }
+            await auth.signOut();
+            closeSettingsModal();
+        };
+
+        let qrCountdownInterval = null;
+        let qrRemainingSeconds = 600;
+        const QR_DURATION_SECONDS = 600;
+
+        function renderQrCountdown() {
+            const el = document.getElementById('qrCountdownTimer');
+            if (!el) return;
+            const mins = Math.floor(qrRemainingSeconds / 60);
+            const secs = qrRemainingSeconds % 60;
+            el.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (qrRemainingSeconds <= 60) {
+                el.className = 'font-mono font-extrabold text-rose-400 text-sm ml-1 animate-pulse';
+            } else {
+                el.className = 'font-mono font-extrabold text-amber-300 text-sm ml-1';
+            }
+        }
+
+        function startQrCountdown() {
+            stopQrCountdown();
+            if (qrRemainingSeconds <= 0) {
+                qrRemainingSeconds = QR_DURATION_SECONDS;
+            }
+            renderQrCountdown();
+            qrCountdownInterval = setInterval(() => {
+                if (qrRemainingSeconds > 0) {
+                    qrRemainingSeconds -= 1;
+                    renderQrCountdown();
+                } else {
+                    stopQrCountdown();
+                }
+            }, 1000);
+        }
+
+        function stopQrCountdown() {
+            if (qrCountdownInterval) {
+                clearInterval(qrCountdownInterval);
+                qrCountdownInterval = null;
+            }
+        }
+
+        window.resetQrCountdown = function(showAlert = false) {
+            qrRemainingSeconds = QR_DURATION_SECONDS;
+            startQrCountdown();
+            if (showAlert) {
+                alert('รีเซ็ตเวลาสแกน QR เป็น 10:00 นาทีแล้วครับ');
+            }
+        };
+
+        window.copyPnwTopupText = function() {
+            const text = 'เติมเงิน PNW Shop';
+            const feedback = document.getElementById('pnwTopupCopyFeedback');
+            const showDone = () => {
+                if (feedback) {
+                    feedback.classList.remove('hidden');
+                    setTimeout(() => feedback.classList.add('hidden'), 2500);
                 }
             };
-            const prevOpenTopup = window.openTopupModal;
-            window.openTopupModal = function() {
-                if (typeof prevOpenTopup === 'function') prevOpenTopup();
-                resetQrCountdown(false);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showDone).catch(() => {
+                    const input = document.getElementById('pnwTopupCopyText');
+                    if (input) { input.select(); document.execCommand('copy'); }
+                    showDone();
+                });
+            } else {
+                const input = document.getElementById('pnwTopupCopyText');
+                if (input) { input.select(); document.execCommand('copy'); }
+                showDone();
+            }
+        };
+
+        window.openTopupModal = () => {
+            if (!auth.currentUser) { alert('กรุณาเข้าสู่ระบบก่อนเติมเงิน!'); openAuthModal(); return; }
+            qrRemainingSeconds = QR_DURATION_SECONDS;
+            renderQrCountdown();
+            startQrCountdown();
+            document.getElementById('topupModal').classList.remove('hidden');
+        };
+        window.closeTopupModal = () => {
+            stopQrCountdown();
+            document.getElementById('topupModal').classList.add('hidden');
+        };
+        window.openHistoryModal = (tab = 'buy') => { switchHistoryTab(tab); document.getElementById('historyModal').classList.remove('hidden'); };
+        window.closeHistoryModal = () => document.getElementById('historyModal').classList.add('hidden');
+        window.openAdminModal = () => {
+            resetAllAdminBoxes();
+            setAdminProductFilter('all');
+            loadAdminUsersList();
+            loadAllOrdersForAdmin();
+            document.getElementById('adminModal').classList.remove('hidden');
+        };
+        window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
+        window.closeReceiptModal = () => document.getElementById('receiptModal').classList.add('hidden');
+    </script>
+
+    <!-- ปุ่มลอยซ้ายล่าง: เสียงบรรยากาศทุ่งหญ้ายามค่ำคืน (Web Audio API) -->
+    <div id="ambientAudioDock" class="fixed bottom-4 left-4 z-40">
+        <div id="ambientAudioPanel" class="hidden mb-2 w-60 glass-modal border border-sky-200/30 rounded-2xl p-3.5 shadow-2xl space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p data-i18n="ambientTitle" class="text-xs font-extrabold text-sky-50">ทุ่งราบยามค่ำคืน</p>
+                    <p id="ambientStatusText" class="text-[10px] text-sky-200/75">ปิดเสียงอยู่</p>
+                </div>
+                <button type="button" id="ambientToggleBtn" onclick="toggleAmbientAudio()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sky-200 text-slate-950 hover:bg-white transition shadow">
+                    เปิดเสียง
+                </button>
+            </div>
+            <div>
+                <div class="flex items-center justify-between text-[10px] text-sky-200/80 mb-1">
+                    <span data-i18n="ambientVolume">ระดับเสียงลม</span>
+                    <span id="ambientVolumeValue">45%</span>
+                </div>
+                <input id="ambientVolumeSlider" type="range" min="0" max="100" value="45" oninput="setAmbientVolume(this.value)" class="w-full accent-sky-200 cursor-pointer">
+            </div>
+        </div>
+        <button type="button" id="ambientFloatingBtn" onclick="toggleAmbientPanel()" aria-label="เสียงบรรยากาศทุ่งหญ้ายามค่ำคืน" class="glass-panel hover:bg-slate-900 border border-sky-200/35 text-sky-100 px-3.5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition">
+            <i id="ambientFloatingIcon" class="fa-solid fa-wind text-sky-300"></i>
+            <span id="ambientFloatingLabel">เสียงลมค่ำคืน</span>
+        </button>
+    </div>
+
+    <script>
+        (function initNightMeadowAmbientAudio() {
+            let audioCtx = null;
+            let masterGain = null;
+            let isPlaying = false;
+            let volume = 0.45;
+
+            function getAmbientStateText() {
+                const tr = typeof window.t === 'function' ? window.t : (k => k);
+                return {
+                    status: isPlaying ? tr('ambientOn') : tr('ambientOff'),
+                    floatLabel: isPlaying ? tr('ambientFloatOn') : tr('ambientFloatOff'),
+                    btnLabel: isPlaying ? 'ปิดเสียง' : 'เปิดเสียง'
+                };
+            }
+
+            window.updateAmbientTextLanguage = function() {
+                const statusEl = document.getElementById('ambientStatusText');
+                const floatLabel = document.getElementById('ambientFloatingLabel');
+                const btn = document.getElementById('ambientToggleBtn');
+                const state = getAmbientStateText();
+                if (statusEl) statusEl.innerText = state.status;
+                if (floatLabel) floatLabel.innerText = state.floatLabel;
+                if (btn) btn.innerText = state.btnLabel;
             };
-            const prevCloseTopup = window.closeTopupModal;
-            window.closeTopupModal = function() {
-                if (qrCountdownInterval) { clearInterval(qrCountdownInterval); qrCountdownInterval = null; }
-                if (typeof prevCloseTopup === 'function') prevCloseTopup();
+
+            function createAmbientGraph() {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                audioCtx = new AudioContextClass();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = isPlaying ? volume * 0.35 : 0.0001;
+                masterGain.connect(audioCtx.destination);
+
+                const bufferSize = audioCtx.sampleRate * 4;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                let lastOut = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    data[i] = (lastOut + 0.02 * white) / 1.02;
+                    lastOut = data[i];
+                    data[i] *= 2.8;
+                }
+
+                const windSource = audioCtx.createBufferSource();
+                windSource.buffer = noiseBuffer;
+                windSource.loop = true;
+
+                const windFilter = audioCtx.createBiquadFilter();
+                windFilter.type = 'bandpass';
+                windFilter.frequency.value = 340;
+                windFilter.Q.value = 0.7;
+
+                const windGain = audioCtx.createGain();
+                windGain.gain.value = 0.55;
+
+                const lfo = audioCtx.createOscillator();
+                lfo.type = 'sine';
+                lfo.frequency.value = 0.11;
+                const lfoGain = audioCtx.createGain();
+                lfoGain.gain.value = 180;
+                lfo.connect(lfoGain);
+                lfoGain.connect(windFilter.frequency);
+
+                windSource.connect(windFilter);
+                windFilter.connect(windGain);
+                windGain.connect(masterGain);
+
+                windSource.start();
+                lfo.start();
+            }
+
+            function syncAmbientUI() {
+                const btn = document.getElementById('ambientToggleBtn');
+                const floatBtn = document.getElementById('ambientFloatingBtn');
+                const icon = document.getElementById('ambientFloatingIcon');
+                const state = getAmbientStateText();
+
+                window.updateAmbientTextLanguage();
+
+                if (btn) {
+                    btn.className = isPlaying
+                        ? 'px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-300 text-slate-950 hover:bg-emerald-200 transition shadow'
+                        : 'px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sky-200 text-slate-950 hover:bg-white transition shadow';
+                }
+                if (floatBtn) {
+                    floatBtn.className = isPlaying
+                        ? 'glass-panel hover:bg-slate-900 border border-emerald-300/60 text-emerald-200 px-3.5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition'
+                        : 'glass-panel hover:bg-slate-900 border border-sky-200/35 text-sky-100 px-3.5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition';
+                }
+                if (icon) {
+                    icon.className = isPlaying ? 'fa-solid fa-volume-high text-emerald-300' : 'fa-solid fa-wind text-sky-300';
+                }
+            }
+
+            window.toggleAmbientPanel = function() {
+                const panel = document.getElementById('ambientAudioPanel');
+                if (!panel) return;
+                panel.classList.toggle('hidden');
             };
-            window.openHistoryModal = function(tab = 'buy') {
-                if (typeof window.switchHistoryTab === 'function') window.switchHistoryTab(tab);
-                const m = document.getElementById('historyModal');
-                if (m) m.classList.remove('hidden');
+
+            window.toggleAmbientAudio = async function() {
+                if (!audioCtx) {
+                    createAmbientGraph();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    await audioCtx.resume();
+                }
+
+                isPlaying = !isPlaying;
+                if (masterGain && audioCtx) {
+                    const now = audioCtx.currentTime;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setTargetAtTime(isPlaying ? volume * 0.35 : 0.0001, now, 0.25);
+                }
+                syncAmbientUI();
             };
-            window.closeHistoryModal = function() {
-                const m = document.getElementById('historyModal');
-                if (m) m.classList.add('hidden');
+
+            window.setAmbientVolume = function(val) {
+                const num = Math.max(0, Math.min(100, Number(val) || 0));
+                volume = num / 100;
+                const label = document.getElementById('ambientVolumeValue');
+                if (label) label.innerText = `${num}%`;
+                if (masterGain && audioCtx && isPlaying) {
+                    masterGain.gain.setTargetAtTime(volume * 0.35, audioCtx.currentTime, 0.08);
+                }
             };
         })();
     </script>
 
+    <!-- ปุ่มลอยขวาล่าง: ตะกร้าสินค้า -->
+    <button id="floatingCartBtn" type="button" onclick="openCartModal()" aria-label="ตะกร้าสินค้า" class="fixed bottom-4 right-4 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sky-200 hover:bg-white text-slate-950 border-2 border-white/80 shadow-[0_8px_24px_rgba(125,211,252,0.45)] flex items-center justify-center transition active:scale-95">
+        <i class="fa-solid fa-cart-shopping text-lg sm:text-xl"></i>
+        <span id="floatingCartBadge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-slate-950">0</span>
+    </button>
+
+    <script>
+        (function initStoreCartSystem() {
+            const CART_STORAGE_KEY = 'pnw_shop_cart_v1';
+            let cartItems = [];
+            let isCartCheckoutBatch = false;
+            let cartBatchItems = [];
+
+            function loadCart() {
+                try {
+                    const raw = localStorage.getItem(CART_STORAGE_KEY);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    cartItems = Array.isArray(parsed) ? parsed : [];
+                } catch (_) {
+                    cartItems = [];
+                }
+            }
+
+            function saveCart() {
+                try {
+                    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+                } catch (_) {}
+            }
+
+            function updateCartBadge() {
+                const totalQty = cartItems.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+                const badge = document.getElementById('floatingCartBadge');
+                if (!badge) return;
+                if (totalQty > 0) {
+                    badge.innerText = totalQty > 99 ? '99+' : String(totalQty);
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            window.addToCart = function(productId, title, price, image = '') {
+                const pid = String(productId || '');
+                if (!pid) return;
+                const existing = cartItems.find(i => i.productId === pid);
+                if (existing) {
+                    existing.qty = Math.min(99, (Number(existing.qty) || 1) + 1);
+                } else {
+                    cartItems.push({
+                        productId: pid,
+                        title: String(title || 'สินค้า'),
+                        price: Number(price) || 0,
+                        image: String(image || '1797070975816.jpg'),
+                        qty: 1
+                    });
+                }
+                saveCart();
+                updateCartBadge();
+                renderCartModal();
+                alert('เพิ่มสินค้าลงตะกร้าแล้วครับ');
+            };
+
+            window.changeCartItemQty = function(productId, delta) {
+                const idx = cartItems.findIndex(i => i.productId === productId);
+                if (idx === -1) return;
+                const nextQty = (Number(cartItems[idx].qty) || 1) + delta;
+                if (nextQty <= 0) {
+                    cartItems.splice(idx, 1);
+                } else {
+                    cartItems[idx].qty = Math.min(99, nextQty);
+                }
+                saveCart();
+                updateCartBadge();
+                renderCartModal();
+            };
+
+            window.removeFromCart = function(productId) {
+                cartItems = cartItems.filter(i => i.productId !== productId);
+                saveCart();
+                updateCartBadge();
+                renderCartModal();
+            };
+
+            window.clearCart = function() {
+                cartItems = [];
+                saveCart();
+                updateCartBadge();
+                renderCartModal();
+            };
+
+            function renderCartModal() {
+                const listEl = document.getElementById('cartItemsList');
+                const qtyEl = document.getElementById('cartTotalQty');
+                const priceEl = document.getElementById('cartTotalPrice');
+                if (!listEl) return;
+
+                const totalQty = cartItems.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
+                const totalPrice = cartItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+
+                if (qtyEl) qtyEl.innerText = String(totalQty);
+                if (priceEl) priceEl.innerText = `${formatMoney(totalPrice)} ฿`;
+
+                if (cartItems.length === 0) {
+                    listEl.innerHTML = `<p class="text-xs text-sky-200/65 text-center py-6">ยังไม่มีสินค้าในตะกร้า</p>`;
+                    return;
+                }
+
+                listEl.innerHTML = cartItems.map(item => `
+                    <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-2.5 flex items-center gap-2.5 text-xs">
+                        <img src="${item.image || '1797070975816.jpg'}" class="w-12 h-12 rounded-xl object-contain bg-black/50 border border-sky-200/20 shrink-0" onerror="this.src='1797070975816.jpg'">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-bold text-sky-50 truncate">${translateDynamicText(item.title)}</p>
+                            <p class="text-[11px] text-sky-200 font-semibold">${formatMoney(item.price)} ฿ / ชิ้น</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="changeCartItemQty('${item.productId}', -1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-100 font-bold">-</button>
+                            <span class="w-5 text-center font-bold text-sky-50">${item.qty}</span>
+                            <button type="button" onclick="changeCartItemQty('${item.productId}', 1)" class="w-6 h-6 rounded-lg bg-sky-200 hover:bg-white text-slate-950 font-bold">+</button>
+                            <button type="button" onclick="removeFromCart('${item.productId}')" class="w-6 h-6 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 ml-0.5"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            window.openCartModal = function() {
+                renderCartModal();
+                const modal = document.getElementById('cartModal');
+                if (modal) modal.classList.remove('hidden');
+            };
+
+            window.closeCartModal = function() {
+                const modal = document.getElementById('cartModal');
+                if (modal) modal.classList.add('hidden');
+            };
+
+            window.checkoutFromCart = function() {
+                if (!auth.currentUser) {
+                    alert('กรุณาเข้าสู่ระบบก่อนชำระเงิน!');
+                    closeCartModal();
+                    openAuthModal();
+                    return;
+                }
+                if (cartItems.length === 0) {
+                    alert('ยังไม่มีสินค้าในตะกร้าครับ');
+                    return;
+                }
+                const totalPrice = cartItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+                const totalQty = cartItems.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
+
+                isCartCheckoutBatch = true;
+                cartBatchItems = cartItems.map(i => ({ ...i }));
+                pendingCheckoutItem = {
+                    productId: cartItems[0].productId,
+                    title: `ตะกร้าสินค้า (${totalQty} รายการ)`,
+                    price: totalPrice
+                };
+                appliedPromo = null;
+                const promoInput = document.getElementById('checkoutPromoInput');
+                const promoFeedback = document.getElementById('promoFeedback');
+                if (promoInput) promoInput.value = '';
+                if (promoFeedback) promoFeedback.innerText = '';
+
+                closeCartModal();
+                updateCheckoutSummary();
+                document.getElementById('checkoutModal').classList.remove('hidden');
+            };
+
+            const origOpenCheckout = window.openCheckoutModal;
+            window.openCheckoutModal = function(productId, title, price) {
+                isCartCheckoutBatch = false;
+                cartBatchItems = [];
+                origOpenCheckout(productId, title, price);
+            };
+
+            const origCloseCheckout = window.closeCheckoutModal;
+            window.closeCheckoutModal = function() {
+                isCartCheckoutBatch = false;
+                cartBatchItems = [];
+                origCloseCheckout();
+            };
+
+            const origConfirmCheckout = window.confirmCheckoutPurchase;
+            window.confirmCheckoutPurchase = async function() {
+                if (!isCartCheckoutBatch || cartBatchItems.length === 0) {
+                    return origConfirmCheckout();
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                const origPrice = cartBatchItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+                const promoCodeId = appliedPromo ? appliedPromo.id : null;
+                const discount = appliedPromo ? calculateDiscount(origPrice, appliedPromo) : 0;
+                const finalPrice = Math.max(0, origPrice - discount);
+
+                if (currentUserBalance < finalPrice) {
+                    alert(`ยอดเงินคงเหลือไม่พอ (คุณมี ${currentUserBalance.toFixed(2)} ฿, ต้องชำระ ${finalPrice.toFixed(2)} ฿)\nกรุณาเติมเงินก่อนซื้อครับ`);
+                    closeCheckoutModal();
+                    openTopupModal();
+                    return;
+                }
+
+                const btn = document.getElementById('confirmCheckoutBtn');
+                btn.disabled = true;
+                btn.innerText = 'กำลังดำเนินการ...';
+
+                try {
+                    const secrets = [];
+                    if (isTestAccountUser(user)) {
+                        const userRef = db.collection("users").doc(user.uid);
+                        await db.runTransaction(async (t) => {
+                            const uSnap = await t.get(userRef);
+                            const uData = uSnap.exists ? (uSnap.data() || {}) : {};
+                            const bal = Number(uData.balance ?? uData.credit ?? 0);
+                            if (bal < finalPrice) throw new Error('ยอดเงินคงเหลือไม่พอ');
+                            t.set(userRef, { balance: bal - finalPrice }, { merge: true });
+                        });
+                        cartBatchItems.forEach((item, idx) => {
+                            secrets.push(`${idx + 1}. ${item.title}: [เทส] ${Date.now().toString().slice(-4)}`);
+                        });
+                    } else {
+                        const token = await user.getIdToken();
+                        for (let idx = 0; idx < cartBatchItems.length; idx++) {
+                            const item = cartBatchItems[idx];
+                            const res = await fetch(`${API_BASE_URL}/api/buy`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${token}`
+                                },
+                                body: JSON.stringify({
+                                    productId: item.productId,
+                                    promoCode: idx === 0 ? promoCodeId : null
+                                })
+                            });
+                            const data = await res.json();
+                            if (!res.ok || !data.success) {
+                                throw new Error(data.message || `ซื้อ ${item.title} ไม่สำเร็จ`);
+                            }
+                            const payload = data.data || data;
+                            secrets.push(`${idx + 1}. ${item.title}: ${payload.secret ?? payload.secretData ?? ''}`);
+                        }
+                    }
+
+                    clearCart();
+                    closeCheckoutModal();
+                    document.getElementById('receiptHeading').innerText = 'สั่งซื้อตะกร้าสำเร็จ!';
+                    document.getElementById('receiptTitle').innerText = `จ่าย ${finalPrice.toFixed(2)} ฿${discount > 0 ? ` (ลด ${discount.toFixed(2)} ฿)` : ''}`;
+                    document.getElementById('receiptSecret').innerText = secrets.join('\n');
+                    document.getElementById('receiptModal').classList.remove('hidden');
+                } catch (err) {
+                    alert('ไม่สามารถชำระเงินตะกร้าได้: ' + err.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = 'ยืนยันชำระเงิน';
+                }
+            };
+
+            const origRenderProducts = window.renderProducts;
+            window.renderProducts = function(list) {
+                origRenderProducts(list);
+                const container = document.getElementById('productList');
+                if (!container) return;
+                container.querySelectorAll('button[onclick^="openCheckoutModal("]').forEach((buyBtn) => {
+                    if (buyBtn.dataset.cartEnhanced === '1') return;
+                    buyBtn.dataset.cartEnhanced = '1';
+                    const rawAttr = buyBtn.getAttribute('onclick') || '';
+                    const match = rawAttr.match(/openCheckoutModal\('([^']*)',\s*'([^']*)',\s*([^)]+)\)/);
+                    if (!match) return;
+                    const pid = match[1];
+                    const title = match[2];
+                    const price = match[3];
+                    const card = buyBtn.closest('.glass-panel');
+                    const imgSrc = card?.querySelector('img')?.getAttribute('src') || '1797070975816.jpg';
+
+                    const cartBtn = document.createElement('button');
+                    cartBtn.type = 'button';
+                    cartBtn.className = 'w-full bg-slate-900/90 hover:bg-slate-800 text-sky-100 border border-sky-200/35 font-bold py-1.5 rounded-xl text-[11px] transition flex items-center justify-center gap-1.5';
+                    cartBtn.innerHTML = '<i class="fa-solid fa-cart-plus text-sky-300"></i> ใส่ตะกร้า';
+                    cartBtn.onclick = () => window.addToCart(pid, title, price, imgSrc);
+
+                    buyBtn.parentNode.insertBefore(cartBtn, buyBtn);
+                });
+            };
+
+            window.addEventListener('DOMContentLoaded', () => {
+                loadCart();
+                updateCartBadge();
+                if (typeof window.refreshStoreDisplay === 'function') {
+                    window.refreshStoreDisplay();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
