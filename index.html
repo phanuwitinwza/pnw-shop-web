@@ -163,11 +163,8 @@
                     <i class="fa-solid fa-wallet text-sky-300 text-[10px] sm:text-xs"></i>
                     <span id="navBalance" class="font-bold text-sky-50">0.00 ฿</span>
                 </div>
-                <button onclick="openTopupModal()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs transition shadow-[0_0_15px_rgba(186,230,253,0.35)] whitespace-nowrap">
-                    <i class="fa-solid fa-bolt mr-0.5 sm:mr-1"></i> <span data-i18n="topup">เติมเงิน</span>
-                </button>
                 <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-sky-200/30 text-sky-100 flex items-center justify-center text-xs sm:text-base transition shadow shrink-0">
-                    <i class="fa-solid fa-gear"></i>
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
@@ -267,13 +264,21 @@
             </div>
         </div>
 
-        <!-- หมวดหมู่ -->
-        <div class="w-full glass-panel p-2 sm:p-2.5 rounded-2xl border border-sky-200/20 shadow-lg mb-3 sm:mb-4 space-y-2">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
-                <button onclick="filterCategory('all')" id="btn-cat-all" data-i18n="catAll" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow">ทั้งหมด</button>
-                <button onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Arena of Valor (Rov)</button>
-                <button onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">One Piece Bounty Rush (Opbr)</button>
-                <button onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate">Line Ranger (Lrg)</button>
+        <!-- หมวดหมู่แบบรูปภาพกดได้ -->
+        <div class="w-full glass-panel p-2.5 sm:p-3.5 rounded-2xl border border-sky-200/25 shadow-lg mb-3 sm:mb-4 space-y-2.5">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 w-full">
+                <button type="button" onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn group relative rounded-2xl overflow-hidden border-2 border-sky-200/35 hover:border-sky-200 transition shadow-md aspect-[16/10] bg-gradient-to-b from-sky-50 to-sky-100 p-1.5 flex items-center justify-center">
+                    <img src="1798213891963.jpg" alt="RoV" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300 rounded-xl" onerror="this.src='1797070975816.jpg'">
+                    <span class="sr-only">Arena of Valor (RoV)</span>
+                </button>
+                <button type="button" onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn group relative rounded-2xl overflow-hidden border-2 border-sky-200/35 hover:border-sky-200 transition shadow-md aspect-[16/10] bg-gradient-to-b from-sky-50 to-sky-100 p-1.5 flex items-center justify-center">
+                    <img src="1798213896473.jpg" alt="OPBR" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300 rounded-xl" onerror="this.src='1797070975816.jpg'">
+                    <span class="sr-only">One Piece Bounty Rush (OPBR)</span>
+                </button>
+                <button type="button" onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn col-span-2 lg:col-span-1 group relative rounded-2xl overflow-hidden border-2 border-sky-200/35 hover:border-sky-200 transition shadow-md aspect-[16/10] bg-gradient-to-b from-sky-50 to-sky-100 p-1.5 flex items-center justify-center">
+                    <img src="1798213899291.jpg" alt="LRG" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300 rounded-xl" onerror="this.src='1797070975816.jpg'">
+                    <span class="sr-only">Line Ranger (LRG)</span>
+                </button>
             </div>
 
             <div id="mainSubCategoryBar" class="hidden pt-1 border-t border-sky-200/15 space-y-1.5">
@@ -318,23 +323,7 @@
             <p data-i18n="loadingProducts" class="text-sky-100/75 col-span-full text-center py-8 text-xs">กำลังโหลดข้อมูลสินค้า...</p>
         </div>
 
-        <div class="mt-10 sm:mt-12 w-full glass-panel border border-sky-200/25 rounded-3xl p-3.5 sm:p-5 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 border-b border-sky-200/15 pb-3">
-                <h3 class="text-sm font-extrabold text-sky-50"><i class="fa-solid fa-clock-rotate-left text-sky-200 mr-2"></i> <span data-i18n="myHistory">ประวัติของฉัน</span></h3>
-                <div class="grid grid-cols-2 sm:flex gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-sky-200/20 w-full sm:w-auto">
-                    <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 transition text-center"><span data-i18n="historyBuy">ประวัติการซื้อ</span> (<span id="buyCountBadge">0</span>)</button>
-                    <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sky-100 transition text-center"><span data-i18n="historyGacha">ประวัติการสุ่ม</span> (<span id="gachaCountBadge">0</span>)</button>
-                </div>
-            </div>
-            
-            <div id="myOrdersList">
-                <p data-i18n="loginToViewOrders" class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>
-            </div>
-            <div id="myGachaList" class="hidden">
-                <p data-i18n="loginToViewGacha" class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>
-            </div>
-        </div>
-    </main>
+        </main>
 
     <!-- หน้าตู้สุ่มแยกต่างหาก -->
     <section id="gachaPageView" class="hidden desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-3 sm:py-5 flex-grow w-full pb-24">
@@ -443,6 +432,21 @@
             <h3 class="text-base font-extrabold text-sky-50 flex items-center gap-2">
                 <i class="fa-solid fa-gear text-sky-300"></i> <span data-i18n="settingsTitle">ตั้งค่าและการใช้งาน</span>
             </h3>
+
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3 space-y-2">
+                <p class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">เมนูใช้งานด่วน</p>
+                <button type="button" onclick="closeSettingsModal(); openTopupModal();" class="w-full bg-sky-200 hover:bg-white text-slate-950 font-extrabold py-2.5 rounded-xl text-xs transition shadow flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> <span data-i18n="topup">เติมเงิน</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="closeSettingsModal(); openHistoryModal('buy');" class="bg-slate-900 hover:bg-slate-800 border border-sky-200/25 text-sky-100 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-bag-shopping text-sky-300"></i> <span data-i18n="historyBuy">ประวัติการซื้อ</span>
+                    </button>
+                    <button type="button" onclick="closeSettingsModal(); openHistoryModal('gacha');" class="bg-slate-900 hover:bg-slate-800 border border-amber-200/30 text-amber-200 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-dice text-amber-300"></i> <span data-i18n="historyGacha">ประวัติการสุ่ม</span>
+                    </button>
+                </div>
+            </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2.5">
                 <p data-i18n="accountSection" class="text-[11px] font-bold text-sky-200/80 uppercase tracking-wider">บัญชีสมาชิก</p>
@@ -707,6 +711,25 @@
             </div>
 
             <div id="panelQr" class="space-y-3 hidden text-center">
+                <div class="bg-slate-950/85 border border-sky-200/30 rounded-xl p-2.5 text-xs flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-sky-200/80">หมดอายุใน:</span>
+                        <span id="qrCountdownTimer" class="font-mono font-extrabold text-amber-300 text-sm ml-1">10:00</span>
+                    </div>
+                    <button type="button" onclick="resetQrCountdown(true)" class="bg-sky-200/15 hover:bg-sky-200/25 border border-sky-200/30 text-sky-100 font-bold px-2.5 py-1 rounded-lg text-[10px] transition">
+                        รีเซ็ตเวลา
+                    </button>
+                </div>
+                <div class="bg-slate-950/85 border border-emerald-300/30 rounded-xl p-2.5 text-xs text-left space-y-1">
+                    <p class="text-[11px] text-sky-200/85 font-semibold">ข้อความสำหรับคัดลอกเติมเงิน:</p>
+                    <div class="flex items-center gap-2">
+                        <input id="pnwTopupCopyText" type="text" readonly value="เติมเงิน PNW Shop" class="flex-1 bg-slate-900 border border-sky-200/20 rounded-lg px-2.5 py-1.5 text-xs font-bold text-emerald-300 select-all">
+                        <button type="button" onclick="copyPnwTopupText()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-[11px] shrink-0 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>คัดลอก
+                        </button>
+                    </div>
+                    <p id="pnwTopupCopyFeedback" class="text-[10px] text-emerald-300 hidden">คัดลอก "เติมเงิน PNW Shop" แล้ว</p>
+                </div>
                 <div class="bg-white p-3 rounded-2xl inline-block border-2 border-sky-200 shadow-sm">
                     <img src="004999257871599_20261207_211208.jpeg" class="w-40 h-40 mx-auto object-contain" alt="PromptPay QR Code">
                 </div>
@@ -917,6 +940,29 @@
 
                         <div id="adminProductTableList" class="space-y-2 max-h-72 overflow-y-auto"></div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MODAL: ประวัติการซื้อ / ประวัติการสุ่ม (แยก 2 ช่อง) -->
+    <div id="historyModal" onclick="closeHistoryModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 hidden p-4">
+        <div onclick="event.stopPropagation()" class="glass-modal border border-sky-200/30 w-full max-w-xl rounded-3xl p-5 relative max-h-[88vh] flex flex-col shadow-2xl">
+            <button type="button" onclick="closeHistoryModal()" class="absolute top-4 right-4 text-sky-200/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-base font-extrabold text-sky-50 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-sky-300"></i> <span data-i18n="myHistory">ประวัติของฉัน</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-950/75 p-1 rounded-xl border border-sky-200/20 mb-3">
+                <button onclick="switchHistoryTab('buy')" id="tabHistBuy" class="px-2.5 py-2 rounded-lg text-xs font-bold bg-sky-200 text-slate-950 transition text-center"><span data-i18n="historyBuy">ประวัติการซื้อ</span> (<span id="buyCountBadge">0</span>)</button>
+                <button onclick="switchHistoryTab('gacha')" id="tabHistGacha" class="px-2.5 py-2 rounded-lg text-xs font-bold text-sky-100 transition text-center"><span data-i18n="historyGacha">ประวัติการสุ่ม</span> (<span id="gachaCountBadge">0</span>)</button>
+            </div>
+            <div class="overflow-y-auto flex-1 pr-1">
+                <div id="myOrdersList">
+                    <p data-i18n="loginToViewOrders" class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการซื้อและรับรหัสไอดีเกม</p>
+                </div>
+                <div id="myGachaList" class="hidden">
+                    <p data-i18n="loginToViewGacha" class="text-sky-200/65 text-xs text-center py-6">กรุณาเข้าสู่ระบบเพื่อดูประวัติการสุ่ม</p>
                 </div>
             </div>
         </div>
@@ -4966,5 +5012,70 @@
         <i class="fa-solid fa-cart-shopping"></i>
         <span id="navCartBadge" class="hidden absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center border-2 border-slate-950">0</span>
     </button>
+
+    <script>
+        (function() {
+            let qrCountdownInterval = null;
+            let qrRemainingSeconds = 600;
+            function renderQrCountdownText() {
+                const el = document.getElementById('qrCountdownTimer');
+                if (!el) return;
+                const m = Math.floor(qrRemainingSeconds / 60);
+                const s = qrRemainingSeconds % 60;
+                el.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+            window.resetQrCountdown = function(showAlert = false) {
+                qrRemainingSeconds = 600;
+                renderQrCountdownText();
+                if (qrCountdownInterval) clearInterval(qrCountdownInterval);
+                qrCountdownInterval = setInterval(() => {
+                    if (qrRemainingSeconds > 0) {
+                        qrRemainingSeconds -= 1;
+                        renderQrCountdownText();
+                    } else {
+                        clearInterval(qrCountdownInterval);
+                        qrCountdownInterval = null;
+                        if (showAlert) alert('หมดเวลา 10 นาทีแล้ว กรุณากดรีเซ็ตเวลาเพื่อสร้างรอบใหม่');
+                    }
+                }, 1000);
+            };
+            window.copyPnwTopupText = function() {
+                const text = 'เติมเงิน PNW Shop';
+                const fb = document.getElementById('pnwTopupCopyFeedback');
+                const ok = () => { if (fb) { fb.classList.remove('hidden'); setTimeout(() => fb.classList.add('hidden'), 2000); } };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(ok).catch(() => {
+                        const inp = document.getElementById('pnwTopupCopyText');
+                        if (inp) { inp.select(); document.execCommand('copy'); }
+                        ok();
+                    });
+                } else {
+                    const inp = document.getElementById('pnwTopupCopyText');
+                    if (inp) { inp.select(); document.execCommand('copy'); }
+                    ok();
+                }
+            };
+            const prevOpenTopup = window.openTopupModal;
+            window.openTopupModal = function() {
+                if (typeof prevOpenTopup === 'function') prevOpenTopup();
+                resetQrCountdown(false);
+            };
+            const prevCloseTopup = window.closeTopupModal;
+            window.closeTopupModal = function() {
+                if (qrCountdownInterval) { clearInterval(qrCountdownInterval); qrCountdownInterval = null; }
+                if (typeof prevCloseTopup === 'function') prevCloseTopup();
+            };
+            window.openHistoryModal = function(tab = 'buy') {
+                if (typeof window.switchHistoryTab === 'function') window.switchHistoryTab(tab);
+                const m = document.getElementById('historyModal');
+                if (m) m.classList.remove('hidden');
+            };
+            window.closeHistoryModal = function() {
+                const m = document.getElementById('historyModal');
+                if (m) m.classList.add('hidden');
+            };
+        })();
+    </script>
+
 </body>
 </html>
