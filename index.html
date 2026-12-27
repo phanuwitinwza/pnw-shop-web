@@ -229,6 +229,132 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* ===== PNW SHOP HIGH-CONTRAST & FESTIVAL ENHANCEMENTS ===== */
+        /* 1) Fix dark/unreadable sort pill button on storefront & gacha */
+        button[onclick="openSortSheetModal()"] {
+            background: #e0f2fe !important;
+            color: #0f172a !important;
+            border: 1.5px solid #38bdf8 !important;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.14) !important;
+        }
+        button[onclick="openSortSheetModal()"]:hover {
+            background: #bae6fd !important;
+        }
+        button[onclick="openSortSheetModal()"] i,
+        button[onclick="openSortSheetModal()"] span {
+            color: #0f172a !important;
+        }
+
+        /* 2) Fix "สินค้าพร้อมส่ง" heading & badge visibility */
+        [data-i18n="readyProducts"],
+        h2:has([data-i18n="readyProducts"]) {
+            color: #0f172a !important;
+            text-shadow: none !important;
+        }
+        #productCount {
+            background: #e0f2fe !important;
+            color: #0c4a6e !important;
+            border: 1px solid #7dd3fc !important;
+            font-weight: 800 !important;
+        }
+
+        /* 3) Fix 5-column stats bar labels & numbers */
+        [data-i18n="statAvailable"],
+        [data-i18n="statSold"],
+        [data-i18n="statGacha"],
+        [data-i18n="statVisits"],
+        [data-i18n="statMembers"] {
+            color: #334155 !important;
+            font-weight: 700 !important;
+        }
+        #statAvailableProducts { color: #0369a1 !important; }
+        #statTotalSold         { color: #047857 !important; }
+        #statTotalGacha        { color: #b45309 !important; }
+        #statSiteVisits        { color: #0284c7 !important; }
+        #statRegisteredUsers   { color: #6d28d9 !important; }
+
+        /* 4) Fix product card meta (stock & sold) readability */
+        #productList .glass-panel [data-i18n="stockLabel"],
+        #productList .glass-panel [data-i18n="soldLabel"],
+        #productList .glass-panel b,
+        #productList .glass-panel span.whitespace-nowrap {
+            color: #1e293b !important;
+        }
+        #productList .glass-panel h3 {
+            color: #0f172a !important;
+        }
+        #productList .glass-panel p {
+            color: #334155 !important;
+        }
+
+        /* 5) Fix "ออกจากระบบ" button contrast */
+        button[onclick="handleLogout()"] {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            border: 1px solid #b91c1c !important;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+        }
+        button[onclick="handleLogout()"]:hover {
+            background: #b91c1c !important;
+        }
+        button[onclick="handleLogout()"] i {
+            color: #ffffff !important;
+        }
+
+        /* 6) Soften floating cart button border */
+        #floatingCartBtn {
+            background: linear-gradient(135deg, #bae6fd 0%, #38bdf8 100%) !important;
+            color: #0f172a !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.45) !important;
+        }
+
+        /* 7) Game section divider pill readability */
+        #productList .col-span-full span.bg-slate-950\/90,
+        #gachaList .col-span-full span.bg-slate-950\/90 {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: rgba(14, 165, 233, 0.4) !important;
+        }
+
+        /* 8) Festival Effects Canvas & Decorative Props */
+        #festivalEffectCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 35;
+        }
+        #festivalCornerProps {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 34;
+            overflow: hidden;
+        }
+        .fest-prop-item {
+            position: fixed;
+            font-size: 26px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+            animation: festFloat 4s ease-in-out infinite;
+            user-select: none;
+        }
+        @keyframes festFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50%      { transform: translateY(-6px) rotate(4deg); }
+        }
+        .fest-prop-tl { top: 72px; left: 8px; }
+        .fest-prop-tr { top: 72px; right: 8px; animation-delay: 1s; }
+        .fest-prop-bl { bottom: 16px; left: 12px; animation-delay: 0.5s; }
+        @media (min-width: 640px) {
+            .fest-prop-item { font-size: 36px; }
+            .fest-prop-tl { top: 100px; left: 16px; }
+            .fest-prop-tr { top: 100px; right: 16px; }
+            .fest-prop-bl { bottom: 20px; left: 20px; }
+        }
+
     </style>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -237,6 +363,9 @@
 <body class="min-h-screen flex flex-col selection:bg-skyBlue selection:text-darkBg">
 
     <canvas id="nightSkyCanvas"></canvas>
+    <canvas id="festivalEffectCanvas"></canvas>
+    <div id="festivalCornerProps" class="hidden" aria-hidden="true"></div>
+
 
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg w-full">
@@ -3555,7 +3684,7 @@
                     }
                     if (settingsActions) {
                         settingsActions.innerHTML = `
-                            <button onclick="handleLogout()" class="w-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold py-2.5 rounded-xl text-xs transition">
+                            <button onclick="handleLogout()" class="w-full bg-red-600 hover:bg-red-700 border border-red-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow">
                                 <i class="fa-solid fa-right-from-bracket mr-1.5"></i> ${t('logout')}
                             </button>
                         `;
@@ -5268,7 +5397,187 @@
                 return { pref, key, meta: FESTIVALS[key] || null };
             };
 
-            window.setFestivalTheme = function(pref) {
+
+            // Admin-only festival switching helper
+            window.isFestivalAdmin = function() {
+                return (typeof isCurrentUserAdmin === 'function') ? isCurrentUserAdmin() : false;
+            };
+
+            // Snow & Fireworks Canvas Engine
+            let festAnimId = null;
+            let festParticles = [];
+            let festFireworks = [];
+            let festActiveMode = 'none';
+
+            function stopFestivalEffects() {
+                if (festAnimId) {
+                    cancelAnimationFrame(festAnimId);
+                    festAnimId = null;
+                }
+                const c = document.getElementById('festivalEffectCanvas');
+                if (c) {
+                    const ctx = c.getContext('2d');
+                    ctx.clearRect(0, 0, c.width, c.height);
+                }
+                const propsEl = document.getElementById('festivalCornerProps');
+                if (propsEl) {
+                    propsEl.classList.add('hidden');
+                    propsEl.innerHTML = '';
+                }
+                festParticles = [];
+                festFireworks = [];
+                festActiveMode = 'none';
+            }
+
+            function renderFestivalCornerProps(key) {
+                const propsEl = document.getElementById('festivalCornerProps');
+                if (!propsEl) return;
+                const propMap = {
+                    christmas: ['🎄', '🍬', '🎁'],
+                    new_year: ['🎆', '✨', '🥂'],
+                    shogatsu: ['🎍', '✨', '🧧'],
+                    songkran: ['💦', '🌺', '🪣'],
+                    loykrathong: ['🏮', '🪷', '✨'],
+                    valentine: ['💖', '🌹', '💝'],
+                    halloween: ['🎃', '🦇', '👻'],
+                    sakura: ['🌸', '🍡', '🌸']
+                };
+                const list = propMap[key];
+                if (!list) {
+                    propsEl.classList.add('hidden');
+                    propsEl.innerHTML = '';
+                    return;
+                }
+                propsEl.innerHTML = `
+                    <span class="fest-prop-item fest-prop-tl">${list[0]}</span>
+                    <span class="fest-prop-item fest-prop-tr">${list[1]}</span>
+                    <span class="fest-prop-item fest-prop-bl">${list[2]}</span>
+                `;
+                propsEl.classList.remove('hidden');
+            }
+
+            function startFestivalEffects(key) {
+                stopFestivalEffects();
+                renderFestivalCornerProps(key);
+                const c = document.getElementById('festivalEffectCanvas');
+                if (!c) return;
+                const ctx = c.getContext('2d');
+
+                function resizeCanvas() {
+                    c.width = window.innerWidth;
+                    c.height = window.innerHeight;
+                }
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas, { once: true });
+
+                if (key === 'christmas') {
+                    festActiveMode = 'snow';
+                    const count = Math.min(48, Math.floor(window.innerWidth / 22));
+                    festParticles = Array.from({ length: count }, () => ({
+                        x: Math.random() * c.width,
+                        y: Math.random() * c.height,
+                        r: Math.random() * 4.5 + 2.5,
+                        vy: Math.random() * 1.1 + 0.5,
+                        vx: Math.random() * 0.6 - 0.3,
+                        alpha: Math.random() * 0.5 + 0.45
+                    }));
+                    const loop = () => {
+                        if (festActiveMode !== 'snow') return;
+                        ctx.clearRect(0, 0, c.width, c.height);
+                        for (const p of festParticles) {
+                            p.y += p.vy;
+                            p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+                            if (p.y > c.height + 10) { p.y = -10; p.x = Math.random() * c.width; }
+                            if (p.x > c.width + 10) p.x = -10;
+                            if (p.x < -10) p.x = c.width + 10;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                            ctx.shadowColor = 'rgba(186, 230, 253, 0.9)';
+                            ctx.shadowBlur = 8;
+                            ctx.fill();
+                        }
+                        ctx.shadowBlur = 0;
+                        festAnimId = requestAnimationFrame(loop);
+                    };
+                    loop();
+                } else if (key === 'new_year' || key === 'shogatsu') {
+                    festActiveMode = 'fireworks';
+                    const colors = ['#f43f5e', '#f59e0b', '#38bdf8', '#a855f7', '#10b981', '#fde047'];
+                    function spawnBurst() {
+                        const cx = Math.random() * c.width * 0.8 + c.width * 0.1;
+                        const cy = Math.random() * c.height * 0.45 + c.height * 0.08;
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        for (let i = 0; i < 24; i++) {
+                            const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.2);
+                            const speed = Math.random() * 2.8 + 1.2;
+                            festFireworks.push({
+                                x: cx, y: cy,
+                                vx: Math.cos(angle) * speed,
+                                vy: Math.sin(angle) * speed,
+                                life: 1,
+                                color
+                            });
+                        }
+                    }
+                    let tick = 0;
+                    const loop = () => {
+                        if (festActiveMode !== 'fireworks') return;
+                        ctx.clearRect(0, 0, c.width, c.height);
+                        tick++;
+                        if (tick % 65 === 0) spawnBurst();
+                        for (let i = festFireworks.length - 1; i >= 0; i--) {
+                            const p = festFireworks[i];
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            p.vy += 0.04;
+                            p.life -= 0.018;
+                            if (p.life <= 0) { festFireworks.splice(i, 1); continue; }
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                            ctx.fillStyle = p.color;
+                            ctx.globalAlpha = Math.max(0, p.life);
+                            ctx.fill();
+                        }
+                        ctx.globalAlpha = 1;
+                        festAnimId = requestAnimationFrame(loop);
+                    };
+                    spawnBurst();
+                    loop();
+                } else if (key === 'sakura') {
+                    festActiveMode = 'sakura';
+                    const count = Math.min(36, Math.floor(window.innerWidth / 28));
+                    festParticles = Array.from({ length: count }, () => ({
+                        x: Math.random() * c.width,
+                        y: Math.random() * c.height,
+                        r: Math.random() * 4 + 3,
+                        vy: Math.random() * 1.0 + 0.4,
+                        vx: Math.random() * 0.8 + 0.2
+                    }));
+                    const loop = () => {
+                        if (festActiveMode !== 'sakura') return;
+                        ctx.clearRect(0, 0, c.width, c.height);
+                        for (const p of festParticles) {
+                            p.y += p.vy;
+                            p.x += p.vx + Math.sin(p.y * 0.02) * 0.4;
+                            if (p.y > c.height + 10) { p.y = -10; p.x = Math.random() * c.width; }
+                            if (p.x > c.width + 10) p.x = -10;
+                            ctx.beginPath();
+                            ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, p.y * 0.02, 0, Math.PI * 2);
+                            ctx.fillStyle = 'rgba(244, 114, 182, 0.72)';
+                            ctx.fill();
+                        }
+                        festAnimId = requestAnimationFrame(loop);
+                    };
+                    loop();
+                }
+            }
+
+            window.setFestivalTheme = function(pref, bypassAdminCheck = false) {
+                if (!bypassAdminCheck && typeof isCurrentUserAdmin === 'function' && auth.currentUser && !isCurrentUserAdmin()) {
+                    alert('เฉพาะแอดมินเท่านั้นที่สามารถเปลี่ยนธีมเทศกาลได้ครับ');
+                    return;
+                }
                 localStorage.setItem('pnw_festival_theme', pref || 'auto');
                 const sel = document.getElementById('festivalThemeSelect');
                 if (sel && sel.value !== pref) sel.value = pref;
@@ -5290,10 +5599,12 @@
                     if (tag) tag.innerText = meta.sale;
                     if (banner) banner.classList.remove('hidden');
                     if (badge) badge.innerText = `${meta.emoji} ${meta.name}`;
+                    startFestivalEffects(key);
                 } else {
                     document.documentElement.style.setProperty('--fest-border', 'rgba(14, 165, 233, 0.35)');
                     if (banner) banner.classList.add('hidden');
                     if (badge) badge.innerText = pref === 'auto' ? 'ปกติ (Auto)' : 'ปกติ';
+                    stopFestivalEffects();
                 }
                 if (typeof window.refreshStoreDisplay === 'function') {
                     window.refreshStoreDisplay();
@@ -5314,7 +5625,7 @@
                 const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
                 const sel = document.getElementById('festivalThemeSelect');
                 if (sel) sel.value = pref;
-                window.setFestivalTheme(pref);
+                window.setFestivalTheme(pref, true);
             });
         })();
     </script>
