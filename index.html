@@ -39,9 +39,10 @@
 
         body {
             font-family: 'Prompt', sans-serif;
-            background-color: #060b16;
-            color: #f0f9ff;
-            transition: background-color 0.25s ease;
+            background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+            background-attachment: fixed;
+            color: #0f172a;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         #nightSkyCanvas {
@@ -51,19 +52,25 @@
             height: 100%;
             z-index: -1;
             pointer-events: none;
+            opacity: 0.12;
+            filter: invert(1) hue-rotate(180deg);
             transition: opacity 0.25s ease;
         }
 
         .glass-panel {
-            background: rgba(11, 22, 42, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-color: rgba(14, 165, 233, 0.22) !important;
+            box-shadow: 0 6px 24px -6px rgba(14, 116, 144, 0.10);
         }
 
         .glass-modal {
-            background: rgba(9, 18, 36, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: #0f172a;
+            border-color: rgba(14, 165, 233, 0.25) !important;
         }
 
         .pnw-hero-stage {
@@ -71,7 +78,67 @@
             width: 100%;
             aspect-ratio: 1430 / 672;
             overflow: hidden;
-            background: #050a14;
+            background: #e0f2fe;
+        }
+
+        /* Eye-comfort Blue-White theme overrides for dark Tailwind utility classes */
+        header.glass-panel, footer.glass-panel {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: rgba(14, 165, 233, 0.2) !important;
+        }
+        .text-sky-50, .text-sky-100, .text-white {
+            color: #0f172a !important;
+        }
+        .text-sky-200, .text-sky-200\/50, .text-sky-200\/60, .text-sky-200\/70, .text-sky-200\/75, .text-sky-200\/80 {
+            color: #334155 !important;
+        }
+        .text-sky-300, .text-sky-300\/75, .text-sky-300\/80 {
+            color: #0284c7 !important;
+        }
+        .bg-slate-950, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/90,
+        .bg-slate-900, .bg-slate-900\/70, .bg-slate-900\/80, .bg-slate-900\/90 {
+            background-color: #f0f9ff !important;
+            border-color: rgba(14, 165, 233, 0.25) !important;
+        }
+        .bg-slate-800, .hover\:bg-slate-800:hover, .hover\:bg-slate-700:hover {
+            background-color: #e0f2fe !important;
+        }
+        input, select, textarea {
+            color: #0f172a !important;
+            background-color: #f8fafc !important;
+            border-color: rgba(14, 165, 233, 0.35) !important;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #64748b !important;
+        }
+        .border-sky-200\/15, .border-sky-200\/20, .border-sky-200\/25, .border-sky-200\/35 {
+            border-color: rgba(14, 165, 233, 0.22) !important;
+        }
+        .divide-sky-200\/15 > :not([hidden]) ~ :not([hidden]) {
+            border-color: rgba(14, 165, 233, 0.2) !important;
+        }
+        /* Keep buttons with explicit solid accent colors readable */
+        .bg-sky-500, .bg-sky-600, .bg-blue-600, .bg-emerald-500, .bg-rose-500, .bg-indigo-600 {
+            color: #ffffff !important;
+        }
+        .bg-sky-500 *, .bg-sky-600 *, .bg-blue-600 *, .bg-emerald-500 *, .bg-rose-500 *, .bg-indigo-600 * {
+            color: #ffffff !important;
+        }
+        .cat-btn {
+            display: block;
+            width: 100%;
+            padding: 0 !important;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            line-height: 0;
+            background: transparent;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .cat-btn img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
         }
 
         .pnw-hero-slide {
@@ -266,17 +333,17 @@
 
         <!-- หมวดหมู่แบบรูปภาพกดได้ -->
         <div class="w-full glass-panel p-2.5 sm:p-3.5 rounded-2xl border border-sky-200/25 shadow-lg mb-3 sm:mb-4 space-y-2.5">
-            <div class="grid grid-cols-3 gap-2 sm:gap-2.5 w-full">
-                <button type="button" onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200/35 hover:border-sky-200 transition shadow-md h-20 sm:h-28 lg:h-32 bg-gradient-to-b from-sky-50 to-sky-100 p-1 sm:p-1.5 flex items-center justify-center">
-                    <img src="1798213891963.jpg" alt="RoV" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300 rounded-lg" onerror="this.src='1797070975816.jpg'">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3.5 w-full items-start">
+                <button type="button" onclick="filterCategory('rov')" id="btn-cat-rov" class="cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200 hover:border-sky-500 transition shadow-sm hover:shadow-md p-0 bg-transparent">
+                    <img src="1798213891963.jpg" alt="RoV" class="w-full h-auto block object-contain group-hover:scale-[1.02] transition duration-300" onerror="this.src='1797070975816.jpg'">
                     <span class="sr-only">Arena of Valor (RoV)</span>
                 </button>
-                <button type="button" onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200/35 hover:border-sky-200 transition shadow-md h-20 sm:h-28 lg:h-32 bg-gradient-to-b from-sky-50 to-sky-100 p-1 sm:p-1.5 flex items-center justify-center">
-                    <img src="1798213896473.jpg" alt="OPBR" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300 rounded-lg" onerror="this.src='1797070975816.jpg'">
+                <button type="button" onclick="filterCategory('opbr')" id="btn-cat-opbr" class="cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200 hover:border-sky-500 transition shadow-sm hover:shadow-md p-0 bg-transparent">
+                    <img src="1798213896473.jpg" alt="OPBR" class="w-full h-auto block object-contain group-hover:scale-[1.02] transition duration-300" onerror="this.src='1797070975816.jpg'">
                     <span class="sr-only">One Piece Bounty Rush (OPBR)</span>
                 </button>
-                <button type="button" onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200/35 hover:border-sky-200 transition shadow-md h-20 sm:h-28 lg:h-32 bg-gradient-to-b from-sky-50 to-sky-100 p-1 sm:p-1.5 flex items-center justify-center">
-                    <img src="1798213899291.jpg" alt="LRG" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300 rounded-lg" onerror="this.src='1797070975816.jpg'">
+                <button type="button" onclick="filterCategory('ranger')" id="btn-cat-ranger" class="cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200 hover:border-sky-500 transition shadow-sm hover:shadow-md p-0 bg-transparent">
+                    <img src="1798213899291.jpg" alt="LRG" class="w-full h-auto block object-contain group-hover:scale-[1.02] transition duration-300" onerror="this.src='1797070975816.jpg'">
                     <span class="sr-only">Line Ranger (LRG)</span>
                 </button>
             </div>
@@ -2468,11 +2535,16 @@
                 const isSelected = c === currentFilter;
                 const mainBtn = document.getElementById(`btn-cat-${c}`);
                 const gachaBtn = document.getElementById(`gacha-btn-cat-${c}`);
-                const cls = isSelected
-                    ? "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-200 text-slate-950 text-center truncate shadow"
-                    : "w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-200/20 text-center truncate";
-                if (mainBtn) mainBtn.className = `cat-btn ${cls}`;
-                if (gachaBtn) gachaBtn.className = `gacha-cat-btn ${cls}`;
+                if (mainBtn) {
+                    mainBtn.className = isSelected
+                        ? "cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-500 ring-2 ring-sky-400/50 transition shadow-md p-0 bg-transparent"
+                        : "cat-btn group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-sky-200 hover:border-sky-400 transition shadow-sm hover:shadow-md p-0 bg-transparent";
+                }
+                if (gachaBtn) {
+                    gachaBtn.className = isSelected
+                        ? "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-500 text-white text-center truncate shadow"
+                        : "gacha-cat-btn w-full py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-50 hover:bg-sky-100 text-slate-700 border border-sky-200 text-center truncate";
+                }
             });
         }
 
