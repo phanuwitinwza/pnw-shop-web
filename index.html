@@ -355,6 +355,55 @@
             .fest-prop-bl { bottom: 20px; left: 20px; }
         }
 
+    
+        /* === PNW SHOP CUSTOM UPDATES === */
+        /* ปรับกล่องสีดำเดิมให้เข้ากับธีมฟ้า-ขาว */
+        .bg-slate-950\/80, .bg-slate-900\/90 {
+            background: rgba(240, 249, 255, 0.92) !important;
+            border-color: rgba(14, 165, 233, 0.3) !important;
+            color: #0f172a !important;
+        }
+        .bg-slate-950\/80 p, .bg-slate-900\/90 button {
+            color: #0c4a6e !important;
+        }
+
+        /* ลบกล่องดำตรงปุ่มแว่นขยาย */
+        button:has(.fa-magnifying-glass-plus) {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #0284c7 !important;
+            border: 1px solid rgba(14, 165, 233, 0.45) !important;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.18) !important;
+        }
+
+        /* แถบไอดีขายแล้วเลื่อนอัตโนมัติ */
+        @keyframes pnwMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-pnw-marquee {
+            animation: pnwMarquee 22s linear infinite;
+        }
+        .animate-pnw-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* พื้นหลังเทศกาลเคลื่อนไหว (รองรับมือถือและเดสก์ท็อป) */
+        #festivalBgLayer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: festBgFloat 24s ease-in-out infinite alternate;
+            pointer-events: none;
+            opacity: 0.92;
+        }
+        @keyframes festBgFloat {
+            0% { transform: scale(1) translateY(0px); }
+            100% { transform: scale(1.06) translateY(-10px); }
+        }
+
     </style>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -713,40 +762,22 @@
                 <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
             </button>
 
-            <!-- ธีมเทศกาล (ไทย / สากล / ญี่ปุ่น) -->
-            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-bold text-sky-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-sparkles text-sky-600"></i>
-                        <span>ธีมและของแต่งเทศกาล</span>
+            <!-- กล่องลดราคาช่วงเทศกาล (เห็นทุกคน) -->
+            <div id="festivalCountdownBox" class="rounded-2xl p-3.5 border border-sky-300/60 bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 text-slate-900 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <p class="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-fire text-rose-500"></i>
+                        <span id="festPromoTitle">ลดราคาช่วงเทศกาล</span>
                     </p>
-                    <span id="activeFestivalBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-200 text-sky-950">ปกติ</span>
+                    <span id="activeFestivalBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500 text-white">กำลังลด</span>
                 </div>
-                <select id="festivalThemeSelect" onchange="setFestivalTheme(this.value)" class="w-full rounded-xl p-2 text-xs font-bold">
-                    <option value="auto">อัตโนมัติตามปฏิทิน</option>
-                    <option value="none">ปกติ (ไม่ใช้ธีมเทศกาล)</option>
-                    <optgroup label="🇹🇭 เทศกาลไทย">
-                        <option value="songkran">สงกรานต์ (Songkran)</option>
-                        <option value="loykrathong">ลอยกระทง (Loy Krathong)</option>
-                        <option value="thai_new_year">ปีใหม่ไทย</option>
-                        <option value="visakha">วันวิสาขบูชา / เข้าพรรษา</option>
-                    </optgroup>
-                    <optgroup label="🌍 เทศกาลสากล">
-                        <option value="new_year">ปีใหม่สากล (New Year)</option>
-                        <option value="valentine">วาเลนไทน์ (Valentine)</option>
-                        <option value="easter">อีสเตอร์ (Easter)</option>
-                        <option value="halloween">ฮาโลวีน (Halloween)</option>
-                        <option value="christmas">คริสต์มาส (Christmas)</option>
-                    </optgroup>
-                    <optgroup label="🇯🇵 เทศกาลญี่ปุ่น">
-                        <option value="shogatsu">โชกัตสึ / ปีใหม่ญี่ปุ่น</option>
-                        <option value="hinamatsuri">ฮินะมัตสึริ (เทศกาลตุ๊กตา)</option>
-                        <option value="sakura">ซากุระ / ฮานามิ</option>
-                        <option value="tanabata">ทานาบาตะ</option>
-                        <option value="obon">โอบ้ง (Obon)</option>
-                        <option value="tsukimi">สึคิมิ / ชมจันทร์</option>
-                    </optgroup>
-                </select>
+                <p class="text-[11px] text-slate-700 mb-2">เหลือเวลาอีก</p>
+                <div id="festCountdownTimer" class="grid grid-cols-4 gap-1.5 text-center">
+                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdDays" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">วัน</div></div>
+                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdHours" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">ชม.</div></div>
+                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdMins" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">นาที</div></div>
+                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdSecs" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">วิ</div></div>
+                </div>
             </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
@@ -5628,6 +5659,95 @@
                 window.setFestivalTheme(pref, true);
             });
         })();
+    </script>
+
+
+    <script>
+    (function() {
+        const FEST_BG_MAP = {
+            christmas: '1000015337.jpg',
+            new_year: '1000015338.jpg',
+            chinese_new_year: '1000015339.jpg',
+            songkran: '1000015340.jpg'
+        };
+
+        window.saveFestivalPromoSettings = function() {
+            const title = document.getElementById('adminPromoTitleInput')?.value.trim() || 'ลดราคาช่วงเทศกาล';
+            const endVal = document.getElementById('adminPromoEndInput')?.value;
+            localStorage.setItem('pnw_promo_title', title);
+            if (endVal) localStorage.setItem('pnw_promo_end', new Date(endVal).toISOString());
+            alert('บันทึกการตั้งค่าเทศกาลเรียบร้อยแล้ว');
+            updateFestivalCountdown();
+        };
+
+        function getRemainingParts() {
+            const savedEnd = localStorage.getItem('pnw_promo_end');
+            const target = savedEnd ? new Date(savedEnd).getTime() : (Date.now() + 3 * 24 * 60 * 60 * 1000);
+            const diff = Math.max(0, target - Date.now());
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            return {
+                d: String(d).padStart(2, '0'),
+                h: String(h).padStart(2, '0'),
+                m: String(m).padStart(2, '0'),
+                s: String(s).padStart(2, '0'),
+                text: `${d}ว ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+            };
+        }
+
+        function updateFestivalCountdown() {
+            const titleEl = document.getElementById('festPromoTitle');
+            if (titleEl) titleEl.textContent = localStorage.getItem('pnw_promo_title') || 'ลดราคาช่วงเทศกาล';
+            const t = getRemainingParts();
+            const dEl = document.getElementById('cdDays');
+            const hEl = document.getElementById('cdHours');
+            const mEl = document.getElementById('cdMins');
+            const sEl = document.getElementById('cdSecs');
+            if (dEl) dEl.textContent = t.d;
+            if (hEl) hEl.textContent = t.h;
+            if (mEl) mEl.textContent = t.m;
+            if (sEl) sEl.textContent = t.s;
+            document.querySelectorAll('.js-card-fest-timer').forEach(el => el.textContent = t.text);
+        }
+
+        function applyFestivalBgImage(key) {
+            const layer = document.getElementById('festivalBgLayer');
+            if (!layer) return;
+            const img = FEST_BG_MAP[key];
+            layer.style.backgroundImage = img ? `url('${img}')` : 'none';
+        }
+
+        // Wrap existing setFestivalTheme to also update animated background image
+        const origSetFest = window.setFestivalTheme;
+        window.setFestivalTheme = function(pref, bypassAdminCheck) {
+            if (typeof origSetFest === 'function') origSetFest(pref, bypassAdminCheck);
+            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
+            applyFestivalBgImage(active.key || pref);
+            updateFestivalCountdown();
+        };
+
+        // Override badge HTML to remove sticker emoji and show live countdown timer
+        window.getFestivalSaleBadgeHtml = function(item) {
+            const { meta } = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { meta: null };
+            const pct = Number(item?.festivalSalePercent ?? item?.salePercent ?? 0) || 0;
+            const customLabel = String(item?.festivalBadge || item?.festivalLabel || '').trim();
+            if (!customLabel && !pct && !meta) return '';
+            const label = customLabel || (meta ? meta.sale : 'ลดเทศกาล');
+            const pctText = pct > 0 ? ` -${pct}%` : '';
+            const t = getRemainingParts();
+            return `<span class="fest-sale-badge px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold inline-flex items-center gap-1">${label}${pctText} · <span class="js-card-fest-timer">${t.text}</span></span>`;
+        };
+
+        setInterval(updateFestivalCountdown, 1000);
+        window.addEventListener('DOMContentLoaded', () => {
+            const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
+            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
+            applyFestivalBgImage(active.key || pref);
+            updateFestivalCountdown();
+        });
+    })();
     </script>
 
 </body>
