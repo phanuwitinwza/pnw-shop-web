@@ -229,181 +229,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        /* ===== PNW SHOP HIGH-CONTRAST & FESTIVAL ENHANCEMENTS ===== */
-        /* 1) Fix dark/unreadable sort pill button on storefront & gacha */
-        button[onclick="openSortSheetModal()"] {
-            background: #e0f2fe !important;
-            color: #0f172a !important;
-            border: 1.5px solid #38bdf8 !important;
-            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.14) !important;
-        }
-        button[onclick="openSortSheetModal()"]:hover {
-            background: #bae6fd !important;
-        }
-        button[onclick="openSortSheetModal()"] i,
-        button[onclick="openSortSheetModal()"] span {
-            color: #0f172a !important;
-        }
-
-        /* 2) Fix "สินค้าพร้อมส่ง" heading & badge visibility */
-        [data-i18n="readyProducts"],
-        h2:has([data-i18n="readyProducts"]) {
-            color: #0f172a !important;
-            text-shadow: none !important;
-        }
-        #productCount {
-            background: #e0f2fe !important;
-            color: #0c4a6e !important;
-            border: 1px solid #7dd3fc !important;
-            font-weight: 800 !important;
-        }
-
-        /* 3) Fix 5-column stats bar labels & numbers */
-        [data-i18n="statAvailable"],
-        [data-i18n="statSold"],
-        [data-i18n="statGacha"],
-        [data-i18n="statVisits"],
-        [data-i18n="statMembers"] {
-            color: #334155 !important;
-            font-weight: 700 !important;
-        }
-        #statAvailableProducts { color: #0369a1 !important; }
-        #statTotalSold         { color: #047857 !important; }
-        #statTotalGacha        { color: #b45309 !important; }
-        #statSiteVisits        { color: #0284c7 !important; }
-        #statRegisteredUsers   { color: #6d28d9 !important; }
-
-        /* 4) Fix product card meta (stock & sold) readability */
-        #productList .glass-panel [data-i18n="stockLabel"],
-        #productList .glass-panel [data-i18n="soldLabel"],
-        #productList .glass-panel b,
-        #productList .glass-panel span.whitespace-nowrap {
-            color: #1e293b !important;
-        }
-        #productList .glass-panel h3 {
-            color: #0f172a !important;
-        }
-        #productList .glass-panel p {
-            color: #334155 !important;
-        }
-
-        /* 5) Fix "ออกจากระบบ" button contrast */
-        button[onclick="handleLogout()"] {
-            background: #dc2626 !important;
-            color: #ffffff !important;
-            border: 1px solid #b91c1c !important;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
-        }
-        button[onclick="handleLogout()"]:hover {
-            background: #b91c1c !important;
-        }
-        button[onclick="handleLogout()"] i {
-            color: #ffffff !important;
-        }
-
-        /* 6) Soften floating cart button border */
-        #floatingCartBtn {
-            background: linear-gradient(135deg, #bae6fd 0%, #38bdf8 100%) !important;
-            color: #0f172a !important;
-            border: 2px solid #ffffff !important;
-            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.45) !important;
-        }
-
-        /* 7) Game section divider pill readability */
-        #productList .col-span-full span.bg-slate-950\/90,
-        #gachaList .col-span-full span.bg-slate-950\/90 {
-            background: #ffffff !important;
-            color: #0f172a !important;
-            border-color: rgba(14, 165, 233, 0.4) !important;
-        }
-
-        /* 8) Festival Effects Canvas & Decorative Props */
-        #festivalEffectCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 35;
-        }
-        #festivalCornerProps {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 34;
-            overflow: hidden;
-        }
-        .fest-prop-item {
-            position: fixed;
-            font-size: 26px;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
-            animation: festFloat 4s ease-in-out infinite;
-            user-select: none;
-        }
-        @keyframes festFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50%      { transform: translateY(-6px) rotate(4deg); }
-        }
-        .fest-prop-tl { top: 72px; left: 8px; }
-        .fest-prop-tr { top: 72px; right: 8px; animation-delay: 1s; }
-        .fest-prop-bl { bottom: 16px; left: 12px; animation-delay: 0.5s; }
-        @media (min-width: 640px) {
-            .fest-prop-item { font-size: 36px; }
-            .fest-prop-tl { top: 100px; left: 16px; }
-            .fest-prop-tr { top: 100px; right: 16px; }
-            .fest-prop-bl { bottom: 20px; left: 20px; }
-        }
-
-    
-        /* === PNW SHOP CUSTOM UPDATES === */
-        /* ปรับกล่องสีดำเดิมให้เข้ากับธีมฟ้า-ขาว */
-        .bg-slate-950\/80, .bg-slate-900\/90 {
-            background: rgba(240, 249, 255, 0.92) !important;
-            border-color: rgba(14, 165, 233, 0.3) !important;
-            color: #0f172a !important;
-        }
-        .bg-slate-950\/80 p, .bg-slate-900\/90 button {
-            color: #0c4a6e !important;
-        }
-
-        /* ลบกล่องดำตรงปุ่มแว่นขยาย */
-        button:has(.fa-magnifying-glass-plus) {
-            background: rgba(255, 255, 255, 0.9) !important;
-            color: #0284c7 !important;
-            border: 1px solid rgba(14, 165, 233, 0.45) !important;
-            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.18) !important;
-        }
-
-        /* แถบไอดีขายแล้วเลื่อนอัตโนมัติ */
-        @keyframes pnwMarquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-pnw-marquee {
-            animation: pnwMarquee 22s linear infinite;
-        }
-        .animate-pnw-marquee:hover {
-            animation-play-state: paused;
-        }
-
-        /* พื้นหลังเทศกาลเคลื่อนไหว (รองรับมือถือและเดสก์ท็อป) */
-        #festivalBgLayer {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            animation: festBgFloat 24s ease-in-out infinite alternate;
-            pointer-events: none;
-            opacity: 0.92;
-        }
-        @keyframes festBgFloat {
-            0% { transform: scale(1) translateY(0px); }
-            100% { transform: scale(1.06) translateY(-10px); }
-        }
-
     </style>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -412,10 +237,6 @@
 <body class="min-h-screen flex flex-col selection:bg-skyBlue selection:text-darkBg">
 
     <canvas id="nightSkyCanvas"></canvas>
-    <canvas id="festivalEffectCanvas"></canvas>
-    <div id="festivalBgLayer" aria-hidden="true"></div>
-    <div id="festivalOverlayProps" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true"></div>
-
 
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg w-full">
@@ -427,11 +248,11 @@
                     </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
-                <div class="bg-white/95 border border-sky-300 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs flex items-center gap-1.5 whitespace-nowrap shadow-sm">
-                    <i class="fa-solid fa-wallet text-sky-600 text-[10px] sm:text-xs"></i>
-                    <span id="navBalance" class="font-extrabold text-sky-950">0.00 ฿</span>
+                <div class="bg-slate-900/75 border border-sky-200/25 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs flex items-center gap-1 whitespace-nowrap">
+                    <i class="fa-solid fa-wallet text-sky-300 text-[10px] sm:text-xs"></i>
+                    <span id="navBalance" class="font-bold text-sky-50">0.00 ฿</span>
                 </div>
-                <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white/95 hover:bg-sky-100 border border-sky-300 text-sky-900 flex items-center justify-center text-xs sm:text-base transition shadow-sm shrink-0">
+                <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-sky-200/30 text-sky-100 flex items-center justify-center text-xs sm:text-base transition shadow shrink-0">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -479,7 +300,19 @@
     </section>
 
 
-    
+    <!-- Festival Theme Banner -->
+    <div id="festivalBanner" class="hidden max-w-7xl mx-auto px-2.5 sm:px-4 mt-2 w-full">
+        <div id="festivalBannerInner" class="rounded-2xl px-4 py-2.5 border flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="festivalEmoji" class="text-lg">🎉</span>
+                <span id="festivalTitle" class="truncate">เทศกาล</span>
+                <span id="festivalTag" class="hidden sm:inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900 font-extrabold">โปรโมชันเทศกาล</span>
+            </div>
+            <button type="button" onclick="openSettingsModal()" class="text-[11px] px-2.5 py-1 rounded-xl bg-white/85 hover:bg-white text-slate-900 font-bold transition shrink-0">
+                เปลี่ยนธีมเทศกาล
+            </button>
+        </div>
+    </div>
 
     <!-- Main Content (หน้าหลัก) -->
     <main id="mainStorefrontView" class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
@@ -532,31 +365,6 @@
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-purple-400/15 border border-purple-300/25 items-center justify-center text-purple-300 shrink-0">
                     <i class="fa-solid fa-users text-xs"></i>
                 </div>
-            </div>
-        </div>
-
-        <!-- แถบไอดีที่ขายออกแล้วเลื่อนอัตโนมัติ (เหนือหมวดหมู่เกม) -->
-        <div id="soldMarqueeBox" class="w-full rounded-2xl border border-sky-300/60 bg-gradient-to-r from-sky-100 via-white to-sky-100 shadow-sm mb-2.5 overflow-hidden flex items-center">
-            <div class="bg-sky-600 text-white text-[10px] sm:text-xs font-extrabold px-3 py-2 shrink-0 flex items-center gap-1.5">
-                <i class="fa-solid fa-bolt"></i>
-                <span>ขายแล้ว</span>
-            </div>
-            <div class="overflow-hidden flex-1 py-1.5">
-                <div id="soldMarqueeTrack" class="flex items-center gap-4 whitespace-nowrap animate-pnw-marquee text-[11px] sm:text-xs font-bold text-sky-950 px-3">
-                    <span class="text-sky-700/80">กำลังโหลดรายการไอดีที่ขายออกล่าสุด...</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- กล่องลดราคาช่วงเทศกาล + นับถอยหลัง (เห็นทุกคน เหนือหมวดหมู่เกม) -->
-        <div id="homeFestivalSaleBox" class="w-full rounded-2xl border border-rose-300/70 bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 shadow-sm mb-3 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="bg-rose-600 text-white text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0">ลดราคาช่วงเทศกาล</span>
-                <span id="homeFestTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">โปรโมชันพิเศษเวลาจำกัด</span>
-            </div>
-            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-rose-700 shrink-0">
-                <i class="fa-regular fa-clock"></i>
-                <span id="homeFestCountdown" class="font-mono bg-white/95 border border-rose-200 px-2.5 py-0.5 rounded-lg">00:00:00:00</span>
             </div>
         </div>
 
@@ -775,6 +583,42 @@
                 <i class="fa-solid fa-screwdriver-wrench"></i>
                 <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
             </button>
+
+            <!-- ธีมเทศกาล (ไทย / สากล / ญี่ปุ่น) -->
+            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-[11px] font-bold text-sky-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-sky-600"></i>
+                        <span>ธีมและของแต่งเทศกาล</span>
+                    </p>
+                    <span id="activeFestivalBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-200 text-sky-950">ปกติ</span>
+                </div>
+                <select id="festivalThemeSelect" onchange="setFestivalTheme(this.value)" class="w-full rounded-xl p-2 text-xs font-bold">
+                    <option value="auto">อัตโนมัติตามปฏิทิน</option>
+                    <option value="none">ปกติ (ไม่ใช้ธีมเทศกาล)</option>
+                    <optgroup label="🇹🇭 เทศกาลไทย">
+                        <option value="songkran">สงกรานต์ (Songkran)</option>
+                        <option value="loykrathong">ลอยกระทง (Loy Krathong)</option>
+                        <option value="thai_new_year">ปีใหม่ไทย</option>
+                        <option value="visakha">วันวิสาขบูชา / เข้าพรรษา</option>
+                    </optgroup>
+                    <optgroup label="🌍 เทศกาลสากล">
+                        <option value="new_year">ปีใหม่สากล (New Year)</option>
+                        <option value="valentine">วาเลนไทน์ (Valentine)</option>
+                        <option value="easter">อีสเตอร์ (Easter)</option>
+                        <option value="halloween">ฮาโลวีน (Halloween)</option>
+                        <option value="christmas">คริสต์มาส (Christmas)</option>
+                    </optgroup>
+                    <optgroup label="🇯🇵 เทศกาลญี่ปุ่น">
+                        <option value="shogatsu">โชกัตสึ / ปีใหม่ญี่ปุ่น</option>
+                        <option value="hinamatsuri">ฮินะมัตสึริ (เทศกาลตุ๊กตา)</option>
+                        <option value="sakura">ซากุระ / ฮานามิ</option>
+                        <option value="tanabata">ทานาบาตะ</option>
+                        <option value="obon">โอบ้ง (Obon)</option>
+                        <option value="tsukimi">สึคิมิ / ชมจันทร์</option>
+                    </optgroup>
+                </select>
+            </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
                 <p data-i18n="viewSizeLabel" class="text-[11px] font-bold text-sky-200/80">ขนาดหน้าจอแสดงผล</p>
@@ -1074,61 +918,6 @@
             <p class="text-[11px] text-sky-200/70 mb-4">กดเลือกกล่องหมวดหมู่ด้านล่างเพื่อเปิดใช้งาน</p>
 
             <div class="space-y-2.5">
-                <div class="bg-slate-950/70 rounded-2xl border border-rose-300/35 overflow-hidden">
-                    <button type="button" onclick="toggleAdminBox('festival')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
-                        <span class="font-bold text-xs text-rose-200 flex items-center gap-2">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> ตั้งค่าเทศกาล / ลดราคา / เวลานับถอยหลัง (แอดมิน)
-                        </span>
-                        <i id="admin-arrow-festival" class="fa-solid fa-chevron-down text-xs text-rose-200 transition-transform"></i>
-                    </button>
-                    <div id="admin-box-festival" class="hidden p-3.5 border-t border-sky-200/15 space-y-2.5">
-                        <div class="flex items-center justify-between bg-slate-900/90 border border-sky-200/25 rounded-xl px-3 py-2">
-                            <div>
-                                <p class="text-[11px] font-bold text-sky-50">เปิด/ปิด ระบบเทศกาลและลดราคาหน้าร้าน</p>
-                                <p id="adminFestCalendarInfo" class="text-[10px] text-sky-300">ปฏิทินวันนี้: กำลังตรวจสอบ...</p>
-                            </div>
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input id="adminFestEnabledToggle" type="checkbox" checked onchange="toggleFestivalEnabledAdmin(this.checked)" class="w-4 h-4 accent-rose-500 rounded">
-                                <span id="adminFestEnabledLabel" class="text-[11px] font-extrabold text-emerald-300">เปิดใช้งาน</span>
-                            </label>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <div>
-                                <label class="block text-[10px] text-sky-200/80 mb-1">เลือกธีมเทศกาล</label>
-                                <select id="festivalThemeSelect" onchange="setFestivalTheme(this.value)" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
-                                    <option value="auto">อัตโนมัติตามปฏิทิน</option>
-                                    <option value="none">ปกติ (ไม่ใช้เทศกาล)</option>
-                                    <option value="christmas">คริสต์มาส (หิมะตก + ต้นคริสต์มาส)</option>
-                                    <option value="new_year">ปีใหม่ (พลุกระจาย + ดวงดาว)</option>
-                                    <option value="chinese_new_year">ตรุษจีน (ประทัด + โคมแดง)</option>
-                                    <option value="songkran">สงกรานต์ (น้ำกระจาย + แป้ง)</option>
-                                    <option value="loykrathong">ลอยกระทง (กระทง + แสงจันทร์)</option>
-                                    <option value="halloween">ฮาโลวีน (ค้างคาว + ใยแมงมุม + ฟักทอง)</option>
-                                    <option value="valentine">วาเลนไทน์ (หัวใจลอย + กุหลาบ)</option>
-                                    <option value="sakura">ซากุระ / ฮานามิ (กลีบซากุระร่วง)</option>
-                                    <option value="summer">Mid-year / Summer Sale (แดด + คลื่น)</option>
-                                    <option value="anniversary">วันครบรอบร้าน (พลุฉลอง)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[10px] text-sky-200/80 mb-1">เปอร์เซ็นต์ลดราคาเทศกาล (%)</label>
-                                <input id="adminPromoDiscountInput" type="number" min="0" max="90" placeholder="เช่น 10, 15, 20 (0 = ไม่ลด)" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] text-sky-200/80 mb-1">ข้อความป้ายลดราคา</label>
-                                <input id="adminPromoTitleInput" type="text" placeholder="เช่น ลด 20% ฉลองเทศกาล" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] text-sky-200/80 mb-1">วัน-เวลาสิ้นสุดโปรโมชัน (นับถอยหลัง)</label>
-                                <input id="adminPromoEndInput" type="datetime-local" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="saveFestivalPromoSettings()" class="flex-1 bg-rose-500 hover:bg-rose-400 text-white font-bold py-2 rounded-xl text-xs shadow">บันทึกการตั้งค่าเทศกาล</button>
-                            <button type="button" onclick="syncFestivalFromCalendarAdmin()" class="bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 py-2 rounded-xl text-xs shadow">อิงปฏิทินอัตโนมัติ</button>
-                        </div>
-                    </div>
-                </div>
                 <div class="bg-slate-950/70 rounded-2xl border border-sky-200/20 overflow-hidden">
                     <button type="button" onclick="toggleAdminBox('promos')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
                         <span class="font-bold text-xs text-amber-200 flex items-center gap-2">
@@ -3766,7 +3555,7 @@
                     }
                     if (settingsActions) {
                         settingsActions.innerHTML = `
-                            <button onclick="handleLogout()" class="w-full bg-red-600 hover:bg-red-700 border border-red-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow">
+                            <button onclick="handleLogout()" class="w-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold py-2.5 rounded-xl text-xs transition">
                                 <i class="fa-solid fa-right-from-bracket mr-1.5"></i> ${t('logout')}
                             </button>
                         `;
@@ -5479,187 +5268,7 @@
                 return { pref, key, meta: FESTIVALS[key] || null };
             };
 
-
-            // Admin-only festival switching helper
-            window.isFestivalAdmin = function() {
-                return (typeof isCurrentUserAdmin === 'function') ? isCurrentUserAdmin() : false;
-            };
-
-            // Snow & Fireworks Canvas Engine
-            let festAnimId = null;
-            let festParticles = [];
-            let festFireworks = [];
-            let festActiveMode = 'none';
-
-            function stopFestivalEffects() {
-                if (festAnimId) {
-                    cancelAnimationFrame(festAnimId);
-                    festAnimId = null;
-                }
-                const c = document.getElementById('festivalEffectCanvas');
-                if (c) {
-                    const ctx = c.getContext('2d');
-                    ctx.clearRect(0, 0, c.width, c.height);
-                }
-                const propsEl = document.getElementById('festivalCornerProps');
-                if (propsEl) {
-                    propsEl.classList.add('hidden');
-                    propsEl.innerHTML = '';
-                }
-                festParticles = [];
-                festFireworks = [];
-                festActiveMode = 'none';
-            }
-
-            function renderFestivalCornerProps(key) {
-                const propsEl = document.getElementById('festivalCornerProps');
-                if (!propsEl) return;
-                const propMap = {
-                    christmas: ['🎄', '🍬', '🎁'],
-                    new_year: ['🎆', '✨', '🥂'],
-                    shogatsu: ['🎍', '✨', '🧧'],
-                    songkran: ['💦', '🌺', '🪣'],
-                    loykrathong: ['🏮', '🪷', '✨'],
-                    valentine: ['💖', '🌹', '💝'],
-                    halloween: ['🎃', '🦇', '👻'],
-                    sakura: ['🌸', '🍡', '🌸']
-                };
-                const list = propMap[key];
-                if (!list) {
-                    propsEl.classList.add('hidden');
-                    propsEl.innerHTML = '';
-                    return;
-                }
-                propsEl.innerHTML = `
-                    <span class="fest-prop-item fest-prop-tl">${list[0]}</span>
-                    <span class="fest-prop-item fest-prop-tr">${list[1]}</span>
-                    <span class="fest-prop-item fest-prop-bl">${list[2]}</span>
-                `;
-                propsEl.classList.remove('hidden');
-            }
-
-            function startFestivalEffects(key) {
-                stopFestivalEffects();
-                renderFestivalCornerProps(key);
-                const c = document.getElementById('festivalEffectCanvas');
-                if (!c) return;
-                const ctx = c.getContext('2d');
-
-                function resizeCanvas() {
-                    c.width = window.innerWidth;
-                    c.height = window.innerHeight;
-                }
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas, { once: true });
-
-                if (key === 'christmas') {
-                    festActiveMode = 'snow';
-                    const count = Math.min(48, Math.floor(window.innerWidth / 22));
-                    festParticles = Array.from({ length: count }, () => ({
-                        x: Math.random() * c.width,
-                        y: Math.random() * c.height,
-                        r: Math.random() * 4.5 + 2.5,
-                        vy: Math.random() * 1.1 + 0.5,
-                        vx: Math.random() * 0.6 - 0.3,
-                        alpha: Math.random() * 0.5 + 0.45
-                    }));
-                    const loop = () => {
-                        if (festActiveMode !== 'snow') return;
-                        ctx.clearRect(0, 0, c.width, c.height);
-                        for (const p of festParticles) {
-                            p.y += p.vy;
-                            p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
-                            if (p.y > c.height + 10) { p.y = -10; p.x = Math.random() * c.width; }
-                            if (p.x > c.width + 10) p.x = -10;
-                            if (p.x < -10) p.x = c.width + 10;
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                            ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-                            ctx.shadowColor = 'rgba(186, 230, 253, 0.9)';
-                            ctx.shadowBlur = 8;
-                            ctx.fill();
-                        }
-                        ctx.shadowBlur = 0;
-                        festAnimId = requestAnimationFrame(loop);
-                    };
-                    loop();
-                } else if (key === 'new_year' || key === 'shogatsu') {
-                    festActiveMode = 'fireworks';
-                    const colors = ['#f43f5e', '#f59e0b', '#38bdf8', '#a855f7', '#10b981', '#fde047'];
-                    function spawnBurst() {
-                        const cx = Math.random() * c.width * 0.8 + c.width * 0.1;
-                        const cy = Math.random() * c.height * 0.45 + c.height * 0.08;
-                        const color = colors[Math.floor(Math.random() * colors.length)];
-                        for (let i = 0; i < 24; i++) {
-                            const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.2);
-                            const speed = Math.random() * 2.8 + 1.2;
-                            festFireworks.push({
-                                x: cx, y: cy,
-                                vx: Math.cos(angle) * speed,
-                                vy: Math.sin(angle) * speed,
-                                life: 1,
-                                color
-                            });
-                        }
-                    }
-                    let tick = 0;
-                    const loop = () => {
-                        if (festActiveMode !== 'fireworks') return;
-                        ctx.clearRect(0, 0, c.width, c.height);
-                        tick++;
-                        if (tick % 65 === 0) spawnBurst();
-                        for (let i = festFireworks.length - 1; i >= 0; i--) {
-                            const p = festFireworks[i];
-                            p.x += p.vx;
-                            p.y += p.vy;
-                            p.vy += 0.04;
-                            p.life -= 0.018;
-                            if (p.life <= 0) { festFireworks.splice(i, 1); continue; }
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-                            ctx.fillStyle = p.color;
-                            ctx.globalAlpha = Math.max(0, p.life);
-                            ctx.fill();
-                        }
-                        ctx.globalAlpha = 1;
-                        festAnimId = requestAnimationFrame(loop);
-                    };
-                    spawnBurst();
-                    loop();
-                } else if (key === 'sakura') {
-                    festActiveMode = 'sakura';
-                    const count = Math.min(36, Math.floor(window.innerWidth / 28));
-                    festParticles = Array.from({ length: count }, () => ({
-                        x: Math.random() * c.width,
-                        y: Math.random() * c.height,
-                        r: Math.random() * 4 + 3,
-                        vy: Math.random() * 1.0 + 0.4,
-                        vx: Math.random() * 0.8 + 0.2
-                    }));
-                    const loop = () => {
-                        if (festActiveMode !== 'sakura') return;
-                        ctx.clearRect(0, 0, c.width, c.height);
-                        for (const p of festParticles) {
-                            p.y += p.vy;
-                            p.x += p.vx + Math.sin(p.y * 0.02) * 0.4;
-                            if (p.y > c.height + 10) { p.y = -10; p.x = Math.random() * c.width; }
-                            if (p.x > c.width + 10) p.x = -10;
-                            ctx.beginPath();
-                            ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, p.y * 0.02, 0, Math.PI * 2);
-                            ctx.fillStyle = 'rgba(244, 114, 182, 0.72)';
-                            ctx.fill();
-                        }
-                        festAnimId = requestAnimationFrame(loop);
-                    };
-                    loop();
-                }
-            }
-
-            window.setFestivalTheme = function(pref, bypassAdminCheck = false) {
-                if (!bypassAdminCheck && typeof isCurrentUserAdmin === 'function' && auth.currentUser && !isCurrentUserAdmin()) {
-                    alert('เฉพาะแอดมินเท่านั้นที่สามารถเปลี่ยนธีมเทศกาลได้ครับ');
-                    return;
-                }
+            window.setFestivalTheme = function(pref) {
                 localStorage.setItem('pnw_festival_theme', pref || 'auto');
                 const sel = document.getElementById('festivalThemeSelect');
                 if (sel && sel.value !== pref) sel.value = pref;
@@ -5681,12 +5290,10 @@
                     if (tag) tag.innerText = meta.sale;
                     if (banner) banner.classList.remove('hidden');
                     if (badge) badge.innerText = `${meta.emoji} ${meta.name}`;
-                    startFestivalEffects(key);
                 } else {
                     document.documentElement.style.setProperty('--fest-border', 'rgba(14, 165, 233, 0.35)');
                     if (banner) banner.classList.add('hidden');
                     if (badge) badge.innerText = pref === 'auto' ? 'ปกติ (Auto)' : 'ปกติ';
-                    stopFestivalEffects();
                 }
                 if (typeof window.refreshStoreDisplay === 'function') {
                     window.refreshStoreDisplay();
@@ -5707,510 +5314,10 @@
                 const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
                 const sel = document.getElementById('festivalThemeSelect');
                 if (sel) sel.value = pref;
-                window.setFestivalTheme(pref, true);
+                window.setFestivalTheme(pref);
             });
         })();
     </script>
-
-
-    <script>
-    (function() {
-        const FEST_BG_MAP = {
-            christmas: '1000015337.jpg',
-            new_year: '1000015338.jpg',
-            chinese_new_year: '1000015339.jpg',
-            songkran: '1000015340.jpg'
-        };
-
-        window.saveFestivalPromoSettings = function() {
-            const title = document.getElementById('adminPromoTitleInput')?.value.trim() || 'ลดราคาช่วงเทศกาล';
-            const endVal = document.getElementById('adminPromoEndInput')?.value;
-            localStorage.setItem('pnw_promo_title', title);
-            if (endVal) localStorage.setItem('pnw_promo_end', new Date(endVal).toISOString());
-            alert('บันทึกการตั้งค่าเทศกาลเรียบร้อยแล้ว');
-            updateFestivalCountdown();
-        };
-
-        function getRemainingParts() {
-            const savedEnd = localStorage.getItem('pnw_promo_end');
-            const target = savedEnd ? new Date(savedEnd).getTime() : (Date.now() + 3 * 24 * 60 * 60 * 1000);
-            const diff = Math.max(0, target - Date.now());
-            const d = Math.floor(diff / 86400000);
-            const h = Math.floor((diff % 86400000) / 3600000);
-            const m = Math.floor((diff % 3600000) / 60000);
-            const s = Math.floor((diff % 60000) / 1000);
-            return {
-                d: String(d).padStart(2, '0'),
-                h: String(h).padStart(2, '0'),
-                m: String(m).padStart(2, '0'),
-                s: String(s).padStart(2, '0'),
-                text: `${d}ว ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-            };
-        }
-
-        function updateFestivalCountdown() {
-            const titleEl = document.getElementById('festPromoTitle');
-            if (titleEl) titleEl.textContent = localStorage.getItem('pnw_promo_title') || 'ลดราคาช่วงเทศกาล';
-            const t = getRemainingParts();
-            const dEl = document.getElementById('cdDays');
-            const hEl = document.getElementById('cdHours');
-            const mEl = document.getElementById('cdMins');
-            const sEl = document.getElementById('cdSecs');
-            if (dEl) dEl.textContent = t.d;
-            if (hEl) hEl.textContent = t.h;
-            if (mEl) mEl.textContent = t.m;
-            if (sEl) sEl.textContent = t.s;
-            document.querySelectorAll('.js-card-fest-timer').forEach(el => el.textContent = t.text);
-        }
-
-        function applyFestivalBgImage(key) {
-            const layer = document.getElementById('festivalBgLayer');
-            if (!layer) return;
-            const img = FEST_BG_MAP[key];
-            layer.style.backgroundImage = img ? `url('${img}')` : 'none';
-        }
-
-        // Wrap existing setFestivalTheme to also update animated background image
-        const origSetFest = window.setFestivalTheme;
-        window.setFestivalTheme = function(pref, bypassAdminCheck) {
-            if (typeof origSetFest === 'function') origSetFest(pref, bypassAdminCheck);
-            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
-            applyFestivalBgImage(active.key || pref);
-            updateFestivalCountdown();
-        };
-
-        // Override badge HTML to remove sticker emoji and show live countdown timer
-        window.getFestivalSaleBadgeHtml = function(item) {
-            const { meta } = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { meta: null };
-            const pct = Number(item?.festivalSalePercent ?? item?.salePercent ?? 0) || 0;
-            const customLabel = String(item?.festivalBadge || item?.festivalLabel || '').trim();
-            if (!customLabel && !pct && !meta) return '';
-            const label = customLabel || (meta ? meta.sale : 'ลดเทศกาล');
-            const pctText = pct > 0 ? ` -${pct}%` : '';
-            const t = getRemainingParts();
-            return `<span class="fest-sale-badge px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold inline-flex items-center gap-1">${label}${pctText} · <span class="js-card-fest-timer">${t.text}</span></span>`;
-        };
-
-        setInterval(updateFestivalCountdown, 1000);
-        window.addEventListener('DOMContentLoaded', () => {
-            const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
-            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
-            applyFestivalBgImage(active.key || pref);
-            updateFestivalCountdown();
-        });
-    })();
-    </script>
-
-
-    <script>
-(function initUnifiedPnwEngine() {
-    const CALENDAR_FESTIVALS = {
-        new_year:         { name: 'สวัสดีปีใหม่',       sale: 'New Year Sale',  emoji: '🎆', defaultDiscount: 15, particles: 'fireworks', props: ['🎆', '🥂', '✨'], bg: 'linear-gradient(155deg, #e0f2fe 0%, #e0e7ff 55%, #fef9c3 100%)' },
-        chinese_new_year: { name: 'เทศกาลตรุษจีน',       sale: 'อั่งเปา Sale',    emoji: '🧧', defaultDiscount: 12, particles: 'lantern',   props: ['🏮', '🧧', '✨'], bg: 'linear-gradient(155deg, #fef2f2 0%, #fffbeb 55%, #fee2e2 100%)' },
-        valentine:        { name: 'เทศกาลวาเลนไทน์',     sale: 'Love Sale',      emoji: '💘', defaultDiscount: 10, particles: 'sakura',    props: ['💘', '🌹', '✨'], bg: 'linear-gradient(155deg, #ffe4e6 0%, #fbcfe8 55%, #f0f9ff 100%)' },
-        sakura:           { name: 'เทศกาลซากุระ',        sale: 'Sakura Sale',    emoji: '🌸', defaultDiscount: 10, particles: 'sakura',    props: ['🌸', '🍡', '✨'], bg: 'linear-gradient(155deg, #fdf2f8 0%, #fbcfe8 55%, #e0f2fe 100%)' },
-        songkran:         { name: 'เทศกาลสงกรานต์',      sale: 'ลดสงกรานต์',     emoji: '💦', defaultDiscount: 15, particles: 'splash',    props: ['💦', '🌺', '💧'], bg: 'linear-gradient(155deg, #ecfeff 0%, #bae6fd 55%, #f0f9ff 100%)' },
-        summer:           { name: 'Summer Sale',         sale: 'Summer Sale',    emoji: '☀️', defaultDiscount: 10, particles: 'splash',    props: ['☀️', '🏖️', '🌊'], bg: 'linear-gradient(155deg, #fef9c3 0%, #e0f2fe 55%, #bae6fd 100%)' },
-        loykrathong:      { name: 'เทศกาลลอยกระทง',     sale: 'โปรลอยกระทง',    emoji: '🏮', defaultDiscount: 12, particles: 'lantern',   props: ['🏮', '🪷', '🌕'], bg: 'linear-gradient(155deg, #fef3c7 0%, #fde68a 55%, #e0f2fe 100%)' },
-        halloween:        { name: 'เทศกาลฮาโลวีน',      sale: 'Spooky Sale',    emoji: '🎃', defaultDiscount: 15, particles: 'bats',      props: ['🎃', '🦇', '🕸️'], bg: 'linear-gradient(155deg, #ffedd5 0%, #fed7aa 55%, #e2e8f0 100%)' },
-        christmas:        { name: 'เทศกาลคริสต์มาส',    sale: 'Xmas Sale',      emoji: '🎄', defaultDiscount: 15, particles: 'snow',      props: ['🎄', '❄️', '🎁'], bg: 'linear-gradient(155deg, #dcfce7 0%, #e0f2fe 55%, #fef2f2 100%)' },
-        anniversary:      { name: 'วันครบรอบร้าน',       sale: 'Birthday Sale',  emoji: '🎂', defaultDiscount: 20, particles: 'fireworks', props: ['🎂', '🎉', '✨'], bg: 'linear-gradient(155deg, #fdf2f8 0%, #fef9c3 55%, #e0f2fe 100%)' }
-    };
-
-    const FEST_BG_IMAGES = {
-        christmas: '1000015337.jpg',
-        new_year: '1000015338.jpg',
-        chinese_new_year: '1000015339.jpg',
-        songkran: '1000015340.jpg'
-    };
-
-    let festConfig = {
-        enabled: true,
-        theme: 'auto',
-        title: '',
-        discountPercent: 0,
-        endAt: null
-    };
-
-    let animFrameId = null;
-    let particles = [];
-    let lastMode = 'none';
-    let lastRenderedSoldKey = '';
-
-    function detectCalendarFestivalKey(dateObj = new Date()) {
-        const m = dateObj.getMonth() + 1;
-        const d = dateObj.getDate();
-        if (m === 12 && d >= 20) return 'christmas';
-        if (m === 1 && d <= 7) return 'new_year';
-        if (m === 2 && d >= 1 && d <= 18) return 'chinese_new_year';
-        if (m === 4 && d >= 10 && d <= 18) return 'songkran';
-        if (m === 3 || (m === 4 && d < 10)) return 'sakura';
-        if (m === 5 || m === 6 || m === 7) return 'summer';
-        if (m === 10 && d >= 20) return 'halloween';
-        if (m === 11 && d >= 1 && d <= 20) return 'loykrathong';
-        return 'christmas';
-    }
-
-    function isPromoExpired() {
-        if (!festConfig.endAt) return false;
-        const endMs = typeof festConfig.endAt === 'number' ? festConfig.endAt : new Date(festConfig.endAt).getTime();
-        if (!Number.isFinite(endMs) || endMs <= 0) return false;
-        return Date.now() >= endMs;
-    }
-
-    function getResolvedFestival() {
-        const calKey = detectCalendarFestivalKey();
-        const calMeta = CALENDAR_FESTIVALS[calKey] || CALENDAR_FESTIVALS.christmas;
-        if (!festConfig.enabled || festConfig.theme === 'none') {
-            return { active: false, key: 'none', meta: null, calKey, calMeta, discountPercent: 0 };
-        }
-        const key = (festConfig.theme === 'auto' || !CALENDAR_FESTIVALS[festConfig.theme]) ? calKey : festConfig.theme;
-        const meta = CALENDAR_FESTIVALS[key] || calMeta;
-        const discountPercent = isPromoExpired() ? 0 : Math.max(0, Math.min(90, Number(festConfig.discountPercent) || 0));
-        return { active: true, key, meta, calKey, calMeta, discountPercent };
-    }
-
-    function formatSoldTime(ts) {
-        if (!ts) return '';
-        let ms = 0;
-        if (typeof ts.toMillis === 'function') ms = ts.toMillis();
-        else if (typeof ts.seconds === 'number') ms = ts.seconds * 1000;
-        else if (typeof ts === 'number') ms = ts;
-        else if (typeof ts === 'string') ms = new Date(ts).getTime();
-        if (!ms) return '';
-        try {
-            return new Date(ms).toLocaleString('th-TH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-        } catch (_) { return ''; }
-    }
-
-    function renderSoldMarqueeFromOrders(orders) {
-        const track = document.getElementById('soldMarqueeTrack');
-        if (!track) return;
-        const valid = (Array.isArray(orders) ? orders : [])
-            .filter(o => o && o.type !== 'gacha')
-            .sort((a, b) => {
-                const ta = a.createdAt?.toMillis?.() || (a.createdAt?.seconds ? a.createdAt.seconds * 1000 : 0);
-                const tb = b.createdAt?.toMillis?.() || (b.createdAt?.seconds ? b.createdAt.seconds * 1000 : 0);
-                return tb - ta;
-            })
-            .slice(0, 12);
-
-        if (valid.length === 0) {
-            track.innerHTML = `<span class="text-sky-800/80">ยังไม่มีรายการไอดีที่ขายออกล่าสุด</span>`;
-            return;
-        }
-
-        const sig = valid.map(o => `${o.id || ''}:${o.productTitle || o.title || ''}:${o.createdAt?.seconds || ''}`).join('|');
-        if (sig === lastRenderedSoldKey) return;
-        lastRenderedSoldKey = sig;
-
-        const itemsHtml = valid.map(o => {
-            const title = (typeof window.translateDynamicText === 'function')
-                ? window.translateDynamicText(o.productTitle || o.title || 'ไอดีเกม')
-                : (o.productTitle || o.title || 'ไอดีเกม');
-            const imgs = (typeof getOrderImages === 'function') ? getOrderImages(o) : [];
-            const thumb = imgs[0] || '1797070975816.jpg';
-            const timeStr = formatSoldTime(o.createdAt);
-            const price = Number(o.finalPrice ?? o.price ?? 0) || 0;
-            return `
-                <span class="inline-flex items-center gap-2 bg-white/95 border border-sky-200 rounded-full px-2.5 py-1 shadow-xs">
-                    <img src="${thumb}" alt="" class="w-5 h-5 rounded-full object-cover border border-sky-300 shrink-0" onerror="this.src='1797070975816.jpg'">
-                    <span class="text-sky-950 font-extrabold truncate max-w-[180px]">${title}</span>
-                    ${price > 0 ? `<span class="text-emerald-700 font-bold">${price}฿</span>` : ''}
-                    ${timeStr ? `<span class="text-[10px] text-slate-500 font-medium">${timeStr}</span>` : ''}
-                    <span class="bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 rounded-full">ขายแล้ว</span>
-                </span>
-            `;
-        }).join('');
-        track.innerHTML = itemsHtml + itemsHtml;
-    }
-
-    function stopParticles() {
-        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
-        const c = document.getElementById('festivalEffectCanvas');
-        if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
-        particles = [];
-        lastMode = 'none';
-    }
-
-    function startParticles(mode) {
-        const c = document.getElementById('festivalEffectCanvas');
-        if (!c) return;
-        const ctx = c.getContext('2d');
-        c.width = window.innerWidth;
-        c.height = window.innerHeight;
-        const count = Math.min(42, Math.floor(window.innerWidth / 26));
-        const palette = mode === 'fireworks' ? ['#f43f5e', '#f59e0b', '#38bdf8', '#a855f7', '#22c55e']
-            : mode === 'lantern' ? ['#fb923c', '#fde047', '#f97316']
-            : mode === 'sakura' ? ['#f472b6', '#fbcfe8', '#fda4af']
-            : mode === 'splash' ? ['#38bdf8', '#bae6fd', '#06b6d4']
-            : ['#ffffff', '#e0f2fe'];
-
-        particles = Array.from({ length: count }, () => ({
-            x: Math.random() * c.width,
-            y: Math.random() * c.height,
-            r: mode === 'lantern' ? (Math.random() * 5 + 3) : (Math.random() * 3.8 + 1.8),
-            vx: (Math.random() - 0.5) * (mode === 'fireworks' ? 2.4 : 0.9),
-            vy: mode === 'lantern' ? -(Math.random() * 0.9 + 0.35) : (Math.random() * 1.4 + 0.55),
-            alpha: Math.random() * 0.5 + 0.35,
-            color: palette[Math.floor(Math.random() * palette.length)]
-        }));
-
-        if (animFrameId) cancelAnimationFrame(animFrameId);
-        const loop = () => {
-            ctx.clearRect(0, 0, c.width, c.height);
-            for (const p of particles) {
-                p.x += p.vx + Math.sin(p.y * 0.015) * 0.25;
-                p.y += p.vy;
-                if (p.y > c.height + 16) { p.y = -16; p.x = Math.random() * c.width; }
-                if (p.y < -16) { p.y = c.height + 16; p.x = Math.random() * c.width; }
-                if (p.x > c.width + 16) p.x = -16;
-                if (p.x < -16) p.x = c.width + 16;
-                ctx.save();
-                ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                if (mode === 'sakura') ctx.ellipse(p.x, p.y, p.r * 1.3, p.r * 0.7, p.y * 0.03, 0, Math.PI * 2);
-                else ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-            animFrameId = requestAnimationFrame(loop);
-        };
-        loop();
-    }
-
-    function applyFestivalVisuals() {
-        const resolved = getResolvedFestival();
-        const bgLayer = document.getElementById('festivalBgLayer');
-        const overlayProps = document.getElementById('festivalOverlayProps');
-        const homeBox = document.getElementById('homeFestivalSaleBox');
-        const homeTitle = document.getElementById('homeFestTitle');
-        const calInfo = document.getElementById('adminFestCalendarInfo');
-        const toggleEl = document.getElementById('adminFestEnabledToggle');
-        const toggleLabel = document.getElementById('adminFestEnabledLabel');
-
-        if (calInfo) calInfo.innerText = `ปฏิทินวันนี้: ${resolved.calMeta.emoji} ${resolved.calMeta.name} (${resolved.calMeta.sale})`;
-        if (toggleEl) toggleEl.checked = !!festConfig.enabled;
-        if (toggleLabel) {
-            toggleLabel.innerText = festConfig.enabled ? 'เปิดใช้งาน' : 'ปิดอยู่';
-            toggleLabel.className = festConfig.enabled ? 'text-[11px] font-extrabold text-emerald-300' : 'text-[11px] font-extrabold text-rose-300';
-        }
-
-        if (!resolved.active || !resolved.meta) {
-            if (bgLayer) { bgLayer.style.background = 'transparent'; bgLayer.style.backgroundImage = 'none'; }
-            if (overlayProps) overlayProps.innerHTML = '';
-            if (homeBox) homeBox.classList.add('hidden');
-            stopParticles();
-            return;
-        }
-
-        const { key, meta, discountPercent } = resolved;
-        if (bgLayer) {
-            const img = FEST_BG_IMAGES[key];
-            bgLayer.style.background = meta.bg;
-            bgLayer.style.backgroundImage = img ? `url('${img}')` : 'none';
-            bgLayer.style.backgroundSize = 'cover';
-            bgLayer.style.backgroundPosition = 'center';
-        }
-        if (overlayProps) {
-            overlayProps.innerHTML = `
-                <span class="fest-prop-item fest-prop-tl">${meta.props[0]}</span>
-                <span class="fest-prop-item fest-prop-tr">${meta.props[1]}</span>
-                <span class="fest-prop-item fest-prop-bl">${meta.props[2]}</span>
-            `;
-        }
-        if (homeBox) homeBox.classList.remove('hidden');
-        if (homeTitle) {
-            const customTitle = String(festConfig.title || '').trim();
-            const discText = discountPercent > 0 ? ` ลด ${discountPercent}%` : '';
-            homeTitle.innerText = customTitle || `${meta.emoji} ${meta.name}${discText}`;
-        }
-        if (lastMode !== meta.particles) {
-            lastMode = meta.particles;
-            startParticles(meta.particles);
-        }
-    }
-
-    function updateCountdownOnce() {
-        const el = document.getElementById('homeFestCountdown');
-        if (!el) return;
-        const resolved = getResolvedFestival();
-        if (!resolved.active || !festConfig.endAt) {
-            el.innerText = resolved.active ? 'อิงปฏิทิน' : 'ปิดอยู่';
-            return;
-        }
-        const endMs = typeof festConfig.endAt === 'number' ? festConfig.endAt : new Date(festConfig.endAt).getTime();
-        const diff = Math.max(0, endMs - Date.now());
-        if (diff <= 0) { el.innerText = 'หมดเวลา'; return; }
-        const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        el.innerText = `${d}:${h}:${m}:${s}`;
-    }
-
-    window.getFestivalDiscountPercent = () => getResolvedFestival().discountPercent;
-
-    window.getFestivalSaleBadgeHtml = function(item) {
-        const resolved = getResolvedFestival();
-        if (!resolved.active || !resolved.meta) return '';
-        const itemPct = Number(item?.festivalSalePercent ?? item?.salePercent ?? 0) || 0;
-        const effectivePct = itemPct > 0 ? itemPct : resolved.discountPercent;
-        const label = String(item?.festivalBadge || item?.festivalLabel || '').trim() || resolved.meta.sale;
-        const pctText = effectivePct > 0 ? ` -${effectivePct}%` : '';
-        return `<span class="fest-sale-badge px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold inline-flex items-center gap-1">${resolved.meta.emoji} ${label}${pctText}</span>`;
-    };
-
-    window.setFestivalTheme = function(pref, bypassAdminCheck = false) {
-        if (!bypassAdminCheck && typeof isCurrentUserAdmin === 'function' && auth.currentUser && !isCurrentUserAdmin()) {
-            alert('เฉพาะแอดมินเท่านั้นที่สามารถเปลี่ยนธีมเทศกาลได้ครับ');
-            return;
-        }
-        festConfig.theme = pref || 'auto';
-        localStorage.setItem('pnw_festival_theme', festConfig.theme);
-        const sel = document.getElementById('festivalThemeSelect');
-        if (sel && sel.value !== festConfig.theme) sel.value = festConfig.theme;
-        applyFestivalVisuals();
-        updateCountdownOnce();
-        if (typeof window.refreshStoreDisplay === 'function') window.refreshStoreDisplay();
-    };
-
-    window.toggleFestivalEnabledAdmin = async function(enabled) {
-        if (typeof isCurrentUserAdmin === 'function' && !isCurrentUserAdmin()) { alert('เฉพาะแอดมินเท่านั้น'); return; }
-        festConfig.enabled = !!enabled;
-        applyFestivalVisuals();
-        updateCountdownOnce();
-        try {
-            if (typeof db !== 'undefined') await db.collection('site_config').doc('festival').set({ enabled: festConfig.enabled }, { merge: true });
-        } catch (_) {}
-        if (typeof window.refreshStoreDisplay === 'function') window.refreshStoreDisplay();
-    };
-
-    window.syncFestivalFromCalendarAdmin = function() {
-        const calKey = detectCalendarFestivalKey();
-        const calMeta = CALENDAR_FESTIVALS[calKey] || CALENDAR_FESTIVALS.christmas;
-        festConfig.enabled = true;
-        festConfig.theme = 'auto';
-        festConfig.discountPercent = calMeta.defaultDiscount;
-        festConfig.title = `${calMeta.emoji} ${calMeta.name} ลด ${calMeta.defaultDiscount}%`;
-        const sel = document.getElementById('festivalThemeSelect');
-        const titleInp = document.getElementById('adminPromoTitleInput');
-        const discInp = document.getElementById('adminPromoDiscountInput');
-        if (sel) sel.value = 'auto';
-        if (titleInp) titleInp.value = festConfig.title;
-        if (discInp) discInp.value = festConfig.discountPercent;
-        applyFestivalVisuals();
-        updateCountdownOnce();
-    };
-
-    window.saveFestivalPromoSettings = async function() {
-        if (typeof isCurrentUserAdmin === 'function' && !isCurrentUserAdmin()) {
-            alert('เฉพาะแอดมินเท่านั้นที่บันทึกการตั้งค่าเทศกาลได้ครับ');
-            return;
-        }
-        const enabled = !!document.getElementById('adminFestEnabledToggle')?.checked;
-        const theme = document.getElementById('festivalThemeSelect')?.value || 'auto';
-        const title = document.getElementById('adminPromoTitleInput')?.value.trim() || '';
-        const disc = Math.max(0, Math.min(90, Number(document.getElementById('adminPromoDiscountInput')?.value || 0) || 0));
-        const endVal = document.getElementById('adminPromoEndInput')?.value;
-        const endAt = endVal ? new Date(endVal).toISOString() : null;
-
-        festConfig = { enabled, theme, title, discountPercent: disc, endAt };
-        localStorage.setItem('pnw_festival_theme', theme);
-        localStorage.setItem('pnw_promo_title', title);
-        if (endAt) localStorage.setItem('pnw_promo_end', endAt); else localStorage.removeItem('pnw_promo_end');
-
-        try {
-            if (typeof db !== 'undefined') {
-                await db.collection('site_config').doc('festival').set({
-                    enabled, theme, title, discountPercent: disc, endAt,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
-            }
-        } catch (_) {}
-
-        applyFestivalVisuals();
-        updateCountdownOnce();
-        if (typeof window.refreshStoreDisplay === 'function') window.refreshStoreDisplay();
-        alert('บันทึกการตั้งค่าเทศกาลเรียบร้อยแล้วครับ');
-    };
-
-    function initPublicSoldMarqueeListener() {
-        if (typeof db === 'undefined') return;
-        db.collection('recent_sales').orderBy('createdAt', 'desc').limit(12).onSnapshot((snap) => {
-            const list = [];
-            snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-            if (list.length > 0) renderSoldMarqueeFromOrders(list);
-        }, () => {
-            if (Array.isArray(window.allAdminOrders) && window.allAdminOrders.length > 0) {
-                renderSoldMarqueeFromOrders(window.allAdminOrders);
-            }
-        });
-
-        db.collection('site_config').doc('festival').onSnapshot((doc) => {
-            if (!doc.exists) return;
-            const d = doc.data() || {};
-            festConfig = {
-                enabled: d.enabled !== false,
-                theme: d.theme || 'auto',
-                title: d.title || '',
-                discountPercent: Number(d.discountPercent) || 0,
-                endAt: d.endAt || null
-            };
-            const sel = document.getElementById('festivalThemeSelect');
-            const titleInp = document.getElementById('adminPromoTitleInput');
-            const discInp = document.getElementById('adminPromoDiscountInput');
-            const endInp = document.getElementById('adminPromoEndInput');
-            if (sel) sel.value = festConfig.theme;
-            if (titleInp) titleInp.value = festConfig.title;
-            if (discInp) discInp.value = festConfig.discountPercent || '';
-            if (endInp && festConfig.endAt) {
-                try {
-                    const dt = new Date(festConfig.endAt);
-                    if (Number.isFinite(dt.getTime())) {
-                        const pad = n => String(n).padStart(2, '0');
-                        endInp.value = `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-                    }
-                } catch (_) {}
-            }
-            applyFestivalVisuals();
-            updateCountdownOnce();
-            if (typeof window.refreshStoreDisplay === 'function') window.refreshStoreDisplay();
-        }, () => {});
-    }
-
-    const prevRenderAdminOrders = window.renderAdminOrders;
-    window.renderAdminOrders = function(list) {
-        if (typeof prevRenderAdminOrders === 'function') prevRenderAdminOrders(list);
-        if (Array.isArray(list) && list.length > 0 && !lastRenderedSoldKey) {
-            renderSoldMarqueeFromOrders(list);
-        }
-    };
-
-    const prevBuyProduct = window.buyProduct;
-    window.buyProduct = function(productId, price, title) {
-        const pct = window.getFestivalDiscountPercent();
-        const effectivePrice = pct > 0 ? Math.max(1, Math.round((Number(price) * (100 - pct)) / 100)) : Number(price);
-        if (typeof prevBuyProduct === 'function') prevBuyProduct(productId, effectivePrice, title);
-    };
-
-    window.addEventListener('resize', () => {
-        const c = document.getElementById('festivalEffectCanvas');
-        if (c) { c.width = window.innerWidth; c.height = window.innerHeight; }
-    });
-
-    setInterval(updateCountdownOnce, 1000);
-    window.addEventListener('DOMContentLoaded', () => {
-        festConfig.theme = localStorage.getItem('pnw_festival_theme') || 'auto';
-        festConfig.title = localStorage.getItem('pnw_promo_title') || '';
-        festConfig.endAt = localStorage.getItem('pnw_promo_end') || null;
-        applyFestivalVisuals();
-        updateCountdownOnce();
-        initPublicSoldMarqueeListener();
-    });
-})();
-</script>
 
 </body>
 </html>
