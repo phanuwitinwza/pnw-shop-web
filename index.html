@@ -413,7 +413,8 @@
 
     <canvas id="nightSkyCanvas"></canvas>
     <canvas id="festivalEffectCanvas"></canvas>
-    <div id="festivalCornerProps" class="hidden" aria-hidden="true"></div>
+    <div id="festivalBgLayer" aria-hidden="true"></div>
+    <div id="festivalOverlayProps" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true"></div>
 
 
     <!-- Header -->
@@ -426,11 +427,11 @@
                     </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
-                <div class="bg-slate-900/75 border border-sky-200/25 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs flex items-center gap-1 whitespace-nowrap">
-                    <i class="fa-solid fa-wallet text-sky-300 text-[10px] sm:text-xs"></i>
-                    <span id="navBalance" class="font-bold text-sky-50">0.00 ฿</span>
+                <div class="bg-white/95 border border-sky-300 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+                    <i class="fa-solid fa-wallet text-sky-600 text-[10px] sm:text-xs"></i>
+                    <span id="navBalance" class="font-extrabold text-sky-950">0.00 ฿</span>
                 </div>
-                <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-sky-200/30 text-sky-100 flex items-center justify-center text-xs sm:text-base transition shadow shrink-0">
+                <button onclick="openSettingsModal()" aria-label="ตั้งค่า" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white/95 hover:bg-sky-100 border border-sky-300 text-sky-900 flex items-center justify-center text-xs sm:text-base transition shadow-sm shrink-0">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -478,19 +479,7 @@
     </section>
 
 
-    <!-- Festival Theme Banner -->
-    <div id="festivalBanner" class="hidden max-w-7xl mx-auto px-2.5 sm:px-4 mt-2 w-full">
-        <div id="festivalBannerInner" class="rounded-2xl px-4 py-2.5 border flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs sm:text-sm font-bold">
-            <div class="flex items-center gap-2 min-w-0">
-                <span id="festivalEmoji" class="text-lg">🎉</span>
-                <span id="festivalTitle" class="truncate">เทศกาล</span>
-                <span id="festivalTag" class="hidden sm:inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900 font-extrabold">โปรโมชันเทศกาล</span>
-            </div>
-            <button type="button" onclick="openSettingsModal()" class="text-[11px] px-2.5 py-1 rounded-xl bg-white/85 hover:bg-white text-slate-900 font-bold transition shrink-0">
-                เปลี่ยนธีมเทศกาล
-            </button>
-        </div>
-    </div>
+    
 
     <!-- Main Content (หน้าหลัก) -->
     <main id="mainStorefrontView" class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
@@ -543,6 +532,36 @@
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-purple-400/15 border border-purple-300/25 items-center justify-center text-purple-300 shrink-0">
                     <i class="fa-solid fa-users text-xs"></i>
                 </div>
+            </div>
+        </div>
+
+        <!-- แถบไอดีที่ขายออกแล้วเลื่อนอัตโนมัติ (เหนือหมวดหมู่เกม) -->
+        <div id="soldMarqueeBox" class="w-full rounded-2xl border border-sky-300/60 bg-gradient-to-r from-sky-100 via-white to-sky-100 shadow-sm mb-2.5 overflow-hidden flex items-center">
+            <div class="bg-sky-600 text-white text-[10px] sm:text-xs font-extrabold px-3 py-2 shrink-0 flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt"></i>
+                <span>ขายแล้ว</span>
+            </div>
+            <div class="overflow-hidden flex-1 py-1.5">
+                <div id="soldMarqueeTrack" class="flex items-center gap-6 whitespace-nowrap animate-pnw-marquee text-[11px] sm:text-xs font-bold text-sky-950 px-3">
+                    <span>RoV แรงค์ Conqueror • ขายแล้ว</span>
+                    <span>OPBR ไอดี EX คู่ • ขายแล้ว</span>
+                    <span>LINE Rangers เกียร์ครบ • ขายแล้ว</span>
+                    <span>RoV สกินลิมิเต็ด • ขายแล้ว</span>
+                    <span>RoV แรงค์ Conqueror • ขายแล้ว</span>
+                    <span>OPBR ไอดี EX คู่ • ขายแล้ว</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- กล่องลดราคาช่วงเทศกาล + นับถอยหลัง (เห็นทุกคน เหนือหมวดหมู่เกม) -->
+        <div id="homeFestivalSaleBox" class="w-full rounded-2xl border border-rose-300/70 bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 shadow-sm mb-3 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="bg-rose-600 text-white text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0">ลดราคาช่วงเทศกาล</span>
+                <span id="homeFestTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">โปรโมชันพิเศษเวลาจำกัด</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-rose-700 shrink-0">
+                <i class="fa-regular fa-clock"></i>
+                <span id="homeFestCountdown" class="font-mono bg-white/95 border border-rose-200 px-2.5 py-0.5 rounded-lg">00:00:00:00</span>
             </div>
         </div>
 
@@ -761,24 +780,6 @@
                 <i class="fa-solid fa-screwdriver-wrench"></i>
                 <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
             </button>
-
-            <!-- กล่องลดราคาช่วงเทศกาล (เห็นทุกคน) -->
-            <div id="festivalCountdownBox" class="rounded-2xl p-3.5 border border-sky-300/60 bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 text-slate-900 shadow-sm">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <p class="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-fire text-rose-500"></i>
-                        <span id="festPromoTitle">ลดราคาช่วงเทศกาล</span>
-                    </p>
-                    <span id="activeFestivalBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500 text-white">กำลังลด</span>
-                </div>
-                <p class="text-[11px] text-slate-700 mb-2">เหลือเวลาอีก</p>
-                <div id="festCountdownTimer" class="grid grid-cols-4 gap-1.5 text-center">
-                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdDays" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">วัน</div></div>
-                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdHours" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">ชม.</div></div>
-                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdMins" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">นาที</div></div>
-                    <div class="bg-white/90 border border-sky-200 rounded-xl py-1.5"><div id="cdSecs" class="text-sm font-extrabold text-sky-700">00</div><div class="text-[9px] text-slate-600">วิ</div></div>
-                </div>
-            </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
                 <p data-i18n="viewSizeLabel" class="text-[11px] font-bold text-sky-200/80">ขนาดหน้าจอแสดงผล</p>
@@ -1078,6 +1079,42 @@
             <p class="text-[11px] text-sky-200/70 mb-4">กดเลือกกล่องหมวดหมู่ด้านล่างเพื่อเปิดใช้งาน</p>
 
             <div class="space-y-2.5">
+                <div class="bg-slate-950/70 rounded-2xl border border-rose-300/35 overflow-hidden">
+                    <button type="button" onclick="toggleAdminBox('festival')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
+                        <span class="font-bold text-xs text-rose-200 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ตั้งค่าเทศกาล / ลดราคา / เวลานับถอยหลัง (แอดมิน)
+                        </span>
+                        <i id="admin-arrow-festival" class="fa-solid fa-chevron-down text-xs text-rose-200 transition-transform"></i>
+                    </button>
+                    <div id="admin-box-festival" class="hidden p-3.5 border-t border-sky-200/15 space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-sky-200/80 mb-1">เลือกธีมเทศกาล</label>
+                                <select id="festivalThemeSelect" onchange="setFestivalTheme(this.value)" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                                    <option value="auto">อัตโนมัติตามวัน</option>
+                                    <option value="none">ปกติ (ไม่ใช้เทศกาล)</option>
+                                    <option value="christmas">คริสต์มาส (หิมะตก + ต้นคริสต์มาส)</option>
+                                    <option value="new_year">ปีใหม่ (พลุกระจาย + ดวงดาว)</option>
+                                    <option value="chinese_new_year">ตรุษจีน (ประทัด + สิงโตเชิด)</option>
+                                    <option value="songkran">สงกรานต์ (น้ำกระจาย + แป้ง)</option>
+                                    <option value="loykrathong">ลอยกระทง (กระทง + แม่น้ำคืน)</option>
+                                    <option value="halloween">ฮาโลวีน (ใยแมงมุม + ฟักทอง)</option>
+                                    <option value="summer">Mid-year / Summer Sale (ร่ม + หาดทราย)</option>
+                                    <option value="anniversary">วันครบรอบร้าน (ฉลองวันเกิดร้าน)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-sky-200/80 mb-1">ข้อความป้ายลดราคา</label>
+                                <input id="adminPromoTitleInput" type="text" placeholder="เช่น ลด 20% ฉลองเทศกาล" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] text-sky-200/80 mb-1">วัน-เวลาสิ้นสุดโปรโมชัน (นับถอยหลัง)</label>
+                                <input id="adminPromoEndInput" type="datetime-local" class="w-full bg-slate-900 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50">
+                            </div>
+                        </div>
+                        <button type="button" onclick="saveFestivalPromoSettings()" class="w-full bg-rose-500 hover:bg-rose-400 text-white font-bold py-2 rounded-xl text-xs shadow">บันทึกการตั้งค่าเทศกาล</button>
+                    </div>
+                </div>
                 <div class="bg-slate-950/70 rounded-2xl border border-sky-200/20 overflow-hidden">
                     <button type="button" onclick="toggleAdminBox('promos')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
                         <span class="font-bold text-xs text-amber-200 flex items-center gap-2">
@@ -5746,6 +5783,213 @@
             const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
             applyFestivalBgImage(active.key || pref);
             updateFestivalCountdown();
+        });
+    })();
+    </script>
+
+
+    <script>
+    (function() {
+        const FEST_CONFIG = {
+            christmas: {
+                name: 'เทศกาลคริสต์มาส',
+                sale: 'ลดคริสต์มาส',
+                bg: 'radial-gradient(circle at 20% 20%, rgba(220,38,38,0.16), transparent 45%), radial-gradient(circle at 80% 15%, rgba(22,163,74,0.18), transparent 45%), linear-gradient(160deg, #eff6ff 0%, #dcfce7 55%, #fef2f2 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-bounce', icon: '🎄' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-pulse', icon: '❄️' }
+                ],
+                mode: 'snow'
+            },
+            new_year: {
+                name: 'วันปีใหม่',
+                sale: 'New Year Sale',
+                bg: 'radial-gradient(circle at 50% 15%, rgba(79,70,229,0.22), transparent 55%), linear-gradient(160deg, #eef2ff 0%, #e0f2fe 55%, #fef9c3 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-pulse', icon: '🎆' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-bounce', icon: '✨' }
+                ],
+                mode: 'fireworks'
+            },
+            chinese_new_year: {
+                name: 'วันตรุษจีน',
+                sale: 'อั่งเปา Sale',
+                bg: 'radial-gradient(circle at 50% 10%, rgba(220,38,38,0.20), transparent 55%), linear-gradient(160deg, #fef2f2 0%, #fffbeb 60%, #fee2e2 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-bounce', icon: '🦁' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-pulse', icon: '🧨' }
+                ],
+                mode: 'fireworks'
+            },
+            songkran: {
+                name: 'วันสงกรานต์',
+                sale: 'ลดสงกรานต์',
+                bg: 'radial-gradient(circle at 50% 15%, rgba(6,182,212,0.22), transparent 55%), linear-gradient(160deg, #ecfeff 0%, #e0f2fe 60%, #f0f9ff 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-bounce', icon: '💦' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-pulse', icon: '🤍' }
+                ],
+                mode: 'splash'
+            },
+            loykrathong: {
+                name: 'วันลอยกระทง',
+                sale: 'โปรลอยกระทง',
+                bg: 'linear-gradient(180deg, #e0f2fe 0%, #bae6fd 55%, #0284c7 100%)',
+                props: [
+                    { cls: 'fixed bottom-4 left-3 sm:left-6 text-3xl sm:text-5xl animate-bounce', icon: '🪷' },
+                    { cls: 'fixed top-20 right-3 sm:right-6 text-3xl sm:text-5xl animate-pulse', icon: '🌕' }
+                ],
+                mode: 'lantern'
+            },
+            halloween: {
+                name: 'ฮาโลวีน',
+                sale: 'Spooky Sale',
+                bg: 'radial-gradient(circle at 50% 15%, rgba(234,88,12,0.20), transparent 55%), linear-gradient(160deg, #fff7ed 0%, #ffedd5 60%, #f1f5f9 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-bounce', icon: '🎃' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-pulse', icon: '🕸️' }
+                ],
+                mode: 'snow'
+            },
+            summer: {
+                name: 'Mid-year / Summer Sale',
+                sale: 'Summer Sale',
+                bg: 'linear-gradient(160deg, #fef9c3 0%, #e0f2fe 55%, #bae6fd 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-bounce', icon: '🏖️' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-pulse', icon: '⛱️' }
+                ],
+                mode: 'splash'
+            },
+            anniversary: {
+                name: 'วันครบรอบร้าน',
+                sale: 'Birthday Sale',
+                bg: 'radial-gradient(circle at 50% 20%, rgba(244,63,94,0.18), transparent 55%), linear-gradient(160deg, #fdf2f8 0%, #fef9c3 55%, #e0f2fe 100%)',
+                props: [
+                    { cls: 'fixed top-20 left-2 sm:left-5 text-3xl sm:text-5xl animate-bounce', icon: '🎂' },
+                    { cls: 'fixed top-20 right-2 sm:right-5 text-3xl sm:text-5xl animate-pulse', icon: '🎉' }
+                ],
+                mode: 'fireworks'
+            }
+        };
+
+        let fgAnim = null;
+        let fgParticles = [];
+
+        function renderFgOverlay(key) {
+            const box = document.getElementById('festivalOverlayProps');
+            const bgLayer = document.getElementById('festivalBgLayer');
+            const cfg = FEST_CONFIG[key];
+            if (bgLayer) {
+                bgLayer.style.background = cfg ? cfg.bg : 'transparent';
+            }
+            if (!box) return;
+            if (!cfg) {
+                box.innerHTML = '';
+                stopFgCanvas();
+                return;
+            }
+            box.innerHTML = cfg.props.map(p => `<div class="${p.cls}">${p.icon}</div>`).join('');
+            startFgCanvas(cfg.mode);
+        }
+
+        function stopFgCanvas() {
+            if (fgAnim) cancelAnimationFrame(fgAnim);
+            fgAnim = null;
+            const c = document.getElementById('festivalEffectCanvas');
+            if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+            fgParticles = [];
+        }
+
+        function startFgCanvas(mode) {
+            stopFgCanvas();
+            const c = document.getElementById('festivalEffectCanvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+            const count = Math.min(45, Math.floor(window.innerWidth / 24));
+            fgParticles = Array.from({ length: count }, () => ({
+                x: Math.random() * c.width,
+                y: Math.random() * c.height,
+                r: Math.random() * 4 + 2,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: mode === 'lantern' ? -(Math.random() * 0.8 + 0.4) : (Math.random() * 1.8 + 0.9),
+                color: mode === 'fireworks' ? ['#f43f5e','#f59e0b','#38bdf8','#a855f7'][Math.floor(Math.random()*4)] : 'rgba(255,255,255,0.85)'
+            }));
+            const tick = () => {
+                ctx.clearRect(0, 0, c.width, c.height);
+                for (const p of fgParticles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y > c.height + 12) { p.y = -12; p.x = Math.random() * c.width; }
+                    if (p.y < -12) { p.y = c.height + 12; p.x = Math.random() * c.width; }
+                    if (p.x > c.width + 12) p.x = -12;
+                    if (p.x < -12) p.x = c.width + 12;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                fgAnim = requestAnimationFrame(tick);
+            };
+            tick();
+        }
+
+        function syncHomeCountdown() {
+            const title = localStorage.getItem('pnw_promo_title') || 'โปรโมชันพิเศษเวลาจำกัด';
+            const endRaw = localStorage.getItem('pnw_promo_end');
+            const target = endRaw ? new Date(endRaw).getTime() : (Date.now() + 3 * 86400000);
+            const diff = Math.max(0, target - Date.now());
+            const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            const txt = `${d}:${h}:${m}:${s}`;
+            const tEl = document.getElementById('homeFestTitle');
+            const cEl = document.getElementById('homeFestCountdown');
+            if (tEl) tEl.textContent = title;
+            if (cEl) cEl.textContent = txt;
+            document.querySelectorAll('.js-card-fest-timer').forEach(el => el.textContent = txt);
+        }
+
+        const prevSetFest = window.setFestivalTheme;
+        window.setFestivalTheme = function(pref, bypassAdminCheck) {
+            if (typeof prevSetFest === 'function') prevSetFest(pref, bypassAdminCheck);
+            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
+            renderFgOverlay(active.key || pref);
+        };
+
+        window.getFestivalSaleBadgeHtml = function(item) {
+            const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
+            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
+            const cfg = FEST_CONFIG[active.key || pref];
+            const pct = Number(item?.festivalSalePercent ?? item?.salePercent ?? 0) || 0;
+            const customLabel = String(item?.festivalBadge || item?.festivalLabel || '').trim();
+            if (!customLabel && !pct && !cfg) return '';
+            const label = customLabel || (cfg ? cfg.sale : 'ลดเทศกาล');
+            const pctText = pct > 0 ? ` -${pct}%` : '';
+            const endRaw = localStorage.getItem('pnw_promo_end');
+            const target = endRaw ? new Date(endRaw).getTime() : (Date.now() + 3 * 86400000);
+            const diff = Math.max(0, target - Date.now());
+            const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            return `<span class="fest-sale-badge px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold inline-flex items-center gap-1">${label}${pctText} · <span class="js-card-fest-timer">${h}:${m}:${s}</span></span>`;
+        };
+
+        window.addEventListener('resize', () => {
+            const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
+            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
+            renderFgOverlay(active.key || pref);
+        });
+
+        setInterval(syncHomeCountdown, 1000);
+        window.addEventListener('DOMContentLoaded', () => {
+            const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
+            const active = (typeof window.getActiveFestivalMeta === 'function') ? window.getActiveFestivalMeta() : { key: pref };
+            renderFgOverlay(active.key || pref);
+            syncHomeCountdown();
         });
     })();
     </script>
