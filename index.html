@@ -57,35 +57,20 @@
             transition: opacity 0.25s ease;
         }
 
-        :root {
-            --fest-accent: #0284c7;
-            --fest-accent-soft: rgba(186, 230, 253, 0.92);
-            --fest-border: rgba(14, 165, 233, 0.35);
-            --fest-badge-bg: #0284c7;
-            --fest-badge-text: #ffffff;
-        }
-
         .glass-panel {
-            background: linear-gradient(155deg, rgba(224, 242, 254, 0.94) 0%, rgba(186, 230, 253, 0.86) 100%);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-color: var(--fest-border) !important;
-            color: #0f172a;
-            box-shadow: 0 8px 24px -8px rgba(3, 105, 161, 0.18);
+            border-color: rgba(14, 165, 233, 0.22) !important;
+            box-shadow: 0 6px 24px -6px rgba(14, 116, 144, 0.10);
         }
 
         .glass-modal {
-            background: linear-gradient(160deg, rgba(240, 249, 255, 0.98) 0%, rgba(186, 230, 253, 0.95) 100%);
+            background: rgba(255, 255, 255, 0.97);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             color: #0f172a;
-            border-color: var(--fest-border) !important;
-        }
-
-        .fest-sale-badge {
-            background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
-            color: #ffffff !important;
-            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.32);
+            border-color: rgba(14, 165, 233, 0.25) !important;
         }
 
         .pnw-hero-stage {
@@ -96,32 +81,24 @@
             background: #e0f2fe;
         }
 
-        /* Eye-comfort Sky-Blue boxes & high-contrast typography */
+        /* Eye-comfort Blue-White theme overrides for dark Tailwind utility classes */
         header.glass-panel, footer.glass-panel {
-            background: linear-gradient(90deg, rgba(224, 242, 254, 0.96) 0%, rgba(186, 230, 253, 0.95) 100%) !important;
-            border-color: var(--fest-border) !important;
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: rgba(14, 165, 233, 0.2) !important;
         }
-        .glass-panel .text-sky-50, .glass-panel .text-sky-100,
-        .glass-modal .text-sky-50, .glass-modal .text-sky-100 {
+        .text-sky-50, .text-sky-100, .text-white {
             color: #0f172a !important;
         }
-        .glass-panel .text-sky-200, .glass-panel .text-sky-200\/50, .glass-panel .text-sky-200\/60,
-        .glass-panel .text-sky-200\/70, .glass-panel .text-sky-200\/75, .glass-panel .text-sky-200\/80,
-        .glass-modal .text-sky-200, .glass-modal .text-sky-200\/65, .glass-modal .text-sky-200\/70, .glass-modal .text-sky-200\/75, .glass-modal .text-sky-200\/80 {
-            color: #1e3a5f !important;
+        .text-sky-200, .text-sky-200\/50, .text-sky-200\/60, .text-sky-200\/70, .text-sky-200\/75, .text-sky-200\/80 {
+            color: #334155 !important;
         }
-        .glass-panel .text-amber-200, .glass-panel .text-amber-300,
-        .glass-modal .text-amber-200, .glass-modal .text-amber-300 {
-            color: #92400e !important;
+        .text-sky-300, .text-sky-300\/75, .text-sky-300\/80 {
+            color: #0284c7 !important;
         }
-        .glass-panel .text-emerald-300, .glass-modal .text-emerald-300 {
-            color: #047857 !important;
-        }
-        .bg-slate-950, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/90, .bg-slate-950\/95,
+        .bg-slate-950, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/90,
         .bg-slate-900, .bg-slate-900\/70, .bg-slate-900\/80, .bg-slate-900\/90 {
-            background-color: rgba(224, 242, 254, 0.92) !important;
-            color: #0f172a !important;
-            border-color: rgba(2, 132, 199, 0.28) !important;
+            background-color: #f0f9ff !important;
+            border-color: rgba(14, 165, 233, 0.25) !important;
         }
         .bg-slate-800, .hover\:bg-slate-800:hover, .hover\:bg-slate-700:hover {
             background-color: #e0f2fe !important;
@@ -240,12 +217,13 @@
 
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-sky-200/20 shadow-lg w-full">
-        <div class="desktop-container max-w-7xl mx-auto px-2 sm:px-4 h-16 sm:h-24 flex items-center justify-between gap-1 sm:gap-2 min-w-0">
+        <div class="desktop-container max-w-7xl mx-auto px-2 sm:px-4 h-14 sm:h-20 flex items-center justify-between gap-1 sm:gap-2 min-w-0">
             <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0 min-w-0">
-                <img src="1797070975816.jpg" alt="PNW Shop Logo" class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-sky-400/60 shadow-[0_0_18px_rgba(56,189,248,0.35)] shrink-0" onerror="this.style.display='none'">
+                <img src="1797070975816.jpg" alt="PNW Shop Logo" class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover border border-sky-200/40 shadow-[0_0_15px_rgba(186,230,253,0.25)] shrink-0" onerror="this.style.display='none'">
                 <div class="min-w-0">
-                    <span class="text-lg sm:text-3xl font-extrabold tracking-tight text-sky-950 drop-shadow-sm whitespace-nowrap">PNW Shop</span>
-                    </div>
+                    <span class="text-xs sm:text-2xl font-extrabold tracking-tight sm:tracking-wide text-sky-100 drop-shadow whitespace-nowrap">PNW Shop</span>
+                    <p data-i18n="tagline" class="text-[10px] text-sky-200/75 font-medium hidden md:block">ระบบจำหน่ายไอดีเกมอัตโนมัติ • พร้อมส่ง 24 ชม.</p>
+                </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
                 <div class="bg-slate-900/75 border border-sky-200/25 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs flex items-center gap-1 whitespace-nowrap">
@@ -298,21 +276,6 @@
             <div id="bannerDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
         </div>
     </section>
-
-
-    <!-- Festival Theme Banner -->
-    <div id="festivalBanner" class="hidden max-w-7xl mx-auto px-2.5 sm:px-4 mt-2 w-full">
-        <div id="festivalBannerInner" class="rounded-2xl px-4 py-2.5 border flex flex-wrap items-center justify-between gap-2 shadow-sm text-xs sm:text-sm font-bold">
-            <div class="flex items-center gap-2 min-w-0">
-                <span id="festivalEmoji" class="text-lg">🎉</span>
-                <span id="festivalTitle" class="truncate">เทศกาล</span>
-                <span id="festivalTag" class="hidden sm:inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900 font-extrabold">โปรโมชันเทศกาล</span>
-            </div>
-            <button type="button" onclick="openSettingsModal()" class="text-[11px] px-2.5 py-1 rounded-xl bg-white/85 hover:bg-white text-slate-900 font-bold transition shrink-0">
-                เปลี่ยนธีมเทศกาล
-            </button>
-        </div>
-    </div>
 
     <!-- Main Content (หน้าหลัก) -->
     <main id="mainStorefrontView" class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
@@ -583,42 +546,6 @@
                 <i class="fa-solid fa-screwdriver-wrench"></i>
                 <span data-i18n="adminPanel">หลังบ้าน PNW Shop</span>
             </button>
-
-            <!-- ธีมเทศกาล (ไทย / สากล / ญี่ปุ่น) -->
-            <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-bold text-sky-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-sparkles text-sky-600"></i>
-                        <span>ธีมและของแต่งเทศกาล</span>
-                    </p>
-                    <span id="activeFestivalBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-200 text-sky-950">ปกติ</span>
-                </div>
-                <select id="festivalThemeSelect" onchange="setFestivalTheme(this.value)" class="w-full rounded-xl p-2 text-xs font-bold">
-                    <option value="auto">อัตโนมัติตามปฏิทิน</option>
-                    <option value="none">ปกติ (ไม่ใช้ธีมเทศกาล)</option>
-                    <optgroup label="🇹🇭 เทศกาลไทย">
-                        <option value="songkran">สงกรานต์ (Songkran)</option>
-                        <option value="loykrathong">ลอยกระทง (Loy Krathong)</option>
-                        <option value="thai_new_year">ปีใหม่ไทย</option>
-                        <option value="visakha">วันวิสาขบูชา / เข้าพรรษา</option>
-                    </optgroup>
-                    <optgroup label="🌍 เทศกาลสากล">
-                        <option value="new_year">ปีใหม่สากล (New Year)</option>
-                        <option value="valentine">วาเลนไทน์ (Valentine)</option>
-                        <option value="easter">อีสเตอร์ (Easter)</option>
-                        <option value="halloween">ฮาโลวีน (Halloween)</option>
-                        <option value="christmas">คริสต์มาส (Christmas)</option>
-                    </optgroup>
-                    <optgroup label="🇯🇵 เทศกาลญี่ปุ่น">
-                        <option value="shogatsu">โชกัตสึ / ปีใหม่ญี่ปุ่น</option>
-                        <option value="hinamatsuri">ฮินะมัตสึริ (เทศกาลตุ๊กตา)</option>
-                        <option value="sakura">ซากุระ / ฮานามิ</option>
-                        <option value="tanabata">ทานาบาตะ</option>
-                        <option value="obon">โอบ้ง (Obon)</option>
-                        <option value="tsukimi">สึคิมิ / ชมจันทร์</option>
-                    </optgroup>
-                </select>
-            </div>
 
             <div class="bg-slate-950/80 border border-sky-200/20 rounded-2xl p-3.5 space-y-2">
                 <p data-i18n="viewSizeLabel" class="text-[11px] font-bold text-sky-200/80">ขนาดหน้าจอแสดงผล</p>
@@ -3904,7 +3831,6 @@
                         <div class="flex flex-wrap items-center gap-1 mb-1">
                             <span class="bg-sky-200 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold">${p.game}</span>
                             ${subLabel ? `<span class="bg-slate-950/90 text-sky-300 border border-sky-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
-                            ${window.getFestivalSaleBadgeHtml ? window.getFestivalSaleBadgeHtml(p) : ''}
                         </div>
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${displayTitle}</h3>
                         ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/80 leading-snug mb-1.5 line-clamp-2">${descText}</p>` : ''}
@@ -3924,9 +3850,6 @@
         };
 
         window.filterCategory = function(cat) {
-            if (cat !== 'all' && currentFilter === cat) {
-                cat = 'all';
-            }
             currentFilter = cat;
             currentSubFilter = 'all';
             currentOsFilter = 'all';
@@ -4935,7 +4858,6 @@
                         <div class="flex flex-wrap items-center gap-1 mb-1">
                             <span class="bg-sky-200 text-slate-950 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] uppercase font-extrabold">${p.game}</span>
                             ${subLabel ? `<span class="bg-slate-950/90 text-sky-300 border border-sky-300/35 px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-bold truncate"><i class="fa-solid fa-tag mr-1"></i>${subLabel}</span>` : ''}
-                            ${window.getFestivalSaleBadgeHtml ? window.getFestivalSaleBadgeHtml(p) : ''}
                         </div>
                         <h3 class="font-bold text-sky-50 text-xs sm:text-sm mb-1 line-clamp-2">${displayTitle}</h3>
                         ${descText ? `<p class="text-[10px] sm:text-[11px] text-sky-200/80 leading-snug mb-1.5 line-clamp-2">${descText}</p>` : ''}
@@ -5224,98 +5146,6 @@
                 const m = document.getElementById('historyModal');
                 if (m) m.classList.add('hidden');
             };
-        })();
-    </script>
-
-
-    <script>
-        (function initFestivalSystem() {
-            const FESTIVALS = {
-                songkran: { name: 'เทศกาลสงกรานต์', emoji: '💦', bg: 'linear-gradient(90deg,#bae6fd,#67e8f9,#bae6fd)', border: '#06b6d4', text: '#083344', sale: 'ลดสงกรานต์' },
-                loykrathong: { name: 'เทศกาลลอยกระทง', emoji: '🏮', bg: 'linear-gradient(90deg,#fef3c7,#fde68a,#fef3c7)', border: '#d97706', text: '#451a03', sale: 'โปรลอยกระทง' },
-                thai_new_year: { name: 'ปีใหม่ไทย', emoji: '🎊', bg: 'linear-gradient(90deg,#e0f2fe,#bae6fd,#e0f2fe)', border: '#0284c7', text: '#0c4a6e', sale: 'ลดปีใหม่ไทย' },
-                visakha: { name: 'วันวิสาขบูชา / เข้าพรรษา', emoji: '🪷', bg: 'linear-gradient(90deg,#fef9c3,#e0f2fe,#fef9c3)', border: '#eab308', text: '#422006', sale: 'โปรบุญพิเศษ' },
-                new_year: { name: 'สวัสดีปีใหม่สากล', emoji: '🥂', bg: 'linear-gradient(90deg,#dbeafe,#e0e7ff,#dbeafe)', border: '#4f46e5', text: '#1e1b4b', sale: 'New Year Sale' },
-                valentine: { name: 'เทศกาลวาเลนไทน์', emoji: '💘', bg: 'linear-gradient(90deg,#ffe4e6,#fbcfe8,#ffe4e6)', border: '#e11d48', text: '#4c0519', sale: 'Love Sale' },
-                easter: { name: 'เทศกาลอีสเตอร์', emoji: '🐣', bg: 'linear-gradient(90deg,#dcfce7,#fef9c3,#e0f2fe)', border: '#10b981', text: '#064e3b', sale: 'Easter Deal' },
-                halloween: { name: 'เทศกาลฮาโลวีน', emoji: '🎃', bg: 'linear-gradient(90deg,#ffedd5,#fed7aa,#ffedd5)', border: '#ea580c', text: '#431407', sale: 'Spooky Sale' },
-                christmas: { name: 'เทศกาลคริสต์มาส', emoji: '🎄', bg: 'linear-gradient(90deg,#dcfce7,#fee2e2,#dcfce7)', border: '#16a34a', text: '#14532d', sale: 'Xmas Sale' },
-                shogatsu: { name: 'โชกัตสึ (ปีใหม่ญี่ปุ่น)', emoji: '🎍', bg: 'linear-gradient(90deg,#fee2e2,#fef3c7,#fee2e2)', border: '#dc2626', text: '#450a0a', sale: '福袋 SALE' },
-                hinamatsuri: { name: 'ฮินะมัตสึริ', emoji: '🎎', bg: 'linear-gradient(90deg,#fce7f3,#fbcfe8,#fce7f3)', border: '#db2777', text: '#500724', sale: 'Hina Sale' },
-                sakura: { name: 'เทศกาลซากุระ / ฮานามิ', emoji: '🌸', bg: 'linear-gradient(90deg,#fdf2f8,#fbcfe8,#e0f2fe)', border: '#ec4899', text: '#831843', sale: 'Sakura Sale' },
-                tanabata: { name: 'เทศกาลทานาบาตะ', emoji: '🎋', bg: 'linear-gradient(90deg,#e0f2fe,#c7d2fe,#e0f2fe)', border: '#2563eb', text: '#172554', sale: 'Tanabata Sale' },
-                obon: { name: 'เทศกาลโอบ้ง', emoji: '🏮', bg: 'linear-gradient(90deg,#fef3c7,#ffedd5,#fef3c7)', border: '#f59e0b', text: '#451a03', sale: 'Obon Sale' },
-                tsukimi: { name: 'เทศกาลสึคิมิ (ชมจันทร์)', emoji: '🌕', bg: 'linear-gradient(90deg,#e0f2fe,#fef9c3,#e0f2fe)', border: '#0ea5e9', text: '#0c4a6e', sale: 'Tsukimi Sale' }
-            };
-
-            function detectAutoFestival() {
-                const now = new Date();
-                const m = now.getMonth() + 1;
-                const d = now.getDate();
-                if (m === 12 && d >= 20) return 'christmas';
-                if (m === 1 && d <= 5) return 'new_year';
-                if (m === 2 && d >= 10 && d <= 18) return 'valentine';
-                if (m === 3 || (m === 4 && d <= 10)) return 'sakura';
-                if (m === 4 && d >= 11 && d <= 18) return 'songkran';
-                if (m === 10 && d >= 24) return 'halloween';
-                if (m === 11 && d >= 1 && d <= 20) return 'loykrathong';
-                return 'none';
-            }
-
-            window.getActiveFestivalMeta = function() {
-                const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
-                const key = pref === 'auto' ? detectAutoFestival() : pref;
-                return { pref, key, meta: FESTIVALS[key] || null };
-            };
-
-            window.setFestivalTheme = function(pref) {
-                localStorage.setItem('pnw_festival_theme', pref || 'auto');
-                const sel = document.getElementById('festivalThemeSelect');
-                if (sel && sel.value !== pref) sel.value = pref;
-                const { key, meta } = window.getActiveFestivalMeta();
-                const banner = document.getElementById('festivalBanner');
-                const inner = document.getElementById('festivalBannerInner');
-                const emoji = document.getElementById('festivalEmoji');
-                const title = document.getElementById('festivalTitle');
-                const tag = document.getElementById('festivalTag');
-                const badge = document.getElementById('activeFestivalBadge');
-
-                if (meta && inner) {
-                    document.documentElement.style.setProperty('--fest-border', meta.border);
-                    inner.style.background = meta.bg;
-                    inner.style.borderColor = meta.border;
-                    inner.style.color = meta.text;
-                    if (emoji) emoji.innerText = meta.emoji;
-                    if (title) title.innerText = meta.name;
-                    if (tag) tag.innerText = meta.sale;
-                    if (banner) banner.classList.remove('hidden');
-                    if (badge) badge.innerText = `${meta.emoji} ${meta.name}`;
-                } else {
-                    document.documentElement.style.setProperty('--fest-border', 'rgba(14, 165, 233, 0.35)');
-                    if (banner) banner.classList.add('hidden');
-                    if (badge) badge.innerText = pref === 'auto' ? 'ปกติ (Auto)' : 'ปกติ';
-                }
-                if (typeof window.refreshStoreDisplay === 'function') {
-                    window.refreshStoreDisplay();
-                }
-            };
-
-            window.getFestivalSaleBadgeHtml = function(item) {
-                const { meta } = window.getActiveFestivalMeta();
-                const pct = Number(item?.festivalSalePercent ?? item?.salePercent ?? 0) || 0;
-                const customLabel = String(item?.festivalBadge || item?.festivalLabel || '').trim();
-                if (!customLabel && !pct && !meta) return '';
-                const label = customLabel || (meta ? meta.sale : 'ลดเทศกาล');
-                const pctText = pct > 0 ? ` -${pct}%` : '';
-                return `<span class="fest-sale-badge px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold inline-flex items-center gap-1">${meta ? meta.emoji : '🏷️'} ${label}${pctText}</span>`;
-            };
-
-            window.addEventListener('DOMContentLoaded', () => {
-                const pref = localStorage.getItem('pnw_festival_theme') || 'auto';
-                const sel = document.getElementById('festivalThemeSelect');
-                if (sel) sel.value = pref;
-                window.setFestivalTheme(pref);
-            });
         })();
     </script>
 
