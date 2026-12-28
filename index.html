@@ -206,6 +206,100 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* === PNW Shop v3: Clean Blue-White Theme (No Black Boxes) === */
+        body {
+            background: linear-gradient(180deg, #f2f9ff 0%, #e6f4ff 50%, #f8fbff 100%) !important;
+            color: #0f172a !important;
+        }
+        #nightSkyCanvas {
+            opacity: 0.06 !important;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.94) !important;
+            border: 1px solid rgba(56, 189, 248, 0.28) !important;
+            box-shadow: 0 8px 24px -10px rgba(14, 116, 144, 0.14) !important;
+        }
+        .glass-modal {
+            background: #ffffff !important;
+            border: 1px solid rgba(56, 189, 248, 0.35) !important;
+            color: #0f172a !important;
+        }
+        .pnw-hero-stage {
+            background: #e0f2fe !important;
+        }
+        /* Eliminate remaining black / dark slate boxes */
+        .bg-black\/50, .bg-black\/60, .bg-black\/70, .bg-slate-950\/95, .bg-slate-900\/95,
+        .bg-slate-950\/85, .bg-slate-900\/85, .bg-slate-950\/60, .bg-slate-900\/60,
+        .bg-slate-950\/70, .bg-slate-900\/70, .bg-slate-950\/75, .bg-slate-900\/75,
+        .bg-slate-950\/80, .bg-slate-900\/80, .bg-slate-950\/90, .bg-slate-900\/90,
+        .bg-slate-950, .bg-slate-900 {
+            background-color: #f0f9ff !important;
+            border-color: rgba(56, 189, 248, 0.28) !important;
+        }
+        .bg-black\/75, .bg-black\/80, .bg-black\/90 {
+            background-color: rgba(15, 23, 42, 0.45) !important;
+            backdrop-filter: blur(4px);
+        }
+        .hover\:bg-slate-900:hover, .hover\:bg-slate-900\/80:hover, .hover\:bg-slate-900\/85:hover,
+        .hover\:bg-slate-900\/90:hover, .hover\:bg-slate-800:hover, .hover\:bg-slate-700:hover {
+            background-color: #e0f2fe !important;
+        }
+        .from-sky-400\/20, .from-amber-400\/20, .from-amber-400\/15 {
+            background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 60%, #ffffff 100%) !important;
+        }
+        /* Marquee Ticker Animations */
+        @keyframes pnwMarqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .pnw-marquee-viewport {
+            overflow: hidden;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
+        }
+        .pnw-marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.5rem;
+            padding-left: 1rem;
+            animation: pnwMarqueeScroll 22s linear infinite;
+            will-change: transform;
+        }
+        .pnw-marquee-viewport:hover .pnw-marquee-track {
+            animation-play-state: paused;
+        }
+        .pnw-sold-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-left: 1rem;
+            animation: pnwMarqueeScroll 28s linear infinite;
+            will-change: transform;
+        }
+        .pnw-marquee-viewport:hover .pnw-sold-track {
+            animation-play-state: paused;
+        }
+        /* Flash Sale Unified Box */
+        .pnw-flash-banner {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffffff 48%, #e0f2fe 100%);
+            border: 1.5px solid rgba(244, 63, 94, 0.35);
+            box-shadow: 0 8px 20px -8px rgba(244, 63, 94, 0.18);
+        }
+        .pnw-flash-timer-single {
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            color: #ffffff !important;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+            box-shadow: 0 4px 12px -2px rgba(225, 29, 72, 0.35);
+        }
+        .pnw-product-discount-box {
+            background: linear-gradient(90deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #be123c;
+        }
+
     </style>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -240,6 +334,22 @@
     <!-- Hero Banner -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
+            <!-- กล่องลดราคาตามเวลาจำกัด (เลขเวลารวมกล่องเดียว ห้ามแยกกล่อง) -->
+            <div id="flashSaleBanner" class="hidden pnw-flash-banner rounded-2xl px-3.5 py-2.5 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow">
+                        <i class="fa-solid fa-bolt"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p id="flashSaleTitleText" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">โปรลดราคาตามเวลาจำกัด</p>
+                        <p id="flashSalePriceText" class="text-[11px] font-bold text-rose-600 truncate"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] font-bold text-slate-600">เหลือเวลา</span>
+                    <span id="flashSaleSingleTimer" class="pnw-flash-timer-single font-mono font-extrabold text-xs sm:text-sm px-3 py-1 rounded-xl whitespace-nowrap">00:00:00</span>
+                </div>
+            </div>
             <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
                 <div class="pnw-hero-slide is-active" data-slide-index="0">
                     <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_layered_poster.png">
@@ -279,6 +389,20 @@
 
     <!-- Main Content (หน้าหลัก) -->
     <main id="mainStorefrontView" class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-4 flex-grow w-full pb-24">
+        <!-- แถบประกาศเลื่อนอัตโนมัติ (ข้างล่างแบนเนอร์) -->
+        <div id="announcementBar" class="w-full bg-white border border-sky-200 rounded-full px-2 py-1.5 mb-3 shadow-sm flex items-center gap-2.5 overflow-hidden">
+            <span class="bg-rose-500 text-white text-[10px] sm:text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1 shrink-0 shadow-sm">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>ประกาศ</span>
+            </span>
+            <div class="pnw-marquee-viewport">
+                <div id="announcementTrack" class="pnw-marquee-track text-xs font-semibold text-slate-700">
+                    <span>ยินดีต้อนรับสู่ PNW Shop • จำหน่ายไอดีเกมอัตโนมัติ พร้อมส่ง 24 ชม.</span>
+                    <span>ยินดีต้อนรับสู่ PNW Shop • จำหน่ายไอดีเกมอัตโนมัติ พร้อมส่ง 24 ชม.</span>
+                </div>
+            </div>
+        </div>
+
         <div class="w-full glass-panel rounded-2xl border border-sky-200/20 shadow-lg mb-3.5 sm:mb-5 grid grid-cols-5 divide-x divide-sky-200/15">
             <div class="px-1.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-1 text-center xl:text-left min-w-0">
                 <div class="min-w-0">
@@ -327,6 +451,19 @@
                 </div>
                 <div class="hidden xl:flex w-8 h-8 rounded-xl bg-purple-400/15 border border-purple-300/25 items-center justify-center text-purple-300 shrink-0">
                     <i class="fa-solid fa-users text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- แถบไอดีที่ขายออกแล้วเลื่อนอัตโนมัติ (ข้างบนหมวดหมู่เกม) -->
+        <div id="recentSoldBar" class="w-full bg-white border border-sky-200 rounded-full px-2 py-1.5 mb-3 shadow-sm flex items-center gap-2.5 overflow-hidden">
+            <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] sm:text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>สั่งซื้อล่าสุด</span>
+            </span>
+            <div class="pnw-marquee-viewport">
+                <div id="recentSoldTrack" class="pnw-sold-track text-xs font-medium text-slate-700">
+                    <span class="text-slate-500">กำลังโหลดรายการขายล่าสุด...</span>
                 </div>
             </div>
         </div>
@@ -705,6 +842,17 @@
                 </div>
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-rose-50/70 border border-rose-200 rounded-xl p-2.5">
+                <div>
+                    <label class="block text-[10px] text-rose-600 font-bold mb-0.5">ราคาที่ลด (บาท - เว้นว่างหากไม่ลด)</label>
+                    <input type="number" id="editProductDiscountPrice" min="1" class="w-full rounded-xl p-2 text-xs" placeholder="เช่น 99">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-rose-600 font-bold mb-0.5">หมดเวลาลดราคา (เว้นว่างหากไม่ลด)</label>
+                    <input type="datetime-local" id="editProductDiscountEnd" class="w-full rounded-xl p-2 text-xs">
+                </div>
+            </div>
+
             <div>
                 <label class="block text-[11px] text-sky-100/85 font-medium mb-1">คำอธิบายไอดี</label>
                 <textarea id="editProductDescInput" rows="2" class="w-full bg-slate-950/85 border border-sky-200/30 rounded-xl p-2 text-xs text-sky-50" placeholder="รายละเอียดสกิน, ตัวละคร, เพชร, แรงก์..."></textarea>
@@ -845,6 +993,42 @@
             <p class="text-[11px] text-sky-200/70 mb-4">กดเลือกกล่องหมวดหมู่ด้านล่างเพื่อเปิดใช้งาน</p>
 
             <div class="space-y-2.5">
+                <div class="bg-sky-50 rounded-2xl border border-sky-200 overflow-hidden">
+                    <button type="button" onclick="toggleAdminBox('flash-announcement')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-sky-100 transition">
+                        <span class="font-bold text-xs text-rose-600 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> ตั้งค่าลดราคาเวลาจำกัด &amp; ประกาศหน้าเว็บ
+                        </span>
+                        <i id="admin-arrow-flash-announcement" class="fa-solid fa-chevron-down text-xs text-sky-600 transition-transform"></i>
+                    </button>
+                    <div id="admin-box-flash-announcement" class="hidden p-3.5 border-t border-sky-200 space-y-3 bg-white">
+                        <div class="space-y-2 pb-3 border-b border-sky-100">
+                            <p class="text-[11px] font-extrabold text-rose-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-stopwatch"></i> กล่องลดราคาตามเวลาจำกัด (ข้างบนแบนเนอร์)
+                            </p>
+                            <input type="text" id="adminFlashTitle" class="w-full rounded-xl p-2 text-xs" placeholder="ชื่อโปรโมชั่น เช่น Flash Sale สิ้นปี!">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input type="text" id="adminFlashPrice" class="w-full rounded-xl p-2 text-xs" placeholder="ข้อความ/ราคาที่ลด เช่น ลด 50% เหลือ 99 ฿">
+                                <input type="datetime-local" id="adminFlashEnd" class="w-full rounded-xl p-2 text-xs">
+                            </div>
+                            <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="adminFlashEnabled" class="rounded border-sky-300 text-rose-500">
+                                <span>เปิดแสดงกล่องลดราคา (หมดเวลาจะหายเองอัตโนมัติ)</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="saveFlashSaleSettings()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 rounded-xl text-xs shadow">บันทึกโปรลดราคา</button>
+                                <button type="button" onclick="clearFlashSaleSettings()" class="bg-sky-100 hover:bg-sky-200 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs">ปิดกล่อง</button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-[11px] font-extrabold text-sky-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn"></i> ข้อความประกาศเลื่อนอัตโนมัติ (ข้างล่างแบนเนอร์)
+                            </p>
+                            <input type="text" id="adminAnnouncementText" class="w-full rounded-xl p-2 text-xs" placeholder="พิมพ์ข้อความประกาศ เช่น แอดมินออนไลน์ 09:00-23:00 น. ...">
+                            <button type="button" onclick="saveAnnouncementSettings()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 rounded-xl text-xs shadow">บันทึกประกาศ</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="bg-slate-950/70 rounded-2xl border border-sky-200/20 overflow-hidden">
                     <button type="button" onclick="toggleAdminBox('promos')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-900/90 transition">
                         <span class="font-bold text-xs text-amber-200 flex items-center gap-2">
@@ -936,6 +1120,16 @@
                         <div>
                             <label class="block text-[10px] text-sky-200/85 font-semibold mb-0.5">รูปภาพเพิ่มเติมของไอดี (เลือกได้หลายรูปพร้อมกัน)</label>
                             <input type="file" id="adminExtraImagesFile" accept="image/*" multiple class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-1.5 text-[11px] text-sky-50 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-sky-300 file:text-slate-950">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-rose-50/70 border border-rose-200 rounded-xl p-2.5">
+                            <div>
+                                <label class="block text-[10px] text-rose-600 font-bold mb-0.5">ราคาที่ลด (บาท - ถ้าไม่ลดให้เว้นว่าง)</label>
+                                <input type="number" id="adminDiscountPrice" min="1" class="w-full rounded-xl p-2 text-xs" placeholder="เช่น 99">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-rose-600 font-bold mb-0.5">หมดเวลาลดราคา (ถ้าไม่ลดให้เว้นว่าง)</label>
+                                <input type="datetime-local" id="adminDiscountEnd" class="w-full rounded-xl p-2 text-xs">
+                            </div>
                         </div>
                         <textarea id="adminSecret" rows="2" class="w-full bg-slate-900/90 border border-sky-200/25 rounded-xl p-2 text-xs text-sky-50 font-mono" placeholder="ข้อมูลรหัสลับ (username:password)"></textarea>
                         <button onclick="addNewProduct()" id="addProductBtn" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold py-2 rounded-xl text-xs shadow">บันทึกสินค้าขึ้นหน้าร้าน</button>
@@ -2901,6 +3095,18 @@
             syncAdminSubCategorySelect('editProductGameInput', 'editProductSubCategoryInput', subVal, 'editProductOsInput', osVal);
             if (priceInput) priceInput.value = Number(prod.price) || '';
             if (descInput) descInput.value = prod.description || '';
+            const discPriceEl = document.getElementById('editProductDiscountPrice');
+            const discEndEl = document.getElementById('editProductDiscountEnd');
+            if (discPriceEl) discPriceEl.value = (prod.discountPrice && prod.discountPrice > 0) ? prod.discountPrice : '';
+            if (discEndEl) {
+                if (prod.discountEnd) {
+                    const d = new Date(Number(prod.discountEnd));
+                    const pad = n => String(n).padStart(2, '0');
+                    discEndEl.value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+                } else {
+                    discEndEl.value = '';
+                }
+            }
             if (coverPreview) coverPreview.src = prod.image || '1797070975816.jpg';
             if (coverFileInput) coverFileInput.value = '';
             if (extraFileInput) extraFileInput.value = '';
@@ -2955,8 +3161,14 @@
             }
 
             try {
+                const editDiscPriceRaw = document.getElementById('editProductDiscountPrice')?.value;
+                const editDiscEndRaw = document.getElementById('editProductDiscountEnd')?.value;
+                const editDiscPrice = editDiscPriceRaw ? Number(editDiscPriceRaw) : null;
+                const editDiscEnd = editDiscEndRaw ? new Date(editDiscEndRaw).getTime() : null;
                 const updatePayload = {
                     title: newTitle,
+                    discountPrice: (editDiscPrice && editDiscPrice > 0 && editDiscPrice < newPrice) ? editDiscPrice : null,
+                    discountEnd: (editDiscPrice && editDiscPrice > 0 && editDiscPrice < newPrice && editDiscEnd) ? editDiscEnd : null,
                     game: newGame,
                     subCategory: newSub,
                     osPlatform: newOs,
@@ -4425,6 +4637,10 @@
             const description = document.getElementById('adminDescription').value.trim();
             const extraInput = document.getElementById('adminExtraImagesFile');
             const secret = document.getElementById('adminSecret').value.trim();
+            const discountPriceRaw = document.getElementById('adminDiscountPrice')?.value;
+            const discountEndRaw = document.getElementById('adminDiscountEnd')?.value;
+            const discountPrice = discountPriceRaw ? Number(discountPriceRaw) : null;
+            const discountEnd = discountEndRaw ? new Date(discountEndRaw).getTime() : null;
             if (!title || !price || !secret) { alert('กรุณากรอกข้อมูลให้ครบ'); return; }
             const btn = document.getElementById('addProductBtn');
             btn.disabled = true; btn.innerText = 'กำลังประมวลผลรูปภาพ...';
@@ -4451,6 +4667,8 @@
                     image: imageUrl,
                     description,
                     extraImages,
+                    discountPrice: (discountPrice && discountPrice > 0 && discountPrice < price) ? discountPrice : null,
+                    discountEnd: (discountPrice && discountPrice > 0 && discountPrice < price && discountEnd) ? discountEnd : null,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 await callAdminSaveApi({
@@ -4465,6 +4683,8 @@
                 document.getElementById('adminDescription').value = '';
                 document.getElementById('adminExtraImagesFile').value = '';
                 document.getElementById('adminSecret').value = '';
+                if (document.getElementById('adminDiscountPrice')) document.getElementById('adminDiscountPrice').value = '';
+                if (document.getElementById('adminDiscountEnd')) document.getElementById('adminDiscountEnd').value = '';
             } catch (err) { alert('เพิ่มสินค้าไม่สำเร็จ (หากรูปเยอะเกินไปลองลดจำนวนรูปเพิ่มเติม): ' + err.message); }
             finally { btn.disabled = false; btn.innerText = 'บันทึกสินค้าขึ้นหน้าร้าน'; }
         };
@@ -4867,12 +5087,29 @@
                         </div>
                         ${moreBtnHtml}
                         <div class="flex flex-col gap-1.5 pt-2 border-t border-sky-200/15">
-                            <span class="text-center text-xs sm:text-base font-extrabold text-sky-200">${p.price} ฿</span>
+                            ${(function(){
+                                const dPrice = Number(p.discountPrice) || 0;
+                                const dEnd = Number(p.discountEnd) || 0;
+                                const hasDiscount = dPrice > 0 && dPrice < Number(p.price) && (!dEnd || dEnd > Date.now());
+                                if (hasDiscount) {
+                                    const timerHtml = dEnd ? `<span class="pnw-card-countdown font-mono font-extrabold text-[10px] bg-rose-500 text-white px-2 py-0.5 rounded-lg" data-end="${dEnd}">--:--:--</span>` : '';
+                                    return `
+                                    <div class="pnw-product-discount-box rounded-xl px-2 py-1 flex items-center justify-between gap-1 text-[10px] font-bold">
+                                        <span class="truncate"><i class="fa-solid fa-bolt mr-1"></i>กำลังลด ${dPrice} ฿</span>
+                                        ${timerHtml}
+                                    </div>
+                                    <div class="text-center flex items-baseline justify-center gap-1.5">
+                                        <span class="text-[11px] text-slate-400 line-through">${p.price} ฿</span>
+                                        <span class="text-xs sm:text-base font-extrabold text-rose-600">${dPrice} ฿</span>
+                                    </div>`;
+                                }
+                                return `<span class="text-center text-xs sm:text-base font-extrabold text-sky-600">${p.price} ฿</span>`;
+                            })()}
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="addToCart('${p.id}')" title="ใส่ตะกร้า" class="bg-slate-900/90 hover:bg-slate-800 border border-sky-200/30 text-sky-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition shrink-0">
+                                <button type="button" onclick="addToCart('${p.id}')" title="ใส่ตะกร้า" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-600 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition shrink-0">
                                     <i class="fa-solid fa-cart-plus"></i>
                                 </button>
-                                <button onclick="buyProduct('${p.id}', ${p.price}, '${safeOriginalTitle}')" class="flex-1 bg-sky-200 hover:bg-white text-slate-950 font-bold px-3 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow">${t('buyNow')}</button>
+                                <button onclick="buyProduct('${p.id}', ${(Number(p.discountPrice) > 0 && Number(p.discountPrice) < Number(p.price) && (!p.discountEnd || Number(p.discountEnd) > Date.now())) ? Number(p.discountPrice) : Number(p.price)}, '${safeOriginalTitle}')" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] sm:text-xs transition shadow">${t('buyNow')}</button>
                             </div>
                         </div>
                     </div>
@@ -5146,6 +5383,222 @@
                 const m = document.getElementById('historyModal');
                 if (m) m.classList.add('hidden');
             };
+        })();
+    </script>
+
+
+    <script>
+        (function initPnwV3Features() {
+            const LS_FLASH = 'pnw_flash_sale_cfg_v3';
+            const LS_ANNOUNCE = 'pnw_announcement_cfg_v3';
+            let flashCfg = null;
+            let announceText = 'ยินดีต้อนรับสู่ PNW Shop • จำหน่ายไอดีเกมอัตโนมัติ พร้อมส่ง 24 ชม.';
+
+            function formatUnifiedCountdown(ms) {
+                if (ms <= 0) return null;
+                const totalSec = Math.floor(ms / 1000);
+                const d = Math.floor(totalSec / 86400);
+                const h = Math.floor((totalSec % 86400) / 3600);
+                const m = Math.floor((totalSec % 3600) / 60);
+                const s = totalSec % 60;
+                const pad = n => String(n).padStart(2, '0');
+                return d > 0 ? `${d} วัน ${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+            }
+
+            function renderFlashSaleBanner() {
+                const el = document.getElementById('flashSaleBanner');
+                const titleEl = document.getElementById('flashSaleTitleText');
+                const priceEl = document.getElementById('flashSalePriceText');
+                const timerEl = document.getElementById('flashSaleSingleTimer');
+                if (!el || !timerEl) return;
+
+                if (!flashCfg || !flashCfg.enabled || !flashCfg.endTime) {
+                    el.classList.add('hidden');
+                    return;
+                }
+                const diff = Number(flashCfg.endTime) - Date.now();
+                if (diff <= 0) {
+                    el.classList.add('hidden');
+                    return;
+                }
+                if (titleEl) titleEl.innerText = flashCfg.title || 'ลดราคาตามเวลาจำกัด';
+                if (priceEl) {
+                    priceEl.innerText = flashCfg.priceText || '';
+                    priceEl.classList.toggle('hidden', !flashCfg.priceText);
+                }
+                timerEl.innerText = formatUnifiedCountdown(diff) || '00:00:00';
+                el.classList.remove('hidden');
+            }
+
+            function renderCardCountdowns() {
+                document.querySelectorAll('.pnw-card-countdown').forEach(span => {
+                    const end = Number(span.getAttribute('data-end')) || 0;
+                    const txt = formatUnifiedCountdown(end - Date.now());
+                    if (!txt) {
+                        const box = span.closest('.pnw-product-discount-box');
+                        if (box) box.remove();
+                    } else {
+                        span.innerText = txt;
+                    }
+                });
+            }
+
+            function renderAnnouncementBar() {
+                const track = document.getElementById('announcementTrack');
+                if (!track) return;
+                const safeText = String(announceText || '').trim() || 'ยินดีต้อนรับสู่ PNW Shop • พร้อมส่ง 24 ชม.';
+                const items = Array(4).fill(`<span>${safeText}</span>`).join('<span class="text-sky-300">•</span>');
+                track.innerHTML = items;
+            }
+
+            function renderRecentSoldTicker(orders) {
+                const track = document.getElementById('recentSoldTrack');
+                if (!track) return;
+                if (!orders || orders.length === 0) {
+                    track.innerHTML = `<span class="text-slate-500">ยังไม่มีรายการสั่งซื้อล่าสุด</span>`;
+                    return;
+                }
+                const chunks = orders.slice(0, 12).map(o => {
+                    const title = String(o.productTitle || o.title || 'ไอดีเกม').replace(/</g, '&lt;');
+                    const game = String(o.game || '').toUpperCase();
+                    const dateStr = o.createdAt && typeof o.createdAt.toMillis === 'function'
+                        ? new Date(o.createdAt.toMillis()).toLocaleString('th-TH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+                        : '';
+                    return `
+                        <span class="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-200/80 rounded-full px-2.5 py-0.5 whitespace-nowrap">
+                            ${dateStr ? `<span class="text-[10px] text-slate-500">${dateStr}</span>` : ''}
+                            <span class="font-bold text-slate-800">${title}</span>
+                            ${game ? `<span class="text-[10px] font-bold text-sky-600">${game}</span>` : ''}
+                        </span>
+                    `;
+                });
+                track.innerHTML = chunks.concat(chunks).join('');
+            }
+
+            function syncAdminInputs() {
+                const ft = document.getElementById('adminFlashTitle');
+                const fp = document.getElementById('adminFlashPrice');
+                const fe = document.getElementById('adminFlashEnd');
+                const fc = document.getElementById('adminFlashEnabled');
+                const at = document.getElementById('adminAnnouncementText');
+                if (flashCfg) {
+                    if (ft) ft.value = flashCfg.title || '';
+                    if (fp) fp.value = flashCfg.priceText || '';
+                    if (fc) fc.checked = !!flashCfg.enabled;
+                    if (fe && flashCfg.endTime) {
+                        const d = new Date(Number(flashCfg.endTime));
+                        const pad = n => String(n).padStart(2, '0');
+                        fe.value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+                    }
+                }
+                if (at) at.value = announceText || '';
+            }
+
+            window.saveFlashSaleSettings = async function() {
+                const title = (document.getElementById('adminFlashTitle')?.value || '').trim();
+                const priceText = (document.getElementById('adminFlashPrice')?.value || '').trim();
+                const endRaw = document.getElementById('adminFlashEnd')?.value;
+                const enabled = !!document.getElementById('adminFlashEnabled')?.checked;
+                const endTime = endRaw ? new Date(endRaw).getTime() : null;
+
+                if (enabled && (!endTime || endTime <= Date.now())) {
+                    alert('กรุณาเลือกวันและเวลาหมดอายุในอนาคตครับ');
+                    return;
+                }
+                flashCfg = { title: title || 'ลดราคาตามเวลาจำกัด', priceText, endTime, enabled };
+                localStorage.setItem(LS_FLASH, JSON.stringify(flashCfg));
+                renderFlashSaleBanner();
+                try {
+                    await db.collection('site_settings').doc('flash_sale').set(flashCfg, { merge: true });
+                    alert('บันทึกโปรลดราคาเรียบร้อยแล้ว!');
+                } catch (e) {
+                    alert('บันทึกไว้ในเครื่องนี้แล้ว (ตรวจสอบสิทธิ์ Firestore หากต้องการให้ลูกค้าทุกคนเห็น)');
+                }
+            };
+
+            window.clearFlashSaleSettings = async function() {
+                flashCfg = { title: '', priceText: '', endTime: null, enabled: false };
+                localStorage.setItem(LS_FLASH, JSON.stringify(flashCfg));
+                renderFlashSaleBanner();
+                syncAdminInputs();
+                try {
+                    await db.collection('site_settings').doc('flash_sale').set(flashCfg, { merge: true });
+                } catch (e) {}
+            };
+
+            window.saveAnnouncementSettings = async function() {
+                const txt = (document.getElementById('adminAnnouncementText')?.value || '').trim();
+                announceText = txt || 'ยินดีต้อนรับสู่ PNW Shop • จำหน่ายไอดีเกมอัตโนมัติ พร้อมส่ง 24 ชม.';
+                localStorage.setItem(LS_ANNOUNCE, announceText);
+                renderAnnouncementBar();
+                try {
+                    await db.collection('site_settings').doc('announcement').set({ text: announceText }, { merge: true });
+                    alert('บันทึกข้อความประกาศเรียบร้อยแล้ว!');
+                } catch (e) {
+                    alert('บันทึกประกาศไว้ในเครื่องนี้แล้ว');
+                }
+            };
+
+            window.addEventListener('DOMContentLoaded', () => {
+                try {
+                    const savedFlash = localStorage.getItem(LS_FLASH);
+                    if (savedFlash) flashCfg = JSON.parse(savedFlash);
+                    const savedAnn = localStorage.getItem(LS_ANNOUNCE);
+                    if (savedAnn) announceText = savedAnn;
+                } catch (e) {}
+
+                renderFlashSaleBanner();
+                renderAnnouncementBar();
+                syncAdminInputs();
+
+                setInterval(() => {
+                    renderFlashSaleBanner();
+                    renderCardCountdowns();
+                }, 1000);
+
+                if (typeof db !== 'undefined') {
+                    db.collection('site_settings').doc('flash_sale').onSnapshot(doc => {
+                        if (doc.exists) {
+                            flashCfg = doc.data();
+                            localStorage.setItem(LS_FLASH, JSON.stringify(flashCfg));
+                            renderFlashSaleBanner();
+                            syncAdminInputs();
+                        }
+                    }, () => {});
+
+                    db.collection('site_settings').doc('announcement').onSnapshot(doc => {
+                        if (doc.exists && doc.data()?.text) {
+                            announceText = doc.data().text;
+                            localStorage.setItem(LS_ANNOUNCE, announceText);
+                            renderAnnouncementBar();
+                            syncAdminInputs();
+                        }
+                    }, () => {});
+
+                    db.collection('orders').orderBy('createdAt', 'desc').limit(15).onSnapshot(snap => {
+                        const list = [];
+                        snap.forEach(d => {
+                            const data = d.data();
+                            if (!data.isTestOrder) list.push(data);
+                        });
+                        renderRecentSoldTicker(list);
+                    }, () => {
+                        db.collection('sales_stats').limit(12).onSnapshot(snap => {
+                            const fallback = [];
+                            snap.forEach(d => {
+                                const data = d.data() || {};
+                                if ((Number(data.soldCount) || 0) > 0) {
+                                    fallback.push({
+                                        title: data.title || d.id.replace(/_/g, ' '),
+                                        game: data.game || ''
+                                    });
+                                }
+                            });
+                            renderRecentSoldTicker(fallback);
+                        }, () => {});
+                    });
+                }
+            });
         })();
     </script>
 
