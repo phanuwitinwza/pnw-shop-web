@@ -393,7 +393,58 @@
     <!-- Hero Banner -->
     <section class="pt-3 pb-1 px-2.5 sm:px-4 w-full">
         <div class="max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
-            
+            <div class="pnw-hero-stage rounded-2xl border border-sky-200/25 shadow-[0_0_24px_rgba(125,211,252,0.18)]" id="pnwHeroStage">
+                <div class="pnw-hero-slide is-active" data-slide-index="0">
+                    <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_layered_poster.png">
+                        <source src="pnw_shop_banner_layered.webm" type="video/webm">
+                        <source src="pnw_shop_banner_layered.mp4" type="video/mp4">
+                        <img class="pnw-hero-base" src="pnw_shop_banner_layered_poster.png" alt="PNW Shop RoV">
+                    </video>
+                </div>
+                <div class="pnw-hero-slide" data-slide-index="1">
+                    <video class="pnw-hero-base" autoplay loop muted playsinline poster="pnw_shop_banner_shanks2.jpg">
+                        <source src="pnw_shop_banner_shanks_animated.mp4" type="video/mp4">
+                        <img class="pnw-hero-base" src="pnw_shop_banner_shanks2.jpg" alt="PNW Shop One Piece BR">
+                    </video>
+                </div>
+                <div class="pnw-hero-slide" data-slide-index="2">
+                    <video class="pnw-hero-base" autoplay loop muted playsinline poster="1797070817690.jpg">
+                        <source src="pnw_shop_banner_chibi_animated.mp4" type="video/mp4">
+                        <img class="pnw-hero-base" src="1797070817690.jpg" alt="PNW Shop LRG Overlord">
+                    </video>
+                </div>
+
+                <button type="button" onclick="stepHeroBanner(-1)" aria-label="แบนเนอร์ก่อนหน้า" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-xs sm:text-sm shadow-lg backdrop-blur transition active:scale-95">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="stepHeroBanner(1)" aria-label="แบนเนอร์ถัดไป" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 hover:bg-sky-200 text-sky-100 hover:text-slate-950 border border-sky-200/35 flex items-center justify-center text-xs sm:text-sm shadow-lg backdrop-blur transition active:scale-95">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <div id="bannerModeBadge" class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 z-10 bg-slate-950/80 backdrop-blur border border-sky-200/25 text-sky-100 text-[10px] font-bold px-2.5 py-1 rounded-full">
+                    <i id="bannerModeIcon" class="fa-solid fa-rotate text-sky-300"></i>
+                    <span id="bannerModeText">ออโต้ 3 แบนเนอร์ (15 วิ)</span>
+                </div>
+            </div>
+            <div id="bannerDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
+        </div>
+    </section>
+
+    <!-- Main Storefront -->
+    <main id="mainStorefrontView" class="desktop-container max-w-7xl mx-auto px-2.5 sm:px-4 py-3 sm:py-5 flex-grow w-full pb-24">
+
+        <!-- ข้อความประกาศเลื่อนอัตโนมัติ (ข้างล่างแบนเนอร์) -->
+        <div id="announcementBar" class="w-full bg-white border border-sky-200 rounded-full px-2 py-1.5 mb-3 shadow-sm flex items-center gap-2.5 overflow-hidden">
+            <span class="bg-sky-50 border border-sky-200 text-sky-700 text-[10px] sm:text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-bullhorn text-sky-500"></i>
+                <span>ประกาศ</span>
+            </span>
+            <div class="pnw-marquee-viewport">
+                <div id="announcementTrack" class="pnw-marquee-track text-xs font-medium text-slate-700">
+                    <span>ยินดีต้อนรับสู่ PNW Shop • จำหน่ายไอดีเกมอัตโนมัติ พร้อมส่ง 24 ชม.</span>
+                </div>
+            </div>
+        </div>
 
         <!-- กล่องโปรโมชั่นลดราคาตามเวลาจำกัด (อยู่ใต้แบนเนอร์) -->
 <div id="flashSaleBanner" class="hidden w-full pnw-flash-banner rounded-2xl p-3 sm:p-4 mb-3.5 sm:mb-4 flex flex-wrap items-center justify-between gap-2.5">
